@@ -1,0 +1,204 @@
+name: Match Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HEXPLORE_COMPILER_READY: ${{ vars.HEXPLORE_COMPILER_READY || 'false' }}
+
+jobs:
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run pytest
+        run: uv run pytest -v
+
+  plan:
+    name: Plan build comparison
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.emit.outputs.build }}
+      shards: ${{ steps.emit.outputs.shards }}
+      base_sha: ${{ steps.emit.outputs.base_sha }}
+      head_sha: ${{ steps.emit.outputs.head_sha }}
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Compute base and head SHAs
+        id: shas
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+            HEAD="${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BASE="${{ github.event.before }}"
+            HEAD="${{ github.sha }}"
+            if [ "$BASE" = "0000000000000000000000000000000000000000" ] || [ -z "$BASE" ]; then
+              BASE="$(git rev-parse "${HEAD}^" 2>/dev/null || echo "$HEAD")"
+            fi
+          else
+            HEAD="$(git rev-parse HEAD)"
+            BASE="$(git rev-parse "${HEAD}^" 2>/dev/null || echo "$HEAD")"
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "head=$HEAD" >> "$GITHUB_OUTPUT"
+
+      - name: Generate plan.json
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          TRUSTED_FLAG=""
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            TRUSTED_FLAG="--trusted"
+          elif [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ github.event.pull_request.head.repo.full_name }}" = "${{ github.repository }}" ]; then
+            TRUSTED_FLAG="--trusted"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TRUSTED_FLAG="--trusted"
+          fi
+          uv run python tools/compare_builds.py plan \
+            "${{ steps.shas.outputs.base }}" \
+            "${{ steps.shas.outputs.head }}" \
+            --out plan.json \
+            $TRUSTED_FLAG
+
+      - name: Export plan outputs
+        id: emit
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          if not os.path.exists("plan.json"):
+              raise SystemExit(0)
+          plan = json.load(open("plan.json", encoding="utf-8"))
+          shards = list(range(len(plan.get("shards", []))))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"build={'true' if plan.get('build') else 'false'}\n")
+              out.write(f"shards={json.dumps(shards)}\n")
+              out.write(f"base_sha={plan.get('base_sha', '')}\n")
+              out.write(f"head_sha={plan.get('head_sha', '')}\n")
+          PY
+
+      - name: Write plan summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f plan.json ]; then
+            uv run python tools/compare_builds.py report --plan plan.json --summary "$GITHUB_STEP_SUMMARY" || true
+          fi
+
+      - name: Upload plan artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: match-plan
+          path: plan.json
+
+  match-shards:
+    name: Compare shard ${{ matrix.shard }}
+    needs: plan
+    if: needs.plan.outputs.build == 'true' && env.HEXPLORE_COMPILER_READY == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Download plan artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: match-plan
+
+      - name: Compare shard against base commit
+        run: |
+          uv run python tools/compare_builds.py shard . \
+            "${{ needs.plan.outputs.base_sha }}" \
+            "${{ needs.plan.outputs.head_sha }}" \
+            --plan plan.json \
+            --shard "${{ matrix.shard }}" \
+            --out "result-${{ matrix.shard }}.json"
+
+      - name: Upload shard result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-result-${{ matrix.shard }}
+          path: result-${{ matrix.shard }}.json
+
+  report:
+    name: Report match verdict
+    needs: [plan, match-shards]
+    if: always() && needs.plan.outputs.build == 'true' && env.HEXPLORE_COMPILER_READY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Download plan and results
+        uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - name: Generate report
+        run: |
+          uv run python tools/compare_builds.py report \
+            --plan plan.json \
+            result-*.json \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+  compiler-not-ready:
+    name: Compiler shards skipped notice
+    needs: plan
+    if: needs.plan.outputs.build == 'true' && env.HEXPLORE_COMPILER_READY != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record skip notice
+        run: |
+          echo "HEXPLORE_COMPILER_READY is not 'true'; skipping compiler shard comparison until toolchain runner/secrets are provisioned." >> "$GITHUB_STEP_SUMMARY"
