@@ -1,0 +1,266 @@
+"""Unit tests for tools/analyze_exe.py using a synthetic PE32 executable."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import struct
+from pathlib import Path
+
+from analyze_exe import analyze_exe, main
+
+
+def _build_synthetic_pe32(path: Path) -> dict[str, bytes]:
+    """Create a tiny valid PE32 executable with:
+    - Linker version 6.0 (MSVC 6.0)
+    - .text at VA 0x00401000:
+        0x00401000: func1 (entry) -> pushes string VA 0x00402000, calls func2, returns
+        0x00401020: func2 (game)  -> simple arithmetic, returns
+        0x00401040: thunk         -> jmp dword ptr [0x00402020] (FF 25)
+    - .rdata at VA 0x00402000:
+        0x00402000: "Hello Hexplore\\0"
+    """
+    image_base = 0x00400000
+    text_rva = 0x1000
+    rdata_rva = 0x2000
+    file_align = 0x200
+    sec_align = 0x1000
+
+    func1_va = image_base + text_rva + 0x00  # 0x00401000
+    func2_va = image_base + text_rva + 0x20  # 0x00401020
+    thunk_va = image_base + text_rva + 0x40  # 0x00401040
+    str_va = image_base + rdata_rva + 0x00   # 0x00402000
+    iat_va = image_base + rdata_rva + 0x20   # 0x00402020
+
+    # func1: push ebp; mov ebp, esp; push str_va; call func2; add esp, 4; pop ebp; ret
+    call_src_next = func1_va + 3 + 5 + 5
+    rel_to_func2 = func2_va - call_src_next
+    func1 = (
+        b"\x55\x8b\xec"
+        + b"\x68" + struct.pack("<I", str_va)
+        + b"\xe8" + struct.pack("<i", rel_to_func2)
+        + b"\x83\xc4\x04"
+        + b"\x5d\xc3"
+    )
+    assert len(func1) == 18
+
+    # func2: push ebp; mov ebp, esp; mov eax, [ebp+8]; add eax, 1; mov edx, eax; xor eax, eax; mov eax, edx; pop ebp; ret
+    func2 = (
+        b"\x55\x8b\xec"
+        b"\x8b\x45\x08"
+        b"\x83\xc0\x01"
+        b"\x89\xc2"
+        b"\x31\xc0"
+        b"\x89\xd0"
+        b"\x5d\xc3"
+    )
+    assert len(func2) == 17
+
+    # thunk: jmp dword ptr [iat_va]
+    thunk = b"\xff\x25" + struct.pack("<I", iat_va)
+    assert len(thunk) == 6
+
+    text_content = bytearray()
+    text_content.extend(func1)
+    text_content.extend(b"\xcc" * (0x20 - len(text_content)))
+    text_content.extend(func2)
+    text_content.extend(b"\xcc" * (0x40 - len(text_content)))
+    text_content.extend(thunk)
+    text_vsize = len(text_content)
+    text_raw = bytes(text_content).ljust(file_align, b"\x00")
+
+    rdata_content = bytearray()
+    rdata_content.extend(b"Hello Hexplore\x00")
+    rdata_content.extend(b"\x00" * (0x20 - len(rdata_content)))
+    rdata_content.extend(b"\x00\x00\x00\x00")
+    rdata_vsize = len(rdata_content)
+    rdata_raw = bytes(rdata_content).ljust(file_align, b"\x00")
+
+    # DOS header (128 bytes)
+    dos = bytearray(0x80)
+    dos[0:2] = b"MZ"
+    struct.pack_into("<I", dos, 0x3C, 0x80)
+
+    # PE signature + COFF header
+    pe_sig = b"PE\x00\x00"
+    coff = struct.pack(
+        "<HHIIIHH",
+        0x014C,      # Machine: I386
+        2,           # NumberOfSections
+        0x35B00000,  # TimeDateStamp (1998-07-17 UTC)
+        0,           # PointerToSymbolTable
+        0,           # NumberOfSymbols
+        0xE0,        # SizeOfOptionalHeader (PE32)
+        0x0102,      # Characteristics: EXECUTABLE_IMAGE | 32BIT_MACHINE
+    )
+
+    # PE32 Optional header (224 bytes)
+    opt = bytearray(0xE0)
+    struct.pack_into("<H", opt, 0, 0x010B)       # Magic: PE32
+    opt[2] = 6                                   # MajorLinkerVersion
+    opt[3] = 0                                   # MinorLinkerVersion
+    struct.pack_into("<I", opt, 4, file_align)   # SizeOfCode
+    struct.pack_into("<I", opt, 8, file_align)   # SizeOfInitializedData
+    struct.pack_into("<I", opt, 16, text_rva)    # AddressOfEntryPoint
+    struct.pack_into("<I", opt, 20, text_rva)    # BaseOfCode
+    struct.pack_into("<I", opt, 24, rdata_rva)   # BaseOfData
+    struct.pack_into("<I", opt, 28, image_base)  # ImageBase
+    struct.pack_into("<I", opt, 32, sec_align)   # SectionAlignment
+    struct.pack_into("<I", opt, 36, file_align)  # FileAlignment
+    struct.pack_into("<H", opt, 40, 4)           # MajorOSVersion
+    struct.pack_into("<H", opt, 48, 4)           # MajorSubsystemVersion
+    struct.pack_into("<I", opt, 56, 0x3000)      # SizeOfImage
+    struct.pack_into("<I", opt, 60, file_align)  # SizeOfHeaders
+    struct.pack_into("<H", opt, 68, 2)           # Subsystem: WINDOWS_GUI
+    struct.pack_into("<I", opt, 92, 16)          # NumberOfRvaAndSizes
+
+    def make_sec_hdr(name: bytes, vsize: int, rva: int, rsize: int, rptr: int, chars: int) -> bytes:
+        return struct.pack(
+            "<8sIIIIIIHHI",
+            name.ljust(8, b"\x00"),
+            vsize,
+            rva,
+            rsize,
+            rptr,
+            0,
+            0,
+            0,
+            0,
+            chars,
+        )
+
+    sec_text = make_sec_hdr(b".text", text_vsize, text_rva, file_align, 0x200, 0x60000020)
+    sec_rdata = make_sec_hdr(b".rdata", rdata_vsize, rdata_rva, file_align, 0x400, 0x40000040)
+
+    headers = bytes(dos) + pe_sig + coff + bytes(opt) + sec_text + sec_rdata
+    assert len(headers) <= file_align
+    headers = headers.ljust(file_align, b"\x00")
+
+    path.write_bytes(headers + text_raw + rdata_raw)
+    return {
+        "func1": func1,
+        "func2": func2,
+        "thunk": thunk,
+        "func1_va": f"0x{func1_va:08x}",
+        "func2_va": f"0x{func2_va:08x}",
+        "thunk_va": f"0x{thunk_va:08x}",
+    }
+
+
+def test_analyze_synthetic_pe32_writes_valid_build_and_report(tmp_path: Path) -> None:
+    exe_path = tmp_path / "synthetic_hexplore.exe"
+    build_dir = tmp_path / "build"
+    report_path = tmp_path / "local" / "analysis_report.md"
+    info = _build_synthetic_pe32(exe_path)
+
+    result = analyze_exe(
+        exe_path=exe_path,
+        write_build=True,
+        build_dir=build_dir,
+        report_path=report_path,
+        max_probes=16,
+    )
+
+    assert result["fingerprint"]["compiler"] == "MSVC 6.0"
+    assert result["pe"]["linker_version"] == "6.0"
+    assert result["pe"]["image_base"] == "0x00400000"
+    assert result["pe"]["entry_point"] == info["func1_va"]
+
+    # Check function discovery & classification
+    fn_map = {f["address"]: f for f in result["function_index"]}
+    assert set(fn_map.keys()) == {info["func1_va"], info["func2_va"], info["thunk_va"]}
+
+    f1 = fn_map[info["func1_va"]]
+    assert f1["kind"] == "entry"
+    assert f1["size"] == len(info["func1"])
+    assert f1["callees_count"] == 1
+    assert f1["callers_count"] == 0
+    assert "Hello Hexplore" in f1["strings"]
+    assert f1["section"] == ".text"
+    assert f1["name"] == f"FUN_{info['func1_va'][2:]}"
+
+    f2 = fn_map[info["func2_va"]]
+    assert f2["kind"] == "game"
+    assert f2["size"] == len(info["func2"])
+    assert f2["callers_count"] == 1
+    assert f2["callees_count"] == 0
+
+    th = fn_map[info["thunk_va"]]
+    assert th["kind"] == "thunk"
+    assert th["size"] == len(info["thunk"])
+
+    # Verify image_check.json schema & SHA-256 probes (no raw bytes)
+    image_check = json.loads((build_dir / "image_check.json").read_text(encoding="utf-8"))
+    assert image_check["status"] == "verified"
+    assert image_check["release"] == "synthetic_hexplore.exe (analyzed)"
+    assert image_check["image_base"] == "0x00400000"
+    assert image_check["linker_version"] == "6.0"
+    assert image_check["detected_compiler"] == "MSVC 6.0"
+    assert len(image_check["probes"]) == 2  # func1 and func2 (thunk excluded)
+    assert image_check["probes"][0] == [
+        info["func1_va"],
+        len(info["func1"]),
+        hashlib.sha256(info["func1"]).hexdigest(),
+    ]
+    assert image_check["probes"][1] == [
+        info["func2_va"],
+        len(info["func2"]),
+        hashlib.sha256(info["func2"]).hexdigest(),
+    ]
+
+    # Verify function_index.json schema
+    func_index = json.loads((build_dir / "function_index.json").read_text(encoding="utf-8"))
+    assert len(func_index) == 3
+    for entry in func_index:
+        assert set(entry.keys()) == {
+            "address",
+            "size",
+            "section",
+            "kind",
+            "name",
+            "callers_count",
+            "callees_count",
+            "strings",
+        }
+
+    # Verify symbols.json schema
+    symbols = json.loads((build_dir / "symbols.json").read_text(encoding="utf-8"))
+    assert set(symbols.keys()) == {"functions", "data", "imports"}
+    assert symbols["functions"][info["func1_va"]] == f1["name"]
+    assert symbols["functions"][info["func2_va"]] == f2["name"]
+    assert symbols["functions"][info["thunk_va"]] == th["name"]
+
+    # Verify Markdown report created and contains no raw byte dump
+    assert report_path.is_file()
+    report = report_path.read_text(encoding="utf-8")
+    assert "MSVC 6.0" in report
+    assert ".text" in report
+    assert ".rdata" in report
+    assert "Hello Hexplore" in report
+    assert "Identity Probes" in report
+
+
+def test_analyze_exe_cli(tmp_path: Path) -> None:
+    exe_path = tmp_path / "cli_test.exe"
+    build_dir = tmp_path / "cli_build"
+    report_path = tmp_path / "reports" / "out.md"
+    _build_synthetic_pe32(exe_path)
+
+    rc = main(
+        [
+            "--exe",
+            str(exe_path),
+            "--write-build",
+            "--build-dir",
+            str(build_dir),
+            "--report",
+            str(report_path),
+            "--max-probes",
+            "4",
+        ]
+    )
+    assert rc == 0
+    assert (build_dir / "image_check.json").is_file()
+    assert (build_dir / "function_index.json").is_file()
+    assert (build_dir / "symbols.json").is_file()
+    assert report_path.is_file()
