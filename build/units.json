@@ -1,9 +1,9 @@
 {
   "note": "Hexplore matching decompilation build recipe (modeled on fnv_decomp/f4_decomp).",
   "totals": {
-    "units": 99,
-    "functions": 99,
-    "bytes": 2895
+    "units": 147,
+    "functions": 147,
+    "bytes": 4794
   },
   "units": [
     {
@@ -1827,6 +1827,910 @@
         "_DAT_004e6150": "0x004e6150",
         "_DAT_0058c580": "0x0058c580",
         "_DAT_0058c680": "0x0058c680"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042f0e0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042f0e0",
+          "symbol": "_FUN_0042f0e0",
+          "name": "FUN_0042f0e0",
+          "size": 18
+        }
+      ],
+      "symbols": {
+        "_FUN_0042f100": "0x0042f100"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042bfa0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042bfa0",
+          "symbol": "_FUN_0042bfa0",
+          "name": "FUN_0042bfa0",
+          "size": 19
+        }
+      ],
+      "symbols": {
+        "_FUN_0042f8b0": "0x0042f8b0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00422b00.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00422b00",
+          "symbol": "_FUN_00422b00",
+          "name": "FUN_00422b00",
+          "size": 69
+        }
+      ],
+      "symbols": {
+        "_DAT_004d5e10": "0x004d5e10",
+        "_DAT_004eafc8": "0x004eafc8"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040eeb0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040eeb0",
+          "symbol": "_FUN_0040eeb0",
+          "name": "FUN_0040eeb0",
+          "size": 20
+        }
+      ],
+      "symbols": {
+        "_FUN_00412940": "0x00412940"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042bae0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042bae0",
+          "symbol": "_FUN_0042bae0",
+          "name": "FUN_0042bae0",
+          "size": 20
+        }
+      ],
+      "symbols": {
+        "_DAT_004e6580": "0x004e6580",
+        "_FUN_0042bb00": "0x0042bb00"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040a600.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040a600",
+          "symbol": "_FUN_0040a600",
+          "name": "FUN_0040a600",
+          "size": 70
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00420330.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00420330",
+          "symbol": "_FUN_00420330",
+          "name": "FUN_00420330",
+          "size": 75
+        }
+      ],
+      "symbols": {
+        "_DAT_004ebaa0": "0x004ebaa0"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042ac70.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042ac70",
+          "symbol": "_FUN_0042ac70",
+          "name": "FUN_0042ac70",
+          "size": 26
+        }
+      ],
+      "symbols": {
+        "_FUN_0042aa90": "0x0042aa90"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042b3e0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042b3e0",
+          "symbol": "_FUN_0042b3e0",
+          "name": "FUN_0042b3e0",
+          "size": 26
+        }
+      ],
+      "symbols": {
+        "_FUN_0042b400": "0x0042b400"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042ee60.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042ee60",
+          "symbol": "_FUN_0042ee60",
+          "name": "FUN_0042ee60",
+          "size": 77
+        }
+      ],
+      "symbols": {
+        "_DAT_004e66a4": "0x004e66a4",
+        "_DAT_004e6bb0": "0x004e6bb0",
+        "__imp__GetACP@0": "0x005952a8",
+        "__imp__GetOEMCP@0": "0x0059529c"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040c810.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040c810",
+          "symbol": "_FUN_0040c810",
+          "name": "FUN_0040c810",
+          "size": 28
+        }
+      ],
+      "symbols": {
+        "_DAT_00575a70": "0x00575a70",
+        "_FUN_0042b830": "0x0042b830"
+      }
+    },
+    {
+      "source": "src/staging/fun_00416080.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00416080",
+          "symbol": "_FUN_00416080",
+          "name": "FUN_00416080",
+          "size": 28
+        }
+      ],
+      "symbols": {
+        "_FUN_00415900": "0x00415900"
+      }
+    },
+    {
+      "source": "src/staging/fun_004216f0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004216f0",
+          "symbol": "_FUN_004216f0",
+          "name": "FUN_004216f0",
+          "size": 61
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00423950.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00423950",
+          "symbol": "_FUN_00423950",
+          "name": "FUN_00423950",
+          "size": 64
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_0040b670.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040b670",
+          "symbol": "_FUN_0040b670",
+          "name": "FUN_0040b670",
+          "size": 66
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_004117b0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004117b0",
+          "symbol": "_FUN_004117b0",
+          "name": "FUN_004117b0",
+          "size": 18
+        }
+      ],
+      "symbols": {
+        "_FUN_00415900": "0x00415900"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042b180.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042b180",
+          "symbol": "_FUN_0042b180",
+          "name": "FUN_0042b180",
+          "size": 18
+        }
+      ],
+      "symbols": {
+        "_FUN_0042b1c0": "0x0042b1c0"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042b1a0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042b1a0",
+          "symbol": "_FUN_0042b1a0",
+          "name": "FUN_0042b1a0",
+          "size": 18
+        }
+      ],
+      "symbols": {
+        "_FUN_0042b1c0": "0x0042b1c0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00416470.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00416470",
+          "symbol": "_FUN_00416470",
+          "name": "FUN_00416470",
+          "size": 28
+        }
+      ],
+      "symbols": {
+        "_FUN_00415900": "0x00415900"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040a4c0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040a4c0",
+          "symbol": "_FUN_0040a4c0",
+          "name": "FUN_0040a4c0",
+          "size": 29
+        }
+      ],
+      "symbols": {
+        "_DAT_004400e0": "0x004400e0",
+        "_DAT_004400e4": "0x004400e4",
+        "_FUN_00421c70": "0x00421c70"
+      }
+    },
+    {
+      "source": "src/staging/fun_00411330.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00411330",
+          "symbol": "_FUN_00411330",
+          "name": "FUN_00411330",
+          "size": 29
+        }
+      ],
+      "symbols": {
+        "_DAT_0044ba88": "0x0044ba88",
+        "_DAT_0044ba8c": "0x0044ba8c",
+        "_FUN_00420e60": "0x00420e60"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042bfc0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2"
+      ],
+      "functions": [
+        {
+          "address": "0x0042bfc0",
+          "symbol": "_FUN_0042bfc0",
+          "name": "FUN_0042bfc0",
+          "size": 79
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00412bd0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00412bd0",
+          "symbol": "_FUN_00412bd0",
+          "name": "FUN_00412bd0",
+          "size": 30
+        }
+      ],
+      "symbols": {
+        "_DAT_0044c4e8": "0x0044c4e8",
+        "_FUN_00422970": "0x00422970"
+      }
+    },
+    {
+      "source": "src/staging/fun_00415ce0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00415ce0",
+          "symbol": "_FUN_00415ce0",
+          "name": "FUN_00415ce0",
+          "size": 30
+        }
+      ],
+      "symbols": {
+        "_DAT_0044cde0": "0x0044cde0",
+        "_FUN_0042b830": "0x0042b830"
+      }
+    },
+    {
+      "source": "src/staging/fun_004237c0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2"
+      ],
+      "functions": [
+        {
+          "address": "0x004237c0",
+          "symbol": "_FUN_004237c0",
+          "name": "FUN_004237c0",
+          "size": 70
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00406f60.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00406f60",
+          "symbol": "_FUN_00406f60",
+          "name": "FUN_00406f60",
+          "size": 21
+        }
+      ],
+      "symbols": {
+        "_FUN_00432360": "0x00432360"
+      }
+    },
+    {
+      "source": "src/staging/fun_00414870.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00414870",
+          "symbol": "_FUN_00414870",
+          "name": "FUN_00414870",
+          "size": 21
+        }
+      ],
+      "symbols": {
+        "_DAT_004e5fe4": "0x004e5fe4",
+        "_FUN_00414890": "0x00414890"
+      }
+    },
+    {
+      "source": "src/staging/fun_004227b0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004227b0",
+          "symbol": "_FUN_004227b0",
+          "name": "FUN_004227b0",
+          "size": 21
+        }
+      ],
+      "symbols": {
+        "_FUN_00421da0": "0x00421da0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00406990.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00406990",
+          "symbol": "_FUN_00406990",
+          "name": "FUN_00406990",
+          "size": 71
+        }
+      ],
+      "symbols": {
+        "_DAT_00440078": "0x00440078",
+        "_DAT_0044007c": "0x0044007c",
+        "_DAT_004d5e10": "0x004d5e10",
+        "__imp__SmackOpen@12": "0x005953fc",
+        "__imp__SmackSoundUseDirectSound@4": "0x005953f8"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040b6c0.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040b6c0",
+          "symbol": "_FUN_0040b6c0",
+          "name": "FUN_0040b6c0",
+          "size": 72
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_0040b710.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040b710",
+          "symbol": "_FUN_0040b710",
+          "name": "FUN_0040b710",
+          "size": 72
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00407000.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00407000",
+          "symbol": "_FUN_00407000",
+          "name": "FUN_00407000",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_FUN_0042e030": "0x0042e030"
+      }
+    },
+    {
+      "source": "src/staging/fun_004070d0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004070d0",
+          "symbol": "_FUN_004070d0",
+          "name": "FUN_004070d0",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_FUN_0042e100": "0x0042e100"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040b7e0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040b7e0",
+          "symbol": "_FUN_0040b7e0",
+          "name": "FUN_0040b7e0",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_DAT_00440150": "0x00440150",
+        "_FUN_004157d0": "0x004157d0"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042d3a0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042d3a0",
+          "symbol": "_FUN_0042d3a0",
+          "name": "FUN_0042d3a0",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_FUN_00430460": "0x00430460"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042f8b0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042f8b0",
+          "symbol": "_FUN_0042f8b0",
+          "name": "FUN_0042f8b0",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_FUN_0042f870": "0x0042f870"
+      }
+    },
+    {
+      "source": "src/staging/fun_00415d30.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00415d30",
+          "symbol": "_FUN_00415d30",
+          "name": "FUN_00415d30",
+          "size": 30
+        }
+      ],
+      "symbols": {
+        "_DAT_0044cfe8": "0x0044cfe8",
+        "_FUN_0042b830": "0x0042b830"
+      }
+    },
+    {
+      "source": "src/staging/fun_00406e20.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00406e20",
+          "symbol": "_FUN_00406e20",
+          "name": "FUN_00406e20",
+          "size": 31
+        }
+      ],
+      "symbols": {
+        "_FUN_00421380": "0x00421380"
+      }
+    },
+    {
+      "source": "src/staging/fun_00417ec0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00417ec0",
+          "symbol": "_FUN_00417ec0",
+          "name": "FUN_00417ec0",
+          "size": 31
+        }
+      ],
+      "symbols": {
+        "_DAT_0044e400": "0x0044e400",
+        "_FUN_00417e40": "0x00417e40"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040b780.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040b780",
+          "symbol": "_FUN_0040b780",
+          "name": "FUN_0040b780",
+          "size": 81
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00419900.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00419900",
+          "symbol": "_FUN_00419900",
+          "name": "FUN_00419900",
+          "size": 82
+        }
+      ],
+      "symbols": {
+        "_DAT_0044e400": "0x0044e400"
+      }
+    },
+    {
+      "source": "src/staging/fun_004098a0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004098a0",
+          "symbol": "_FUN_004098a0",
+          "name": "FUN_004098a0",
+          "size": 33
+        }
+      ],
+      "symbols": {
+        "_FUN_00416d70": "0x00416d70"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042ff70.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042ff70",
+          "symbol": "_FUN_0042ff70",
+          "name": "FUN_0042ff70",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_DAT_004e68c8": "0x004e68c8",
+        "_FUN_0042fda0": "0x0042fda0"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042ff90.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0042ff90",
+          "symbol": "_FUN_0042ff90",
+          "name": "FUN_0042ff90",
+          "size": 24
+        }
+      ],
+      "symbols": {
+        "_DAT_004e68e0": "0x004e68e0",
+        "_FUN_0042fda0": "0x0042fda0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00425e10.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00425e10",
+          "symbol": "_FUN_00425e10",
+          "name": "FUN_00425e10",
+          "size": 74
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_00406b00.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00406b00",
+          "symbol": "_FUN_00406b00",
+          "name": "FUN_00406b00",
+          "size": 25
+        }
+      ],
+      "symbols": {
+        "_DAT_00440080": "0x00440080",
+        "_DAT_004e6e88": "0x004e6e88",
+        "_FUN_004168d0": "0x004168d0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00409120.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00409120",
+          "symbol": "_FUN_00409120",
+          "name": "FUN_00409120",
+          "size": 25
+        }
+      ],
+      "symbols": {
+        "_FUN_00408d70": "0x00408d70"
+      }
+    },
+    {
+      "source": "src/staging/fun_00409140.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00409140",
+          "symbol": "_FUN_00409140",
+          "name": "FUN_00409140",
+          "size": 25
+        }
+      ],
+      "symbols": {
+        "_FUN_00408fe0": "0x00408fe0"
       }
     }
   ]
