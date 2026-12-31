@@ -19,6 +19,9 @@ from compare import (
     IMAGE_SCN_CNT_UNINITIALIZED_DATA,
     IMAGE_SCN_LNK_NRELOC_OVFL,
     IMAGE_SCN_MEM_WRITE,
+    IMAGE_SYM_CLASS_EXTERNAL,
+    IMAGE_SYM_CLASS_LABEL,
+    IMAGE_SYM_CLASS_STATIC,
     Coff,
     Pe,
     compare,
@@ -608,3 +611,72 @@ def test_compiler_case_insensitive_and_env_dirs(tmp_path: Path, monkeypatch) -> 
     assert inc_dir in i_dirs
     assert mfc_inc in i_dirs
     assert lib_dir in l_dirs
+
+
+def test_switch_label_extent_and_internal_dir32_relocs(tmp_path: Path) -> None:
+    base = 0x00401000
+    # Layout (16 bytes):
+    #   +0x00: b8 <DIR32 $Ltable>  (5B)
+    #   +0x05: c3                  (1B)   -- $L1 at +0x05
+    #   +0x06: c3                  (1B)   -- $L2 at +0x06
+    #   +0x07: 90                  (1B)
+    #   +0x08: <DIR32 $L1>         (4B)   -- $Ltable at +0x08
+    #   +0x0c: <DIR32 $L2>         (4B)
+    pe_code = (
+        b"\xb8"
+        + struct.pack("<I", base + 0x08)
+        + b"\xc3\xc3\x90"
+        + struct.pack("<I", base + 0x05)
+        + struct.pack("<I", base + 0x06)
+    )
+    obj_code = b"\xb8\x00\x00\x00\x00\xc3\xc3\x90\x00\x00\x00\x00\x00\x00\x00\x00"
+    pe_path = build_pe(
+        tmp_path / "switch.exe",
+        [{"name": ".text", "rva": 0x1000, "raw": pe_code}],
+    )
+    obj_path = build_coff(
+        tmp_path / "switch.obj",
+        [
+            {
+                "name": ".text",
+                "data": obj_code,
+                "relocs": [
+                    (0x01, 3, IMAGE_REL_I386_DIR32),
+                    (0x08, 1, IMAGE_REL_I386_DIR32),
+                    (0x0C, 2, IMAGE_REL_I386_DIR32),
+                ],
+            }
+        ],
+        [
+            {"name": "_switch_fn", "value": 0x00, "section": 1, "storage": IMAGE_SYM_CLASS_EXTERNAL},
+            {"name": "$L1", "value": 0x05, "section": 1, "storage": IMAGE_SYM_CLASS_LABEL},
+            {"name": "$L2", "value": 0x06, "section": 1, "storage": IMAGE_SYM_CLASS_LABEL},
+            {"name": "$Ltable", "value": 0x08, "section": 1, "storage": IMAGE_SYM_CLASS_STATIC},
+        ],
+    )
+    res = compare(
+        Coff(obj_path),
+        Pe(pe_path),
+        [{"address": base, "symbol": "_switch_fn", "size": len(pe_code)}],
+    )
+    assert res[0]["verdict"] == "match"
+    assert res[0]["compiled_extent"] == len(pe_code)
+
+    bad_pe_code = (
+        b"\xb8"
+        + struct.pack("<I", base + 0x08)
+        + b"\xc3\xc3\x90"
+        + struct.pack("<I", base + 0x05)
+        + struct.pack("<I", base + 0x05)  # wrong target VA for $L2
+    )
+    bad_pe_path = build_pe(
+        tmp_path / "switch_bad.exe",
+        [{"name": ".text", "rva": 0x1000, "raw": bad_pe_code}],
+    )
+    bad_res = compare(
+        Coff(obj_path),
+        Pe(bad_pe_path),
+        [{"address": base, "symbol": "_switch_fn", "size": len(bad_pe_code)}],
+    )
+    assert bad_res[0]["verdict"] != "match"
+    assert any("DIR32 mismatch" in err and "$L2" in err for err in bad_res[0]["errors"])

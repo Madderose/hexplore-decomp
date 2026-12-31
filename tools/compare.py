@@ -26,6 +26,11 @@ IMAGE_REL_I386_DIR32NB = 0x07
 IMAGE_REL_I386_SECREL = 0x0B
 IMAGE_REL_I386_REL32 = 0x14
 
+IMAGE_SYM_CLASS_EXTERNAL = 2
+IMAGE_SYM_CLASS_STATIC = 3
+IMAGE_SYM_CLASS_LABEL = 6
+IMAGE_SYM_CLASS_FUNCTION = 101
+
 SUPPORTED_RELOCS = {
     IMAGE_REL_I386_DIR32,
     IMAGE_REL_I386_DIR32NB,
@@ -316,6 +321,10 @@ def _symbol_extent(coff: Coff, symbol: dict[str, Any]) -> tuple[int, int]:
     for other in coff.symbols:
         if other is None:
             continue
+        if other["storage"] in (IMAGE_SYM_CLASS_LABEL, IMAGE_SYM_CLASS_FUNCTION):
+            continue
+        if other["storage"] == IMAGE_SYM_CLASS_STATIC and other["name"].startswith("$L"):
+            continue
         if other["section"] == sec_idx and start < other["value"] < end:
             end = other["value"]
     return (start, end)
@@ -597,44 +606,54 @@ def compare(
             addend_u = struct.unpack_from("<I", compiled_trimmed, rel_off)[0]
             addend_s = struct.unpack_from("<i", compiled_trimmed, rel_off)[0]
             bound = resolve(t_name)
+            local_target_addr: int | None = None
+            if (
+                bound is None
+                and target_sym["section"] == sym["section"]
+                and start <= target_sym["value"] < end
+            ):
+                local_target_addr = (addr + (target_sym["value"] - start)) & 0xFFFFFFFF
+            eff_bound = bound if bound is not None else local_target_addr
             reloc_ok = False
-            resolved_str: str | None = f"0x{bound:08x}" if bound is not None else None
+            resolved_str: str | None = (
+                f"0x{eff_bound:08x}" if eff_bound is not None else None
+            )
 
             if kind == IMAGE_REL_I386_REL32:
                 orig_s = struct.unpack_from("<i", orig, rel_off)[0]
                 orig_target = (addr + rel_off + 4 + orig_s) & 0xFFFFFFFF
                 implied_target = (orig_target - addend_s) & 0xFFFFFFFF
-                if bound is None:
+                if eff_bound is None:
                     report["errors"].append(
                         f"Unresolved REL32 target {t_name!r} at +0x{rel_off:x} "
                         f"(original targets 0x{implied_target:08x})"
                     )
                 else:
                     expected_word = (
-                        bound - (addr + rel_off + 4) + addend_s
+                        eff_bound - (addr + rel_off + 4) + addend_s
                     ) & 0xFFFFFFFF
                     if expected_word == orig_word:
                         reloc_ok = True
                     else:
                         report["errors"].append(
                             f"REL32 mismatch at +0x{rel_off:x} ({t_name}): "
-                            f"expected 0x{bound:08x}, original targets 0x{implied_target:08x}"
+                            f"expected 0x{eff_bound:08x}, original targets 0x{implied_target:08x}"
                         )
 
             elif kind == IMAGE_REL_I386_DIR32:
                 implied_addr = (orig_word - addend_u) & 0xFFFFFFFF
-                if bound is not None:
-                    expected_word = (bound + addend_u) & 0xFFFFFFFF
+                if eff_bound is not None:
+                    expected_word = (eff_bound + addend_u) & 0xFFFFFFFF
                     if expected_word == orig_word:
                         reloc_ok = True
-                        if target_sym["section"] > 0:
+                        if bound is not None and target_sym["section"] > 0:
                             report["warnings"].extend(
                                 check_data(coff, pe, target_sym, bound, resolve)
                             )
                     else:
                         report["errors"].append(
                             f"DIR32 mismatch at +0x{rel_off:x} ({t_name}): "
-                            f"expected 0x{bound:08x}, original has 0x{implied_addr:08x}"
+                            f"expected 0x{eff_bound:08x}, original has 0x{implied_addr:08x}"
                         )
                 elif LITERAL.match(t_name):
                     own = own_data(coff, target_sym)
@@ -657,19 +676,19 @@ def compare(
 
             elif kind == IMAGE_REL_I386_DIR32NB:
                 implied_rva = (orig_word - addend_u) & 0xFFFFFFFF
-                if bound is None:
+                if eff_bound is None:
                     report["errors"].append(
                         f"Unresolved DIR32NB target {t_name!r} at +0x{rel_off:x} "
                         f"(original RVA 0x{implied_rva:08x})"
                     )
                 else:
-                    expected_word = ((bound - pe.base) + addend_u) & 0xFFFFFFFF
+                    expected_word = ((eff_bound - pe.base) + addend_u) & 0xFFFFFFFF
                     if expected_word == orig_word:
                         reloc_ok = True
                     else:
                         report["errors"].append(
                             f"DIR32NB mismatch at +0x{rel_off:x} ({t_name}): "
-                            f"expected RVA 0x{(bound - pe.base) & 0xFFFFFFFF:08x}, "
+                            f"expected RVA 0x{(eff_bound - pe.base) & 0xFFFFFFFF:08x}, "
                             f"original has 0x{implied_rva:08x}"
                         )
 

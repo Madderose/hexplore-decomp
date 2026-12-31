@@ -618,7 +618,11 @@ def _extract_coff_function(
             later = [
                 int(s["value"])
                 for s in sym_iter
-                if s is not None and s["section"] == sym["section"] and int(s["value"]) > start
+                if s is not None
+                and s["section"] == sym["section"]
+                and int(s["value"]) > start
+                and s.get("storage") not in (6, 101)
+                and not (s.get("storage") == 3 and str(s.get("name", "")).startswith("$L"))
             ]
             end = min(later) if later else len(sec["data"])
             extent = max(0, end - start)
@@ -631,7 +635,14 @@ def _extract_coff_function(
                 code[rel : rel + 4] = b"\x00\x00\x00\x00"
                 target_sym = coff.symbols[sym_idx]
                 target_name = target_sym["name"] if target_sym is not None else f"<sym:{sym_idx}>"
-                if symbols_map and target_name in symbols_map:
+                if (
+                    target_sym is not None
+                    and target_sym["section"] == sym["section"]
+                    and start <= int(target_sym["value"]) < start + extent
+                    and (target_sym.get("storage") == 6 or target_name.startswith("$L"))
+                ):
+                    resolved = f"<local:+0x{int(target_sym['value']) - start:x}>"
+                elif symbols_map and target_name in symbols_map:
                     resolved = _norm_addr(symbols_map[target_name])
                 else:
                     resolved = target_name
