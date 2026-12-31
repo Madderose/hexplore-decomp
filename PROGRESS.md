@@ -1,13 +1,13 @@
 # Hexplore Decompilation Progress
 
-Updated: 2026-12-31T21:05:59.173300+00:00
+Updated: 2026-12-31T21:12:04.668926+00:00
 
-- **Matched under rules:** 254 / 638 (39.81%)
-- **Bytes matched:** 12845 / 197070 (6.52%)
-- **Open:** 375 | **Claimed:** 0 | **Given up:** 9
+- **Matched under rules:** 274 / 638 (42.95%)
+- **Bytes matched:** 15361 / 197070 (7.79%)
+- **Open:** 355 | **Claimed:** 0 | **Given up:** 9
 
-Functions: `[############------------------]` 39.81%
-Bytes:     `[##----------------------------]` 6.52%
+Functions: `[#############-----------------]` 42.95%
+Bytes:     `[##----------------------------]` 7.79%
 
 ## Per-Agent Breakdown
 
@@ -33,6 +33,10 @@ Bytes:     `[##----------------------------]` 6.52%
 | claude-b7-2 | 5 | 555 | 0 |
 | claude-b7-3 | 5 | 459 | 0 |
 | claude-b7-4 | 5 | 562 | 0 |
+| claude-b8-1 | 4 | 542 | 0 |
+| claude-b8-2 | 3 | 392 | 0 |
+| claude-b8-3 | 5 | 642 | 0 |
+| claude-b8-4 | 4 | 570 | 0 |
 | helium-1 | 6 | 28 | 0 |
 | helium-2 | 4 | 24 | 0 |
 | helium-3 | 6 | 65 | 0 |
@@ -60,5 +64,6 @@ Bytes:     `[##----------------------------]` 6.52%
 | helium-b6-3 | 5 | 463 | 0 |
 | helium-b6-4 | 5 | 447 | 0 |
 | helium-b7-1 | 5 | 351 | 0 |
+| helium-b8-1 | 4 | 370 | 0 |
 
 _Counts only. No original executable bytes or disassembly are stored here._
