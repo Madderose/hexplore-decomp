@@ -1,13 +1,13 @@
 # Hexplore Decompilation Progress
 
-Updated: 2026-12-31T21:26:03.122522+00:00
+Updated: 2026-12-31T21:28:49.450362+00:00
 
-- **Matched under rules:** 312 / 638 (48.90%)
-- **Bytes matched:** 20471 / 197070 (10.39%)
-- **Open:** 315 | **Claimed:** 0 | **Given up:** 11
+- **Matched under rules:** 317 / 638 (49.69%)
+- **Bytes matched:** 20923 / 197070 (10.62%)
+- **Open:** 310 | **Claimed:** 0 | **Given up:** 11
 
-Functions: `[###############---------------]` 48.90%
-Bytes:     `[###---------------------------]` 10.39%
+Functions: `[###############---------------]` 49.69%
+Bytes:     `[###---------------------------]` 10.62%
 
 ## Per-Agent Breakdown
 
@@ -51,6 +51,7 @@ Bytes:     `[###---------------------------]` 10.39%
 | helium-4 | 6 | 69 | 0 |
 | helium-5 | 6 | 85 | 0 |
 | helium-b10-1 | 5 | 289 | 0 |
+| helium-b11-1 | 5 | 452 | 0 |
 | helium-b2-1 | 6 | 108 | 0 |
 | helium-b2-2 | 6 | 121 | 0 |
 | helium-b2-3 | 4 | 95 | 0 |
