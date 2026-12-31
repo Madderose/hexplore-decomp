@@ -38,7 +38,7 @@ SUPPORTED_RELOCS = {
     IMAGE_REL_I386_REL32,
 }
 
-LITERAL = re.compile(r"^(\$SG\d+$|\?\?_C@|__real@[0-9a-f]+$|__xmm@[0-9a-f]+$)")
+LITERAL = re.compile(r"^(\$SG\d+$|\$T\d+$|\?\?_C@|__real@[0-9a-f]+$|__xmm@[0-9a-f]+$)")
 RTTI_NAME = re.compile(r"^\?\?_R0")
 COMPILER_TABLE = re.compile(r"^(\?\?_[78R]|__TI|__CT)")
 SCALAR = re.compile(r"^(?:__real@([0-9a-f]{8}|[0-9a-f]{16})|__xmm@([0-9a-f]{32}))$")

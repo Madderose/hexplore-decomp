@@ -680,3 +680,53 @@ def test_switch_label_extent_and_internal_dir32_relocs(tmp_path: Path) -> None:
     )
     assert bad_res[0]["verdict"] != "match"
     assert any("DIR32 mismatch" in err and "$L2" in err for err in bad_res[0]["errors"])
+
+
+def test_msvc4_t_float_literal_match(tmp_path: Path) -> None:
+    good_val = struct.pack("<d", 1.5)
+    bad_val = struct.pack("<d", 2.5)
+    pe_code = b"\xdd\x05" + struct.pack("<I", 0x00402000) + b"\xc3"
+    obj_code = b"\xdd\x05\x00\x00\x00\x00\xc3"
+    obj_path = build_coff(
+        tmp_path / "tfloat.obj",
+        [
+            {
+                "name": ".text",
+                "data": obj_code,
+                "relocs": [(2, 1, IMAGE_REL_I386_DIR32)],
+            },
+            {"name": ".rdata", "data": good_val},
+        ],
+        [
+            {"name": "_fn", "value": 0, "section": 1},
+            {"name": "$T117", "value": 0, "section": 2},
+        ],
+    )
+    pe_ok = build_pe(
+        tmp_path / "tfloat_ok.exe",
+        [
+            {"name": ".text", "rva": 0x1000, "raw": pe_code},
+            {"name": ".rdata", "rva": 0x2000, "raw": good_val},
+        ],
+    )
+    res_ok = compare(
+        Coff(obj_path),
+        Pe(pe_ok),
+        [{"address": 0x00401000, "symbol": "_fn", "size": len(pe_code)}],
+    )
+    assert res_ok[0]["verdict"] == "match"
+
+    pe_bad = build_pe(
+        tmp_path / "tfloat_bad.exe",
+        [
+            {"name": ".text", "rva": 0x1000, "raw": pe_code},
+            {"name": ".rdata", "rva": 0x2000, "raw": bad_val},
+        ],
+    )
+    res_bad = compare(
+        Coff(obj_path),
+        Pe(pe_bad),
+        [{"address": 0x00401000, "symbol": "_fn", "size": len(pe_code)}],
+    )
+    assert res_bad[0]["verdict"] != "match"
+    assert any("Literal content mismatch" in err and "$T117" in err for err in res_bad[0]["errors"])
