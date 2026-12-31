@@ -1,0 +1,24 @@
+# Never commit game files, executables, disassembly, packs, or build output.
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.idb
+*.i64
+*.bnnd
+*.zip
+*.iso
+*.cab
+*.msi
+/local/
+/work/
+/toolchain/
+/wineprefix/
+/out/
+/obj/
+results*.json
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

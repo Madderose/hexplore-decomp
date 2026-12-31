@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "Q3",
+      "kind": "refuse",
+      "title": "No decompiler leftovers",
+      "text": "Do not leave raw decompiler types, helper macros, or generated placeholder variable names such as undefined1/2/4/8, CONCAT, SUB, ZEXT, SEXT, param_N, uVar/iVar/fVar/pVarN, local_<hex>, or in_<REG>. Ordinary variable names such as local_count or in_out_count are allowed.",
+      "fix": "Use real C/C++ types from include/ and give every parameter and local a descriptive name."
+    },
+    {
+      "id": "Q4",
+      "kind": "refuse",
+      "title": "Fields by name",
+      "text": "Do not access struct or class members via raw pointer offset arithmetic such as *(type*)((char*)ptr + 0x...) unless annotated with // RULE-EXCEPTION: Q4.",
+      "fix": "Declare and use named struct/class fields in include/ instead of raw byte offsets."
+    },
+    {
+      "id": "Q5",
+      "kind": "refuse",
+      "title": "Shared types only",
+      "text": "Do not privately redefine structs, classes, unions, or enums that are already defined in include/.",
+      "fix": "Include the shared header from include/ instead of redefining the type locally."
+    },
+    {
+      "id": "Q6",
+      "kind": "refuse",
+      "title": "One name, one address, one definition",
+      "text": "Every function or global symbol name must bind to exactly one address across build/symbols.json and build/units.json.",
+      "fix": "Use the existing bound name for that address, or choose a unique name."
+    },
+    {
+      "id": "Q7",
+      "kind": "refuse",
+      "title": "No fakematches or unannotated inline assembly",
+      "text": "Do not use __asm, _asm, or asm(...) blocks unless annotated with // ORIGINAL-ASM: or // RULE-EXCEPTION: Q7. Do not use volatile register-steering tricks or dummy steering blocks unless annotated with // RULE-EXCEPTION: Q7.",
+      "fix": "Rewrite the logic in idiomatic C/C++ that matches the compiler output, or document a verified exception."
+    },
+    {
+      "id": "Q9",
+      "kind": "flag",
+      "title": "Real names with provenance tags",
+      "text": "Functions should carry a // @hexplore 0xADDR annotation and a provenance comment (// src: EXE|CRT_LIB|COMMUNITY|GUESS). Placeholder names such as FUN_00xxxxxx are accepted during staging but flagged as open naming work.",
+      "fix": "Add // @hexplore 0xADDR and // src: <source> above the function definition and replace FUN_ placeholders once identified."
+    }
+  ]
+}

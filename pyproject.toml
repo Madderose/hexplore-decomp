@@ -1,0 +1,18 @@
+[project]
+name = "hexplore-decomp"
+version = "0.1.0"
+description = "Byte-exact matching decompilation harness for Hexplore (1998) PC, modeled on fnv_decomp and f4_decomp."
+requires-python = ">=3.10"
+dependencies = [
+    "capstone>=5.0",
+    "pefile>=2023.2.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["tools"]
+testpaths = ["tests"]
