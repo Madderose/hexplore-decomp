@@ -1,0 +1,224 @@
+"""Pluggable vintage Win32 compiler runner (native on Windows, Wine on Linux)."""
+
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+from typing import Sequence
+
+COMPILERS: dict[str, dict[str, str]] = {
+    "msvc5": {
+        "env": "HEXPLORE_MSVC5_ROOT",
+        "bin": "VC/bin",
+        "default_tool": "cl.exe",
+        "description": "Microsoft Visual C++ 5.0",
+    },
+    "msvc6": {
+        "env": "HEXPLORE_MSVC6_ROOT",
+        "bin": "VC98/bin",
+        "default_tool": "cl.exe",
+        "description": "Microsoft Visual C++ 6.0",
+    },
+    "msvc71": {
+        "env": "HEXPLORE_MSVC71_ROOT",
+        "bin": "Vc7/bin",
+        "default_tool": "cl.exe",
+        "description": "Microsoft Visual C++ .NET 2003 (7.1)",
+    },
+    "msvc8": {
+        "env": "HEXPLORE_MSVC8_ROOT",
+        "bin": "VC/bin",
+        "default_tool": "cl.exe",
+        "description": "Microsoft Visual C++ 2005 (8.0)",
+    },
+    "msvc9": {
+        "env": "HEXPLORE_MSVC9_ROOT",
+        "bin": "VC/bin",
+        "default_tool": "cl.exe",
+        "description": "Microsoft Visual C++ 2008 (9.0)",
+    },
+    "watcom": {
+        "env": "HEXPLORE_WATCOM_ROOT",
+        "bin": "binnt",
+        "default_tool": "wcl386.exe",
+        "description": "Open Watcom / Watcom C/C++",
+    },
+}
+
+TOOL_NAMES = ("cl", "link", "dumpbin", "undname", "wcc386", "wcl386", "wlink")
+
+_PATH_FLAG_PREFIXES = (
+    "/I",
+    "/Fo",
+    "/Fe",
+    "/OUT:",
+    "/LIBPATH:",
+    "-i=",
+    "-fo=",
+)
+
+_FALLBACK_BIN_DIRS = {
+    "msvc5": ("VC/bin", "bin"),
+    "msvc6": ("VC98/bin", "VC/bin", "bin"),
+    "msvc71": ("Vc7/bin", "VC/bin", "bin"),
+    "msvc8": ("VC/bin",),
+    "msvc9": ("VC/bin",),
+    "watcom": ("binnt",),
+}
+
+
+def _find_tool_exe(root: Path, compiler: str, tool_exe: str) -> Path | None:
+    """Locate ``tool_exe`` under ``root`` checking canonical compiler bin subdirs."""
+    candidates = _FALLBACK_BIN_DIRS.get(compiler, (COMPILERS[compiler]["bin"],))
+    for sub in candidates:
+        path = root / sub / tool_exe
+        if path.is_file():
+            return path
+    return None
+
+
+def compiler_root(name: str = "msvc6") -> Path:
+    """Resolve and validate the installation root directory for ``name``."""
+    if name not in COMPILERS:
+        raise ValueError(f"Unknown compiler {name!r}; expected one of {sorted(COMPILERS)}")
+    meta = COMPILERS[name]
+    raw_root = os.environ.get(meta["env"]) or os.environ.get("HEXPLORE_COMPILER_ROOT")
+    if not raw_root:
+        raise RuntimeError(
+            f"Compiler root not configured: set {meta['env']} or HEXPLORE_COMPILER_ROOT"
+        )
+    root = Path(raw_root)
+    if _find_tool_exe(root, name, meta["default_tool"]) is None:
+        raise FileNotFoundError(
+            f"Expected {meta['default_tool']} under {root / meta['bin']}"
+        )
+    return root
+
+
+def windows_path(path: str | os.PathLike[str]) -> str:
+    """Convert a POSIX path such as ``/a/b/c`` into a Wine Windows path ``Z:\\a\\b\\c``."""
+    text = os.fspath(path)
+    if len(text) >= 2 and text[1] == ":" and text[0].isalpha():
+        return text.replace("/", "\\")
+    converted = text.replace("/", "\\")
+    if converted.startswith("\\"):
+        return f"Z:{converted}"
+    return converted
+
+
+def _convert_arg(arg: str) -> str:
+    """Convert path-bearing compiler flags and existing absolute paths for Wine."""
+    for prefix in _PATH_FLAG_PREFIXES:
+        if arg.startswith(prefix) and len(arg) > len(prefix):
+            val = arg[len(prefix) :]
+            if val.startswith("/"):
+                return prefix + windows_path(val)
+            return arg
+    if arg.startswith("/") and os.path.exists(arg):
+        return windows_path(arg)
+    return arg
+
+
+def _start_wineserver(env: dict[str, str]) -> None:
+    """Launch ``wineserver -p`` detached so Wine does not hold stdout/stderr pipes."""
+    try:
+        subprocess.Popen(
+            ["wineserver", "-p"],
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except FileNotFoundError:
+        pass
+
+
+def run(
+    tool: str,
+    compiler: str = "msvc6",
+    arguments: Sequence[str] = (),
+) -> int:
+    """Run a vintage Win32 compiler/linker tool and stream combined output."""
+    if tool not in TOOL_NAMES:
+        raise ValueError(f"Unsupported tool {tool!r}; expected one of {TOOL_NAMES}")
+    root = compiler_root(compiler)
+    exe_name = tool if tool.lower().endswith(".exe") else f"{tool}.exe"
+    exe_path = _find_tool_exe(root, compiler, exe_name)
+    if exe_path is None:
+        raise FileNotFoundError(
+            f"Tool {exe_name} not found under {root / COMPILERS[compiler]['bin']}"
+        )
+
+    args = list(arguments)
+    if os.name == "nt":
+        cmd = [str(exe_path), *args]
+        env = os.environ.copy()
+    else:
+        wineprefix = os.environ.get("HEXPLORE_WINEPREFIX")
+        if not wineprefix:
+            raise RuntimeError(
+                "HEXPLORE_WINEPREFIX must be set when running vintage compilers via Wine"
+            )
+        env = os.environ.copy()
+        env["WINEPREFIX"] = wineprefix
+        env.setdefault("WINEDEBUG", "-all")
+        _start_wineserver(env)
+
+        converted: list[str] = []
+        convert_next = False
+        for arg in args:
+            if convert_next:
+                converted.append(windows_path(arg) if arg.startswith("/") else arg)
+                convert_next = False
+                continue
+            if arg in ("/I", "/Fo", "/Fe"):
+                converted.append(arg)
+                convert_next = True
+                continue
+            converted.append(_convert_arg(arg))
+        cmd = ["wine", str(exe_path), *converted]
+
+    proc = subprocess.run(
+        cmd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    if proc.stdout:
+        sys.stdout.buffer.write(proc.stdout)
+        sys.stdout.buffer.flush()
+    return proc.returncode
+
+
+def _main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run a vintage Win32 compiler tool.")
+    parser.add_argument(
+        "--compiler",
+        default="msvc6",
+        choices=sorted(COMPILERS),
+        help="Compiler preset (default: msvc6)",
+    )
+    parser.add_argument(
+        "--tool",
+        default="cl",
+        choices=TOOL_NAMES,
+        help="Tool executable to run (default: cl)",
+    )
+    parser.add_argument(
+        "arguments",
+        nargs=argparse.REMAINDER,
+        help="Arguments forwarded to the compiler tool",
+    )
+    args = parser.parse_args(argv)
+    forwarded = list(args.arguments)
+    if forwarded and forwarded[0] == "--":
+        forwarded = forwarded[1:]
+    return run(args.tool, args.compiler, forwarded)
+
+
+if __name__ == "__main__":
+    sys.exit(_main())
