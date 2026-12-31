@@ -588,3 +588,23 @@ def test_compiler_msvc4_preset(tmp_path: Path, monkeypatch) -> None:
     cl.write_bytes(b"")
     monkeypatch.setenv("HEXPLORE_MSVC4_ROOT", str(tmp_path))
     assert compiler.compiler_root("msvc4") == tmp_path
+
+
+def test_compiler_case_insensitive_and_env_dirs(tmp_path: Path, monkeypatch) -> None:
+    bin_dir = tmp_path / "MSDEV" / "BIN"
+    inc_dir = tmp_path / "MSDEV" / "INCLUDE"
+    lib_dir = tmp_path / "MSDEV" / "LIB"
+    mfc_inc = tmp_path / "MSDEV" / "MFC" / "INCLUDE"
+    for d in (bin_dir, inc_dir, lib_dir, mfc_inc):
+        d.mkdir(parents=True)
+    cl = bin_dir / "CL.EXE"
+    cl.write_bytes(b"")
+    monkeypatch.setenv("HEXPLORE_MSVC4_ROOT", str(tmp_path))
+    assert compiler.compiler_root("msvc4") == tmp_path
+    found = compiler._find_tool_exe(tmp_path, "msvc4", "cl.exe")
+    assert found == cl
+    b_dirs, i_dirs, l_dirs = compiler._compiler_env_dirs(tmp_path, "msvc4", cl)
+    assert bin_dir in b_dirs
+    assert inc_dir in i_dirs
+    assert mfc_inc in i_dirs
+    assert lib_dir in l_dirs

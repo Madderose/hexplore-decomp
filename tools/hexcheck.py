@@ -648,7 +648,7 @@ def create_pack(
     exe_path: str | Path,
     address: int | str,
     out_dir: str | Path,
-    compiler: str = "msvc6",
+    compiler: str = "msvc4",
     flags: list[str] | None = None,
     symbols: dict[str, Any] | str | Path | None = None,
     function_index: list[dict[str, Any]] | str | Path | None = None,
@@ -783,7 +783,7 @@ def check_candidate(
     import compare as cmp_mod
     import compiler as compiler_mod
 
-    compiler_name = pack_meta.get("compiler", "msvc6")
+    compiler_name = pack_meta.get("compiler", "msvc4")
     tool = "wcc386" if compiler_name == "watcom" else "cl"
     inc_dir = Path(include_dir) if include_dir else (REPO_ROOT / "include")
     base_flags = pack_meta.get("flags") or []
@@ -912,7 +912,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", help="Output directory for --pack.")
     parser.add_argument("--exe", help="Path to target PE32 executable.")
     parser.add_argument("--size", type=int, help="Override function byte size for --disasm.")
-    parser.add_argument("--compiler", default="msvc6", help="Compiler key for --pack.")
+    parser.add_argument("--compiler", default="msvc4", help="Compiler key for --pack.")
     parser.add_argument("--flags", nargs="*", default=None, help="Compiler flags for --pack.")
     parser.add_argument("--symbols", help="Path to symbols.json.")
     parser.add_argument("--function-index", help="Path to function_index.json.")
@@ -922,6 +922,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Output JSON result.")
     args = parser.parse_args(argv)
 
+    default_syms = args.symbols
+    if default_syms is None and (REPO_ROOT / "build" / "symbols.json").is_file():
+        default_syms = str(REPO_ROOT / "build" / "symbols.json")
+    default_idx = args.function_index
+    if default_idx is None and (REPO_ROOT / "build" / "function_index.json").is_file():
+        default_idx = str(REPO_ROOT / "build" / "function_index.json")
+
     if args.disasm:
         if not args.exe:
             parser.error("--disasm requires --exe")
@@ -929,8 +936,8 @@ def main(argv: list[str] | None = None) -> int:
             exe_path=args.exe,
             address=args.disasm,
             size=args.size,
-            symbols=args.symbols,
-            function_index=args.function_index,
+            symbols=default_syms,
+            function_index=default_idx,
         )
         sys.stdout.write(text)
         return 0
@@ -963,8 +970,8 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.out,
             compiler=args.compiler,
             flags=args.flags,
-            symbols=args.symbols,
-            function_index=args.function_index,
+            symbols=default_syms,
+            function_index=default_idx,
             force=args.force,
         )
         print(f"Created pack at {out_path}")

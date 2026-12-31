@@ -940,7 +940,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_submit.add_argument("--exe", default=None)
     p_submit.add_argument("--pack", default=None)
     p_submit.add_argument("--unit", default=None)
-    p_submit.add_argument("--compiler", default="msvc6")
+    p_submit.add_argument("--compiler", default="msvc4")
     p_submit.add_argument("--flags", default="/O2 /MT")
     p_submit.add_argument("--model", default="gemini-helium")
     p_submit.add_argument("--skip-verify-for-test", action="store_true")

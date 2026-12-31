@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from typing import Sequence
 
 COMPILERS: dict[str, dict[str, str]] = {
@@ -77,17 +78,67 @@ _FALLBACK_BIN_DIRS = {
 }
 
 
+def _resolve_ci(base: Path, rel: str) -> Path | None:
+    """Resolve a relative POSIX path under ``base`` case-insensitively."""
+    cur = base
+    for part in Path(rel).parts:
+        if not cur.is_dir():
+            return None
+        direct = cur / part
+        if direct.exists():
+            cur = direct
+            continue
+        target = part.lower()
+        match = None
+        for entry in cur.iterdir():
+            if entry.name.lower() == target:
+                match = entry
+                break
+        if match is None:
+            return None
+        cur = match
+    return cur
+
+
 def _find_tool_exe(root: Path, compiler: str, tool_exe: str) -> Path | None:
-    """Locate ``tool_exe`` under ``root`` checking canonical compiler bin subdirs."""
+    """Locate ``tool_exe`` under ``root`` checking canonical compiler bin subdirs case-insensitively."""
     candidates = _FALLBACK_BIN_DIRS.get(compiler, (COMPILERS[compiler]["bin"],))
     for sub in candidates:
-        path = root / sub / tool_exe
-        if path.is_file():
+        path = _resolve_ci(root, f"{sub}/{tool_exe}")
+        if path is not None and path.is_file():
             return path
     return None
 
 
-def compiler_root(name: str = "msvc6") -> Path:
+def _compiler_env_dirs(root: Path, compiler: str, exe_path: Path) -> tuple[list[Path], list[Path], list[Path]]:
+    """Return ``(bin_dirs, include_dirs, lib_dirs)`` for ``exe_path`` under ``root``."""
+    bin_dirs: list[Path] = [exe_path.parent]
+    include_dirs: list[Path] = []
+    lib_dirs: list[Path] = []
+
+    toolchain_base = exe_path.parent.parent
+    candidates_inc = ("include", "mfc/include", "atlmfc/include")
+    candidates_lib = ("lib", "mfc/lib", "atlmfc/lib")
+    for base in (toolchain_base, root):
+        for rel in candidates_inc:
+            d = _resolve_ci(base, rel)
+            if d is not None and d.is_dir() and d not in include_dirs:
+                include_dirs.append(d)
+        for rel in candidates_lib:
+            d = _resolve_ci(base, rel)
+            if d is not None and d.is_dir() and d not in lib_dirs:
+                lib_dirs.append(d)
+    if compiler == "watcom":
+        d = _resolve_ci(root, "h")
+        if d is not None and d.is_dir() and d not in include_dirs:
+            include_dirs.append(d)
+        d = _resolve_ci(root, "lib386")
+        if d is not None and d.is_dir() and d not in lib_dirs:
+            lib_dirs.append(d)
+    return bin_dirs, include_dirs, lib_dirs
+
+
+def compiler_root(name: str = "msvc4") -> Path:
     """Resolve and validate the installation root directory for ``name``."""
     if name not in COMPILERS:
         raise ValueError(f"Unknown compiler {name!r}; expected one of {sorted(COMPILERS)}")
@@ -146,7 +197,7 @@ def _start_wineserver(env: dict[str, str]) -> None:
 
 def run(
     tool: str,
-    compiler: str = "msvc6",
+    compiler: str = "msvc4",
     arguments: Sequence[str] = (),
 ) -> int:
     """Run a vintage Win32 compiler/linker tool and stream combined output."""
@@ -160,10 +211,19 @@ def run(
             f"Tool {exe_name} not found under {root / COMPILERS[compiler]['bin']}"
         )
 
+    bin_dirs, include_dirs, lib_dirs = _compiler_env_dirs(root, compiler, exe_path)
     args = list(arguments)
     if os.name == "nt":
         cmd = [str(exe_path), *args]
         env = os.environ.copy()
+        extra_path = ";".join(str(d) for d in bin_dirs)
+        env["PATH"] = f"{extra_path};{env['PATH']}" if env.get("PATH") else extra_path
+        if include_dirs:
+            inc_val = ";".join(str(d) for d in include_dirs)
+            env["INCLUDE"] = f"{inc_val};{env['INCLUDE']}" if env.get("INCLUDE") else inc_val
+        if lib_dirs:
+            lib_val = ";".join(str(d) for d in lib_dirs)
+            env["LIB"] = f"{lib_val};{env['LIB']}" if env.get("LIB") else lib_val
     else:
         wineprefix = os.environ.get("HEXPLORE_WINEPREFIX")
         if not wineprefix:
@@ -173,6 +233,14 @@ def run(
         env = os.environ.copy()
         env["WINEPREFIX"] = wineprefix
         env.setdefault("WINEDEBUG", "-all")
+        win_bins = ";".join(windows_path(d) for d in bin_dirs)
+        env["WINEPATH"] = f"{win_bins};{env['WINEPATH']}" if env.get("WINEPATH") else win_bins
+        if include_dirs:
+            win_incs = ";".join(windows_path(d) for d in include_dirs)
+            env["INCLUDE"] = f"{win_incs};{env['INCLUDE']}" if env.get("INCLUDE") else win_incs
+        if lib_dirs:
+            win_libs = ";".join(windows_path(d) for d in lib_dirs)
+            env["LIB"] = f"{win_libs};{env['LIB']}" if env.get("LIB") else win_libs
         _start_wineserver(env)
 
         converted: list[str] = []
@@ -189,14 +257,21 @@ def run(
             converted.append(_convert_arg(arg))
         cmd = ["wine", str(exe_path), *converted]
 
-    proc = subprocess.run(
-        cmd,
-        env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if proc.stdout:
-        sys.stdout.buffer.write(proc.stdout)
+    # Capture output via a temp file so detached Wine helpers (winedevice.exe)
+    # cannot hold a pipe write-end open and deadlock subprocess.run().
+    with tempfile.TemporaryFile() as out_f:
+        proc = subprocess.run(
+            cmd,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=out_f,
+            stderr=subprocess.STDOUT,
+            close_fds=True,
+        )
+        out_f.seek(0)
+        output = out_f.read()
+    if output:
+        sys.stdout.buffer.write(output)
         sys.stdout.buffer.flush()
     return proc.returncode
 
@@ -205,9 +280,9 @@ def _main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run a vintage Win32 compiler tool.")
     parser.add_argument(
         "--compiler",
-        default="msvc6",
+        default="msvc4",
         choices=sorted(COMPILERS),
-        help="Compiler preset (default: msvc6)",
+        help="Compiler preset (default: msvc4)",
     )
     parser.add_argument(
         "--tool",

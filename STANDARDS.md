@@ -25,7 +25,7 @@ Rules come from [`build/standards.json`](build/standards.json):
 
 ---
 
-## Q3 — No decompiler leftovers (`refuse`)
+## Q3: No decompiler leftovers (`refuse`)
 
 > Do not leave raw decompiler types, helper macros, or generated placeholder variable names such as `undefined1/2/4/8`, `CONCAT`, `SUB`, `ZEXT`, `SEXT`, `param_N`, `uVar/iVar/fVar/pVarN`, `local_<hex>`, or `in_<REG>`. Ordinary variable names such as `local_count` or `in_out_count` are allowed.
 >
@@ -58,7 +58,7 @@ u32 example_add(s32 base_value, u32 delta)
 
 ---
 
-## Q4 — Fields by name (`refuse`)
+## Q4: Fields by name (`refuse`)
 
 > Do not access struct or class members via raw pointer offset arithmetic such as `*(type*)((char*)ptr + 0x...)` unless annotated with `// RULE-EXCEPTION: Q4`.
 >
@@ -90,7 +90,7 @@ If an offset genuinely cannot yet be mapped cleanly to a named field, annotate t
 
 ---
 
-## Q5 — Shared types only (`refuse`)
+## Q5: Shared types only (`refuse`)
 
 > Do not privately redefine structs, classes, unions, or enums that are already defined in `include/`.
 >
@@ -98,7 +98,7 @@ If an offset genuinely cannot yet be mapped cleanly to a named field, annotate t
 
 **Bad:**
 ```c
-/* In src/staging/fun_example.cpp — duplicates a struct already in include/ */
+/* In src/staging/fun_example.cpp: duplicates a struct already in include/ */
 struct ExampleHeader {
     u32 magic;
     u32 version;
@@ -123,7 +123,7 @@ u32 get_version(const struct ExampleHeader* hdr)
 
 ---
 
-## Q6 — One name, one address, one definition (`refuse`)
+## Q6: One name, one address, one definition (`refuse`)
 
 > Every function or global symbol name must bind to exactly one address across `build/symbols.json` and `build/units.json`.
 >
@@ -153,7 +153,7 @@ Do not define two translation units that both emit the same symbol name, and do 
 
 ---
 
-## Q7 — No fakematches or unannotated inline assembly (`refuse`)
+## Q7: No fakematches or unannotated inline assembly (`refuse`)
 
 > Do not use `__asm`, `_asm`, or `asm(...)` blocks unless annotated with `// ORIGINAL-ASM:` or `// RULE-EXCEPTION: Q7`. Do not use volatile register-steering tricks or dummy steering blocks unless annotated with `// RULE-EXCEPTION: Q7`.
 >
@@ -189,7 +189,7 @@ s32 clamp_positive(s32 value)
 
 ---
 
-## Q9 — Real names with provenance tags (`flag`)
+## Q9: Real names with provenance tags (`flag`)
 
 > Functions should carry a `// @hexplore 0xADDR` annotation and a provenance comment (`// src: EXE|CRT_LIB|COMMUNITY|GUESS`). Placeholder names such as `FUN_00xxxxxx` are accepted during staging but flagged as open naming work.
 >
@@ -203,7 +203,7 @@ s32 FUN_00401000(s32 count)
 }
 ```
 
-**Good (staging — honest placeholder, annotated):**
+**Good (staging: honest placeholder, annotated):**
 ```c
 // @hexplore 0x00401000
 // src: EXE 0x00401000

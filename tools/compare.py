@@ -477,6 +477,9 @@ def compare(
     entries = _normalize_manifest(manifest)
 
     addr_map: dict[str, int] = {}
+    if isinstance(manifest, dict) and isinstance(manifest.get("symbols"), dict):
+        for k, v in manifest["symbols"].items():
+            addr_map[k] = address_number(v)
     if names:
         for k, v in names.items():
             addr_map[k] = address_number(v)

@@ -1,4 +1,4 @@
-# Agent Playbook (Gemini Helium Swarm)
+# Agent playbook (Gemini Helium swarm)
 
 Operational guide for **Gemini Helium** agents working on `hexplore-decomp`. Read [`STANDARDS.md`](STANDARDS.md) and [`build/standards.json`](build/standards.json) before editing source files.
 
@@ -62,11 +62,11 @@ Execute one function at a time using this exact sequence:
 - **Never commit** `local/`, `.exe`, `.dll`, `.obj`, `.lib`, `.pdb`, `.idb`, `.i64`, `.bnnd`, raw disassembly, packs, or copyrighted game bytes.
 - **Never weaken `build/units.json`** (do not drop functions, shrink byte counts, loosen expectations, or alter target hashes to make checks pass).
 - **Never edit `tools/` or `.github/`** during matching tasks. If you hit a harness bug, stop and report it instead of patching the checker.
-- **Never run `git init`, `git clone`, or `git worktree`** inside Nextcloud-synced folders.
+- **Never run `git init`, `git clone`, or `git worktree`** inside cloud-synced folders.
 - **Never bypass `build/standards.json` rules** with unannotated inline asm or volatile register-steering fakematches. Use `// RULE-EXCEPTION: <rule>, <reason>` or `// ORIGINAL-ASM: <evidence>` only when genuinely justified and documented.
 - **Stop and `giveup` when stalled.** Do not loop endlessly rewriting the same failing function. Record `category`, `reason`, and `best_code` clearly and move on.
 
-## Verification & naming discipline
+## Verification and naming discipline
 
 - **Honest naming:** If a function's purpose is genuinely unclear from its code, strings, imports, and callers, keep the honest placeholder name `FUN_00xxxxxx` with `// @hexplore 0x00xxxxxx` and `// src: EXE 0x00xxxxxx`. **Never invent misleading names** just to look complete or silence `Q9`.
 - **When you do know the name:** Check `build/symbols.json` and `include/hexplore_funcs.h` first to preserve uniqueness (`Q6`), then use a concise, accurate `snake_case` or subsystem-matching name with the proper `// src:` provenance tag (`EXE`, `CRT_LIB`, `COMMUNITY`, or `GUESS`).

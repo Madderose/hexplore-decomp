@@ -4,7 +4,9 @@
 
 A clean-room, byte-exact matching decompilation harness for **Hexplore (1998, PC)**, modeled on [`momusdigital/fnv_decomp`](https://github.com/momusdigital/fnv_decomp), [`momusdigital/f4_decomp`](https://github.com/momusdigital/f4_decomp), and [`momusdigital/f3_decomp`](https://github.com/momusdigital/f3_decomp).
 
-## What this project is — and is not
+Maintained by [Madderose](https://github.com/Madderose). If this project is useful to you, you can support it on [Ko-fi](https://ko-fi.com/madderose).
+
+## What this project is and is not
 
 **This project is:**
 - A research, modding, and software-preservation workspace for reconstructing readable C/C++ source code that compiles back to the exact machine-code bytes of the original retail Windows executable.
@@ -13,6 +15,13 @@ A clean-room, byte-exact matching decompilation harness for **Hexplore (1998, PC
 **This project is not:**
 - A distribution of Hexplore, its executable, DLLs, assets, audio, textures, data files, raw disassembly, or copyrightable bytes.
 - A crack, bypass, or playable download. **You must supply your own legally owned copy** of Hexplore (1998) PC and place its executable under the gitignored `local/` directory.
+
+## Target executable details
+
+Analysis of the GOG v1.0 release (`Hexplore V1.0.0.0`, PE timestamp `1998-04-21T12:29:44Z`, `ImageBase 0x00400000`, `EntryPoint 0x0042bde0`) confirms:
+- **Compiler:** Microsoft Visual C++ 4.1 (PE linker version `3.10`, statically linked CRT, no Rich header).
+- **Executable sections:** `.text` holds the unpacked x86 game code (`201,728` bytes, `715` discovered functions including `5` thunks). The GOG build also carries a leftover `.cms_t` section (`44,544` bytes raw) from a removed wrapper stub; exclude it during analysis with `--exclude-section .cms_t`.
+- **DirectX and multimedia imports:** `DDRAW.dll`, `DSOUND.dll`, and `smackw32.dll`.
 
 ## Repository layout
 
@@ -27,7 +36,7 @@ A clean-room, byte-exact matching decompilation harness for **Hexplore (1998, PC
 | `.github/` | Continuous integration workflows (syntax/standards checks and, where configured, matching verification). |
 | `local/` | **Gitignored.** Your legally owned `hexplore.exe`, analysis reports, disassembly packs, scratch builds, and queue state. Never commit anything from here. |
 
-## Environment & toolchain setup
+## Environment and toolchain setup
 
 ### 1. Python environment (3.10+)
 
@@ -43,18 +52,17 @@ Run the test suite to verify the Python environment:
 uv run pytest
 ```
 
-### 2. Linux Wine & archive extraction tools
+### 2. Linux Wine and archive extraction tools
 
-On Linux hosts, the original Windows x86 compilers (MSVC / Watcom) run under Wine. Install Wine and extraction utilities (`7zip`, `cabextract`, `msitools`) to unpack compiler installers locally.
+On Linux hosts, the original Windows x86 compilers (MSVC / Watcom) run under Wine with a 32-bit prefix (`WINEARCH=win32`). Install `wine`, `wine32`, `wine64`, `7zip`, `cabextract`, and `msitools` using your distribution's package manager (for example, `apt install wine wine64 wine32 7zip cabextract msitools` on Debian after enabling `i386` multiarch).
 
-On managed **`cluster-5900x`** workstations, request package installation through the Tier B **`t3-request-elevation`** workflow rather than installing packages or invoking `sudo` directly.
+### 3. Compiler and Wine environment variables
 
-### 3. Compiler & Wine environment variables
-
-Configure the compiler roots for whichever toolchain(s) match your target build of Hexplore:
+Configure the compiler roots for whichever toolchain matches your target build of Hexplore:
 
 | Environment variable | Purpose |
 | --- | --- |
+| `HEXPLORE_MSVC4_ROOT` | Root directory of a local Microsoft Visual C++ 4.x installation (default preset `msvc4`, matching Hexplore's linker `3.10`). |
 | `HEXPLORE_MSVC5_ROOT` | Root directory of a local Microsoft Visual C++ 5.0 installation. |
 | `HEXPLORE_MSVC6_ROOT` | Root directory of a local Microsoft Visual C++ 6.0 installation. |
 | `HEXPLORE_MSVC71_ROOT` | Root directory of a local Microsoft Visual C++ 7.1 (2003) installation. |
@@ -62,9 +70,9 @@ Configure the compiler roots for whichever toolchain(s) match your target build 
 | `HEXPLORE_MSVC9_ROOT` | Root directory of a local Microsoft Visual C++ 9.0 (2008) installation. |
 | `HEXPLORE_WATCOM_ROOT` | Root directory of a local Watcom / Open Watcom C/C++ installation. |
 | `HEXPLORE_COMPILER_ROOT` | Generic fallback compiler root when overriding a single toolchain. |
-| `HEXPLORE_WINEPREFIX` | Path to the Wine prefix used to run Windows compilers on Linux (defaulting outside the repo or under gitignored paths). |
+| `HEXPLORE_WINEPREFIX` | Path to the Wine prefix used to run Windows compilers on Linux (kept outside the repo or under gitignored paths). |
 
-> Keep all compiler binaries, installers, and Wine prefixes outside git (or in gitignored paths such as `/toolchain/` and `/wineprefix/`).
+Keep all compiler binaries, installers, and Wine prefixes outside git (and avoid spaces in MSVC 4.x paths).
 
 ## End-to-end workflow
 
@@ -72,7 +80,7 @@ Place your legally owned executable at `local/hexplore.exe`, then run the harnes
 
 ```bash
 # 1. Inspect the PE executable, populate build/ metadata, and write a local report
-uv run python tools/analyze_exe.py --exe local/hexplore.exe --write-build --report local/analysis_report.md
+uv run python tools/analyze_exe.py --exe local/hexplore.exe --exclude-section .cms_t --write-build --report local/analysis_report.md
 
 # 2. Initialize the function-matching work queue from build/ metadata
 uv run python tools/swarm_queue.py init
@@ -115,7 +123,7 @@ Example:
 // src: EXE 0x00401000
 ```
 
-## License & legal notice
+## License and legal notice
 
 All original harness code, documentation, scripts, and clean-room reconstruction metadata in this repository are dedicated to the public domain under the **Creative Commons CC0 1.0 Universal** license. See [`LICENSE`](LICENSE) for the full legal text.
 

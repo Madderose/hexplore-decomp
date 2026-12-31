@@ -423,7 +423,7 @@ def compute_plan(
 
     affected_units.sort(key=_unit_source)
     shards = _partition_shards(affected_units, max_shards=max_shards)
-    compilers = sorted({str(u.get("compiler") or "msvc6") for u in affected_units})
+    compilers = sorted({str(u.get("compiler") or "msvc4") for u in affected_units})
 
     return {
         "base_sha": base_sha,
@@ -465,7 +465,7 @@ def _compare_unit_at_commits(
     coff_cls: Any,
 ) -> list[dict[str, Any]]:
     src = _unit_source(unit)
-    compiler_name = unit.get("compiler", "msvc6")
+    compiler_name = unit.get("compiler", "msvc4")
     flags = unit.get("flags", "/O2 /MT")
     functions = unit.get("functions", [])
     symbols_map = unit.get("symbols") or {}

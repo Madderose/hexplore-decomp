@@ -83,7 +83,7 @@ def check_unit(
     """Compile a single unit and compare its functions against ``pe``."""
     source = unit["source"]
     functions = unit.get("functions") or []
-    compiler_name = unit.get("compiler", "msvc6")
+    compiler_name = unit.get("compiler", "msvc4")
     tool_name = unit.get("tool", "wcl386" if compiler_name == "watcom" else "cl")
     raw_flags = unit.get("flags") or []
     flags = shlex.split(raw_flags) if isinstance(raw_flags, str) else list(raw_flags)
