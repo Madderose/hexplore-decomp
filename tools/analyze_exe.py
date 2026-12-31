@@ -307,9 +307,12 @@ def _scan_prologues(
         while i < n:
             b = data[i]
             after: int | None = None
+            cc_count = 0
             if b in (0xCC, 0x90):
                 j = i
                 while j < n and data[j] in (0xCC, 0x90):
+                    if data[j] == 0xCC:
+                        cc_count += 1
                     j += 1
                 after = j
                 i = j
@@ -326,13 +329,18 @@ def _scan_prologues(
             if after is not None and after < n:
                 # Skip any trailing padding immediately following a ret.
                 while after < n and data[after] in (0xCC, 0x90):
+                    if data[after] == 0xCC:
+                        cc_count += 1
                     after += 1
                 if after < n:
                     cand_va = base_va + after
-                    if (
-                        _matches_prologue(data, after)
-                        or _is_iat_thunk_at(data, after, iat_addrs)
-                        or _is_jmp_thunk_at(data, after, cand_va, exec_sections)
+                    is_iat = _is_iat_thunk_at(data, after, iat_addrs)
+                    if is_iat or (
+                        (cand_va % 16 == 0 or cc_count >= 2)
+                        and (
+                            _matches_prologue(data, after)
+                            or _is_jmp_thunk_at(data, after, cand_va, exec_sections)
+                        )
                     ):
                         found.add(cand_va)
     return found

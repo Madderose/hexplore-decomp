@@ -10,6 +10,7 @@ import argparse
 import fcntl
 import json
 import os
+import shlex
 import shutil
 import sqlite3
 import sys
@@ -186,10 +187,12 @@ def update_units_json_atomic(
     root: Path,
     unit_rel: str,
     compiler: str,
-    flags: str,
+    flags: str | list[str],
     fn_address: str,
     fn_name: str,
     fn_size: int,
+    fn_symbol: str | None = None,
+    symbols: dict[str, str] | None = None,
 ) -> dict[str, int]:
     units_path = root / DEFAULT_UNITS
     lock_path = root / DEFAULT_LOCK
@@ -197,6 +200,7 @@ def update_units_json_atomic(
     lock_path.parent.mkdir(parents=True, exist_ok=True)
 
     addr_norm = norm_addr(fn_address)
+    flags_list = shlex.split(flags) if isinstance(flags, str) else list(flags)
 
     with open(lock_path, "a+", encoding="utf-8") as lock_file:
         fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
@@ -217,18 +221,18 @@ def update_units_json_atomic(
                 entry = {
                     "source": unit_rel,
                     "compiler": compiler,
-                    "flags": flags,
+                    "flags": flags_list,
                     "functions": [],
                 }
                 units.append(entry)
             else:
                 entry["source"] = unit_rel
                 entry["compiler"] = compiler
-                entry["flags"] = flags
+                entry["flags"] = flags_list
 
             fn_entry = {
                 "address": addr_norm,
-                "symbol": fn_name,
+                "symbol": fn_symbol or fn_name,
                 "name": fn_name,
                 "size": int(fn_size),
             }
@@ -241,6 +245,11 @@ def update_units_json_atomic(
                     break
             if not replaced:
                 fns.append(fn_entry)
+
+            if symbols:
+                merged = dict(entry.get("symbols") or {})
+                merged.update(symbols)
+                entry["symbols"] = dict(sorted(merged.items()))
 
             totals = recompute_units_totals(doc)
             payload = json.dumps(doc, indent=2) + "\n"
@@ -606,16 +615,26 @@ def cmd_submit(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             return 1
 
         rule_flags: list[Any] = []
+        matched_flags: str | list[str] = args.flags
+        resolved_symbol: str | None = None
+        used_symbols: dict[str, str] = {}
         if not args.skip_verify_for_test:
             # Lazy import so swarm_queue works standalone while hexcheck develops in parallel.
             import hexcheck
 
-            pack_dir = Path(args.pack) if args.pack else None
+            if args.pack:
+                pack_dir: Path | None = Path(args.pack)
+            else:
+                auto_pack = root / "local" / "packs" / addr_hex(claim["address"])
+                pack_dir = auto_pack if auto_pack.is_dir() else None
             exe_path = Path(args.exe) if args.exe else None
             raw_result = hexcheck.check_candidate(source_path, pack_dir, exe_path)
             verdict_info = _read_verdict(raw_result)
             verdict = verdict_info.get("verdict")
             rule_flags = list(verdict_info.get("rule_flags") or [])
+            matched_flags = verdict_info.get("flags") or args.flags
+            resolved_symbol = (verdict_info.get("compare") or {}).get("symbol")
+            used_symbols = dict(verdict_info.get("symbols_used") or {})
             if verdict != "MATCH":
                 source_text = source_path.read_text(encoding="utf-8", errors="replace")
                 category = str(verdict_info.get("category") or verdict or "mismatch")
@@ -666,17 +685,20 @@ def cmd_submit(args: argparse.Namespace, root: Path, db_path: Path) -> int:
 
         dest_path = root / unit_rel
         dest_path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source_path, dest_path)
+        if source_path.resolve() != dest_path.resolve():
+            shutil.copy2(source_path, dest_path)
 
         fn_name = claim["name"] or f"FUN_{addr_hex(claim['address']).upper()}"
         totals = update_units_json_atomic(
             root=root,
             unit_rel=unit_rel,
             compiler=args.compiler,
-            flags=args.flags,
+            flags=matched_flags,
             fn_address=claim["address"],
             fn_name=fn_name,
             fn_size=int(claim["size"]),
+            fn_symbol=resolved_symbol or fn_name,
+            symbols=used_symbols,
         )
 
         rule_flags_json = json.dumps(rule_flags)
@@ -941,7 +963,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_submit.add_argument("--pack", default=None)
     p_submit.add_argument("--unit", default=None)
     p_submit.add_argument("--compiler", default="msvc4")
-    p_submit.add_argument("--flags", default="/O2 /MT")
+    p_submit.add_argument("--flags", default="/O2")
     p_submit.add_argument("--model", default="gemini-helium")
     p_submit.add_argument("--skip-verify-for-test", action="store_true")
     p_submit.add_argument("--json", action="store_true")

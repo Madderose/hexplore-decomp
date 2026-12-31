@@ -318,3 +318,27 @@ def test_exclude_sections_skips_dead_exec_section(tmp_path: Path) -> None:
     assert any(f["section"] == ".text" for f in res_excl["function_index"])
     assert res_excl["image_check"]["excluded_sections"] == [".cms_t"]
     assert all(p[0] != "0x00403000" for p in res_excl["image_check"]["probes"])
+
+
+def test_pairing_nop_inside_function_does_not_split(tmp_path: Path) -> None:
+    exe_path = tmp_path / "pairing_nop.exe"
+    _build_synthetic_pe32(exe_path)
+    raw = bytearray(exe_path.read_bytes())
+
+    e_lfanew = struct.unpack_from("<I", raw, 0x3C)[0]
+    sec_off = e_lfanew + 24 + 0xE0
+    _name, _vsize, _rva, _raw_size, raw_ptr = struct.unpack_from("<8sIIII", raw, sec_off)
+
+    # Function at 0x00401000 (16B-aligned) with an unaligned 0x90 + push ebx; push esi inside.
+    # It must NOT be split at the unaligned offset 0x00401009.
+    func_with_nop = b"\x55\x8b\xec\x85\xc0\x74\x02\x90\x53\x56\x5e\x5b\x5d\xc3"
+    assert len(func_with_nop) == 14
+    raw[raw_ptr : raw_ptr + 64] = func_with_nop.ljust(64, b"\xcc")
+    exe_path.write_bytes(bytes(raw))
+
+    res = analyze_exe(exe_path)
+    fn_addrs = {f["address"] for f in res["function_index"]}
+    assert "0x00401000" in fn_addrs
+    assert "0x00401008" not in fn_addrs
+    f0 = next(f for f in res["function_index"] if f["address"] == "0x00401000")
+    assert f0["size"] == len(func_with_nop)

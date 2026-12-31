@@ -716,15 +716,66 @@ def create_pack(
                 total += len(m.group(1).split())
         size = total
 
+    # Auto-populate symbols referenced by instructions in disassembly.
+    import pefile
+
+    data_ranges: list[tuple[int, int]] = []
+    pe = pefile.PE(str(exe_path), fast_load=True)
+    try:
+        pe_base = int(pe.OPTIONAL_HEADER.ImageBase)
+        for sec in pe.sections:
+            chars = int(sec.Characteristics)
+            if not (chars & 0x20000000):  # not IMAGE_SCN_MEM_EXECUTE
+                va_start = pe_base + int(sec.VirtualAddress)
+                span_sz = max(int(sec.Misc_VirtualSize), int(sec.SizeOfRawData))
+                data_ranges.append((va_start, va_start + span_sz))
+    finally:
+        pe.close()
+
+    import_names: dict[int, str] = {}
+    if isinstance(sym_data, dict):
+        for k, v in (sym_data.get("imports") or {}).items():
+            a = _parse_addr(k)
+            if a is not None and v:
+                s = str(v)
+                import_names[a] = s.split("!", 1)[1] if "!" in s else s
+
+    auto_symbols: dict[str, str] = {}
+    for line in disasm_text.splitlines():
+        m_line = re.match(r"^0x[0-9a-fA-F]+:\s+(?:[0-9a-fA-F]{2}\s+)+\s*([^;]*)", line)
+        if not m_line:
+            continue
+        op_part = m_line.group(1)
+        for m_hex in re.finditer(r"0x[0-9a-fA-F]+", op_part):
+            ref_int = int(m_hex.group(0), 16)
+            ref_hex = f"0x{ref_int:08x}"
+            if ref_int in func_names:
+                fn = func_names[ref_int]
+                auto_symbols[fn] = ref_hex
+                if not fn.startswith("_"):
+                    auto_symbols[f"_{fn}"] = ref_hex
+                auto_symbols[f"FUN_{ref_int:08x}"] = ref_hex
+                auto_symbols[f"_FUN_{ref_int:08x}"] = ref_hex
+            elif ref_int in import_names:
+                imp_fn = import_names[ref_int]
+                auto_symbols[f"__imp__{imp_fn}"] = ref_hex
+            elif any(lo <= ref_int < hi for lo, hi in data_ranges):
+                auto_symbols[f"DAT_{ref_int:08x}"] = ref_hex
+                auto_symbols[f"_DAT_{ref_int:08x}"] = ref_hex
+                auto_symbols[f"g_{ref_int:08x}"] = ref_hex
+                auto_symbols[f"_g_{ref_int:08x}"] = ref_hex
+
+    default_flags = list(flags) if flags is not None else ["/O2"]
     pack_meta = {
         "address": addr_hex,
         "size": size,
         "symbol": symbol_name,
         "compiler": compiler,
-        "flags": list(flags) if flags is not None else [],
-        "accept_also": [],
+        "flags": default_flags,
+        "accept_also": [["/O1"], ["/Ox"], ["/O2", "/Oy-"], ["/Od"]],
         "callees": callees,
         "strings": strings,
+        "symbols": auto_symbols,
     }
 
     out.mkdir(parents=True, exist_ok=True)
@@ -792,6 +843,17 @@ def check_candidate(
     for alt in accept_also:
         flag_sets.append(list(alt) if isinstance(alt, list) else str(alt).split())
 
+    merged_symbols: dict[str, str] = dict(pack_meta.get("symbols") or {})
+    for m_sym in re.finditer(
+        r"//\s*@sym\s+([A-Za-z_?@$][A-Za-z0-9_?@$]*)\s+(0x[0-9a-fA-F]+)",
+        source_text,
+    ):
+        sym_key = m_sym.group(1)
+        sym_addr = f"0x{int(m_sym.group(2), 16):08x}"
+        merged_symbols[sym_key] = sym_addr
+        if not sym_key.startswith(("_", "?")):
+            merged_symbols[f"_{sym_key}"] = sym_addr
+
     pe = cmp_mod.Pe(str(exe_path))
     target_addr = _parse_addr(pack_meta["address"])
     target_size = int(pack_meta["size"])
@@ -822,7 +884,7 @@ def check_candidate(
                 continue
 
             manifest = {
-                "symbols": pack_meta.get("symbols") or {},
+                "symbols": merged_symbols,
                 "functions": [
                     {
                         "address": pack_meta["address"],
@@ -834,11 +896,22 @@ def check_candidate(
             reports = cmp_mod.compare(coff, pe, manifest)
             report = reports[0]
             if report.get("verdict") == "match":
+                sym = coff.named(resolved_sym)
+                sec = coff.sections[sym["section"]]
+                start = int(sym["value"])
+                extent = int(report.get("compiled_extent", target_size))
+                used_symbols: dict[str, str] = {}
+                for rel_off, sym_idx, _kind in sec["relocs"]:
+                    if start <= rel_off < start + extent:
+                        t_sym = coff.symbols[sym_idx]
+                        if t_sym is not None and t_sym["name"] in merged_symbols:
+                            used_symbols[t_sym["name"]] = merged_symbols[t_sym["name"]]
                 return {
                     "verdict": "MATCH",
                     "lint": lint_res,
                     "flags": fl,
                     "compare": report,
+                    "symbols_used": used_symbols,
                 }
             original_bytes = pe.read(target_addr, target_size)
             sym = coff.named(resolved_sym)

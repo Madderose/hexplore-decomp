@@ -134,3 +134,87 @@ def test_hexcheck_check_candidate_match_and_mismatch(
     assert "original" in mismatch_res["diff"]
     assert "| yours" in mismatch_res["diff"]
     assert "!" in mismatch_res["diff"]
+
+
+def test_sym_directive_and_units_json_persistence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # mov eax, dword ptr [0x00440140]; ret
+    orig_code = b"\xa1\x40\x01\x44\x00\xc3"
+    pe_path = build_pe(
+        tmp_path / "game.exe",
+        [
+            {"name": ".text", "rva": 0x1000, "raw": orig_code},
+            {"name": ".data", "rva": 0x40000, "raw": b"\x00" * 0x200, "flags": 0xC0000040},
+        ],
+    )
+    pack_dir = tmp_path / "pack"
+    pack_dir.mkdir()
+    (pack_dir / "pack.json").write_text(
+        json.dumps(
+            {
+                "address": "0x00401000",
+                "size": len(orig_code),
+                "symbol": "FUN_00401000",
+                "compiler": "msvc4",
+                "flags": ["/O2"],
+                "accept_also": [],
+                "symbols": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    src_path = tmp_path / "fun_00401000.c"
+    src_path.write_text(
+        "// @hexplore 0x00401000\n"
+        "// src: EXE 0x00401000\n"
+        "// @sym g_counter 0x00440140\n"
+        "extern int g_counter;\n"
+        "int FUN_00401000(void) { return g_counter; }\n",
+        encoding="utf-8",
+    )
+
+    def _fake_run(tool: str, comp: str, args: list[str]) -> int:
+        fo_arg = next(a for a in args if a.startswith("/Fo"))
+        obj_out = Path(fo_arg[3:])
+        build_coff(
+            obj_out,
+            [
+                {
+                    "name": ".text",
+                    "data": b"\xa1\x00\x00\x00\x00\xc3",
+                    "flags": 0x60000020,
+                    "relocs": [(1, 1, compare.IMAGE_REL_I386_DIR32)],
+                }
+            ],
+            [
+                {"name": "_FUN_00401000", "value": 0, "section": 1},
+                {"name": "_g_counter", "value": 0, "section": 0},
+            ],
+        )
+        return 0
+
+    monkeypatch.setattr(compiler, "run", _fake_run)
+    res = hexcheck.check_candidate(src_path, pack_dir, pe_path)
+    assert res["verdict"] == "MATCH"
+    assert res["symbols_used"] == {"_g_counter": "0x00440140"}
+
+    totals = swarm_queue.update_units_json_atomic(
+        root=tmp_path,
+        unit_rel="src/staging/fun_00401000.c",
+        compiler="msvc4",
+        flags="/O2",
+        fn_address="0x00401000",
+        fn_name="FUN_00401000",
+        fn_size=len(orig_code),
+        fn_symbol="_FUN_00401000",
+        symbols=res["symbols_used"],
+    )
+    assert totals == {"units": 1, "functions": 1, "bytes": len(orig_code)}
+
+    doc = json.loads((tmp_path / "build" / "units.json").read_text(encoding="utf-8"))
+    unit = doc["units"][0]
+    assert unit["flags"] == ["/O2"]
+    assert unit["symbols"] == {"_g_counter": "0x00440140"}
+    assert unit["functions"][0]["symbol"] == "_FUN_00401000"
+    assert unit["functions"][0]["name"] == "FUN_00401000"

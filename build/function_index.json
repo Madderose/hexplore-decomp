@@ -457,7 +457,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00405dc0",
-    "callers_count": 4,
+    "callers_count": 3,
     "callees_count": 0,
     "strings": []
   },
@@ -475,7 +475,7 @@
   },
   {
     "address": "0x00406010",
-    "size": 53,
+    "size": 148,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00406010",
@@ -484,33 +484,13 @@
     "strings": []
   },
   {
-    "address": "0x00406045",
-    "size": 95,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00406045",
-    "callers_count": 0,
-    "callees_count": 1,
-    "strings": []
-  },
-  {
     "address": "0x004060b0",
-    "size": 417,
+    "size": 1708,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004060b0",
     "callers_count": 0,
-    "callees_count": 5,
-    "strings": []
-  },
-  {
-    "address": "0x00406251",
-    "size": 1291,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00406251",
-    "callers_count": 0,
-    "callees_count": 2,
+    "callees_count": 7,
     "strings": []
   },
   {
@@ -708,7 +688,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00406e10",
-    "callers_count": 4,
+    "callers_count": 3,
     "callees_count": 0,
     "strings": []
   },
@@ -824,51 +804,21 @@
   },
   {
     "address": "0x004071d0",
-    "size": 9,
+    "size": 169,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004071d0",
     "callers_count": 3,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x004071da",
-    "size": 159,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004071da",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
   {
     "address": "0x00407280",
-    "size": 9,
+    "size": 1826,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00407280",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040728a",
-    "size": 94,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040728a",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x004072e8",
-    "size": 1722,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004072e8",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -894,31 +844,11 @@
   },
   {
     "address": "0x00408250",
-    "size": 9,
+    "size": 1929,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00408250",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040825a",
-    "size": 97,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040825a",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x004082bb",
-    "size": 1822,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004082bb",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -944,21 +874,11 @@
   },
   {
     "address": "0x00408fe0",
-    "size": 10,
+    "size": 107,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00408fe0",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00408feb",
-    "size": 96,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00408feb",
-    "callers_count": 0,
     "callees_count": 0,
     "strings": []
   },
@@ -1034,21 +954,11 @@
   },
   {
     "address": "0x004095b0",
-    "size": 10,
+    "size": 752,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004095b0",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x004095bb",
-    "size": 741,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004095bb",
-    "callers_count": 0,
     "callees_count": 4,
     "strings": []
   },
@@ -1211,7 +1121,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040a650",
-    "callers_count": 20,
+    "callers_count": 19,
     "callees_count": 1,
     "strings": []
   },
@@ -1227,21 +1137,11 @@
   },
   {
     "address": "0x0040a760",
-    "size": 10,
+    "size": 355,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040a760",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040a76b",
-    "size": 344,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040a76b",
-    "callers_count": 0,
     "callees_count": 6,
     "strings": []
   },
@@ -1257,22 +1157,12 @@
   },
   {
     "address": "0x0040a970",
-    "size": 53,
+    "size": 82,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040a970",
     "callers_count": 2,
-    "callees_count": 2,
-    "strings": []
-  },
-  {
-    "address": "0x0040a9a5",
-    "size": 29,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040a9a5",
-    "callers_count": 0,
-    "callees_count": 1,
+    "callees_count": 3,
     "strings": []
   },
   {
@@ -1321,7 +1211,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040aa20",
-    "callers_count": 5,
+    "callers_count": 4,
     "callees_count": 0,
     "strings": []
   },
@@ -1337,61 +1227,21 @@
   },
   {
     "address": "0x0040ab10",
-    "size": 10,
+    "size": 1924,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040ab10",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040ab1b",
-    "size": 1448,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040ab1b",
-    "callers_count": 0,
     "callees_count": 5,
     "strings": []
   },
   {
-    "address": "0x0040b0c3",
-    "size": 128,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040b0c3",
-    "callers_count": 0,
-    "callees_count": 1,
-    "strings": []
-  },
-  {
-    "address": "0x0040b143",
-    "size": 337,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040b143",
-    "callers_count": 0,
-    "callees_count": 2,
-    "strings": []
-  },
-  {
     "address": "0x0040b2a0",
-    "size": 13,
+    "size": 969,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040b2a0",
-    "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040b2ae",
-    "size": 955,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040b2ae",
-    "callers_count": 0,
+    "callers_count": 1,
     "callees_count": 9,
     "strings": []
   },
@@ -1507,61 +1357,21 @@
   },
   {
     "address": "0x0040bee0",
-    "size": 10,
+    "size": 446,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040bee0",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040beeb",
-    "size": 111,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040beeb",
-    "callers_count": 0,
-    "callees_count": 2,
-    "strings": []
-  },
-  {
-    "address": "0x0040bf5a",
-    "size": 119,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040bf5a",
-    "callers_count": 0,
-    "callees_count": 2,
-    "strings": []
-  },
-  {
-    "address": "0x0040bfd1",
-    "size": 205,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040bfd1",
-    "callers_count": 0,
-    "callees_count": 1,
+    "callees_count": 4,
     "strings": []
   },
   {
     "address": "0x0040c0a0",
-    "size": 10,
+    "size": 329,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040c0a0",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040c0ab",
-    "size": 318,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040c0ab",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -1753,41 +1563,21 @@
   },
   {
     "address": "0x0040dd10",
-    "size": 9,
+    "size": 887,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040dd10",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040dd1a",
-    "size": 877,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040dd1a",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
   {
     "address": "0x0040e090",
-    "size": 10,
+    "size": 2330,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040e090",
     "callers_count": 7,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040e09b",
-    "size": 2319,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040e09b",
-    "callers_count": 0,
     "callees_count": 5,
     "strings": []
   },
@@ -2017,21 +1807,11 @@
   },
   {
     "address": "0x00411050",
-    "size": 30,
+    "size": 589,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00411050",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041106e",
-    "size": 559,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041106e",
-    "callers_count": 0,
     "callees_count": 4,
     "strings": []
   },
@@ -2299,22 +2079,12 @@
   },
   {
     "address": "0x004129b0",
-    "size": 70,
+    "size": 123,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004129b0",
     "callers_count": 1,
-    "callees_count": 1,
-    "strings": []
-  },
-  {
-    "address": "0x004129f6",
-    "size": 53,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004129f6",
-    "callers_count": 0,
-    "callees_count": 1,
+    "callees_count": 2,
     "strings": []
   },
   {
@@ -2455,21 +2225,11 @@
   },
   {
     "address": "0x00413a80",
-    "size": 13,
+    "size": 1348,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00413a80",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00413a8e",
-    "size": 1334,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00413a8e",
-    "callers_count": 0,
     "callees_count": 18,
     "strings": [
       ".SAV",
@@ -2537,21 +2297,11 @@
   },
   {
     "address": "0x00414650",
-    "size": 11,
+    "size": 534,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00414650",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041465c",
-    "size": 522,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041465c",
-    "callers_count": 0,
     "callees_count": 3,
     "strings": []
   },
@@ -2683,21 +2433,11 @@
   },
   {
     "address": "0x00415370",
-    "size": 12,
+    "size": 632,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00415370",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041537d",
-    "size": 619,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041537d",
-    "callers_count": 0,
     "callees_count": 8,
     "strings": [
       "LEVEL",
@@ -2747,21 +2487,11 @@
   },
   {
     "address": "0x004157d0",
-    "size": 116,
+    "size": 303,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004157d0",
     "callers_count": 20,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00415844",
-    "size": 187,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00415844",
-    "callers_count": 0,
     "callees_count": 3,
     "strings": []
   },
@@ -2771,7 +2501,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00415900",
-    "callers_count": 30,
+    "callers_count": 29,
     "callees_count": 1,
     "strings": []
   },
@@ -2787,41 +2517,11 @@
   },
   {
     "address": "0x004159a0",
-    "size": 199,
+    "size": 411,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004159a0",
     "callers_count": 1,
-    "callees_count": 1,
-    "strings": []
-  },
-  {
-    "address": "0x00415a67",
-    "size": 122,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00415a67",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00415ae1",
-    "size": 16,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00415ae1",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00415af1",
-    "size": 74,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00415af1",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -2901,7 +2601,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00415c20",
-    "callers_count": 12,
+    "callers_count": 13,
     "callees_count": 0,
     "strings": []
   },
@@ -3037,21 +2737,11 @@
   },
   {
     "address": "0x00416160",
-    "size": 9,
+    "size": 682,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00416160",
     "callers_count": 5,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041616a",
-    "size": 672,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041616a",
-    "callers_count": 0,
     "callees_count": 0,
     "strings": []
   },
@@ -3127,21 +2817,11 @@
   },
   {
     "address": "0x00416710",
-    "size": 13,
+    "size": 308,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00416710",
-    "callers_count": 11,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041671e",
-    "size": 294,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041671e",
-    "callers_count": 0,
+    "callers_count": 9,
     "callees_count": 3,
     "strings": []
   },
@@ -3151,7 +2831,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00416850",
-    "callers_count": 18,
+    "callers_count": 17,
     "callees_count": 0,
     "strings": []
   },
@@ -3161,7 +2841,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_004168b0",
-    "callers_count": 18,
+    "callers_count": 17,
     "callees_count": 0,
     "strings": []
   },
@@ -3171,7 +2851,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_004168d0",
-    "callers_count": 10,
+    "callers_count": 9,
     "callees_count": 0,
     "strings": []
   },
@@ -3545,21 +3225,11 @@
   },
   {
     "address": "0x00417ad0",
-    "size": 90,
+    "size": 114,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00417ad0",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00417b2a",
-    "size": 24,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00417b2a",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -3721,22 +3391,12 @@
   },
   {
     "address": "0x004196e0",
-    "size": 155,
+    "size": 273,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004196e0",
     "callers_count": 1,
-    "callees_count": 2,
-    "strings": []
-  },
-  {
-    "address": "0x0041977b",
-    "size": 118,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041977b",
-    "callers_count": 0,
-    "callees_count": 0,
+    "callees_count": 3,
     "strings": []
   },
   {
@@ -3755,7 +3415,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00419900",
-    "callers_count": 24,
+    "callers_count": 22,
     "callees_count": 0,
     "strings": []
   },
@@ -3971,21 +3631,11 @@
   },
   {
     "address": "0x0041c410",
-    "size": 9,
+    "size": 678,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0041c410",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041c41a",
-    "size": 668,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041c41a",
-    "callers_count": 0,
     "callees_count": 6,
     "strings": []
   },
@@ -4143,21 +3793,11 @@
   },
   {
     "address": "0x0041e4d0",
-    "size": 9,
+    "size": 5002,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0041e4d0",
     "callers_count": 3,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0041e4da",
-    "size": 4992,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0041e4da",
-    "callers_count": 0,
     "callees_count": 0,
     "strings": []
   },
@@ -4309,21 +3949,11 @@
   },
   {
     "address": "0x00420480",
-    "size": 13,
+    "size": 322,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00420480",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042048e",
-    "size": 308,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042048e",
-    "callers_count": 0,
     "callees_count": 9,
     "strings": [
       "gameclut.rgb",
@@ -4357,7 +3987,7 @@
   },
   {
     "address": "0x004206c0",
-    "size": 1522,
+    "size": 1655,
     "section": ".text",
     "kind": "game",
     "name": "FUN_004206c0",
@@ -4371,32 +4001,12 @@
     ]
   },
   {
-    "address": "0x00420cb2",
-    "size": 133,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00420cb2",
-    "callers_count": 0,
-    "callees_count": 5,
-    "strings": []
-  },
-  {
     "address": "0x00420d40",
-    "size": 9,
+    "size": 132,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00420d40",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00420d4a",
-    "size": 122,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00420d4a",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -4432,27 +4042,17 @@
   },
   {
     "address": "0x00420f90",
-    "size": 10,
+    "size": 185,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00420f90",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00420f9b",
-    "size": 174,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00420f9b",
-    "callers_count": 0,
     "callees_count": 3,
     "strings": []
   },
   {
     "address": "0x00421050",
-    "size": 185,
+    "size": 210,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00421050",
@@ -4461,32 +4061,12 @@
     "strings": []
   },
   {
-    "address": "0x00421109",
-    "size": 25,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00421109",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
     "address": "0x00421130",
-    "size": 522,
+    "size": 586,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00421130",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042133a",
-    "size": 64,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042133a",
-    "callers_count": 0,
     "callees_count": 0,
     "strings": []
   },
@@ -4582,22 +4162,12 @@
   },
   {
     "address": "0x00421860",
-    "size": 329,
+    "size": 361,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00421860",
     "callers_count": 1,
     "callees_count": 1,
-    "strings": []
-  },
-  {
-    "address": "0x004219a9",
-    "size": 32,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004219a9",
-    "callers_count": 0,
-    "callees_count": 0,
     "strings": []
   },
   {
@@ -4746,7 +4316,7 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_004227b0",
-    "callers_count": 7,
+    "callers_count": 4,
     "callees_count": 1,
     "strings": []
   },
@@ -4762,21 +4332,11 @@
   },
   {
     "address": "0x00422860",
-    "size": 10,
+    "size": 257,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00422860",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042286b",
-    "size": 246,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042286b",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -4822,21 +4382,11 @@
   },
   {
     "address": "0x00422b50",
-    "size": 10,
+    "size": 95,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00422b50",
     "callers_count": 3,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00422b5b",
-    "size": 84,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00422b5b",
-    "callers_count": 0,
     "callees_count": 0,
     "strings": []
   },
@@ -4872,32 +4422,12 @@
   },
   {
     "address": "0x00422ce0",
-    "size": 10,
+    "size": 427,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00422ce0",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00422ceb",
-    "size": 375,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00422ceb",
-    "callers_count": 0,
     "callees_count": 2,
-    "strings": []
-  },
-  {
-    "address": "0x00422e62",
-    "size": 41,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00422e62",
-    "callers_count": 0,
-    "callees_count": 0,
     "strings": []
   },
   {
@@ -4922,21 +4452,11 @@
   },
   {
     "address": "0x00423360",
-    "size": 10,
+    "size": 636,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00423360",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042336b",
-    "size": 625,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042336b",
-    "callers_count": 0,
     "callees_count": 2,
     "strings": []
   },
@@ -4952,31 +4472,11 @@
   },
   {
     "address": "0x00423630",
-    "size": 10,
+    "size": 320,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00423630",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042363b",
-    "size": 60,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042363b",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00423677",
-    "size": 249,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00423677",
-    "callers_count": 0,
     "callees_count": 4,
     "strings": []
   },
@@ -5132,21 +4632,11 @@
   },
   {
     "address": "0x00423d50",
-    "size": 9,
+    "size": 492,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00423d50",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00423d5a",
-    "size": 482,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00423d5a",
-    "callers_count": 0,
     "callees_count": 2,
     "strings": []
   },
@@ -5329,21 +4819,11 @@
   },
   {
     "address": "0x00425a50",
-    "size": 10,
+    "size": 221,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00425a50",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00425a5b",
-    "size": 210,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00425a5b",
-    "callers_count": 0,
     "callees_count": 2,
     "strings": []
   },
@@ -5369,21 +4849,11 @@
   },
   {
     "address": "0x00425ba0",
-    "size": 10,
+    "size": 614,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00425ba0",
     "callers_count": 2,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00425bab",
-    "size": 603,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00425bab",
-    "callers_count": 0,
     "callees_count": 5,
     "strings": []
   },
@@ -5469,7 +4939,7 @@
   },
   {
     "address": "0x00426530",
-    "size": 13,
+    "size": 94,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00426530",
@@ -5478,136 +4948,46 @@
     "strings": []
   },
   {
-    "address": "0x0042653e",
-    "size": 80,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042653e",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
     "address": "0x00426590",
-    "size": 14,
+    "size": 176,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00426590",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042659e",
-    "size": 135,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042659e",
-    "callers_count": 0,
-    "callees_count": 4,
-    "strings": []
-  },
-  {
-    "address": "0x00426625",
-    "size": 27,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00426625",
-    "callers_count": 0,
-    "callees_count": 1,
+    "callees_count": 5,
     "strings": []
   },
   {
     "address": "0x00426640",
-    "size": 788,
+    "size": 1057,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00426640",
     "callers_count": 0,
-    "callees_count": 19,
-    "strings": []
-  },
-  {
-    "address": "0x00426954",
-    "size": 269,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00426954",
-    "callers_count": 0,
-    "callees_count": 11,
+    "callees_count": 27,
     "strings": []
   },
   {
     "address": "0x00426a70",
-    "size": 10,
+    "size": 2078,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00426a70",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00426a7b",
-    "size": 2067,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00426a7b",
-    "callers_count": 0,
     "callees_count": 14,
     "strings": []
   },
   {
     "address": "0x00427290",
-    "size": 10,
+    "size": 1879,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00427290",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042729b",
-    "size": 815,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042729b",
-    "callers_count": 0,
-    "callees_count": 4,
-    "strings": []
-  },
-  {
-    "address": "0x004275ca",
-    "size": 234,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004275ca",
-    "callers_count": 0,
-    "callees_count": 4,
+    "callees_count": 13,
     "strings": [
       ">>> : "
     ]
-  },
-  {
-    "address": "0x004276b4",
-    "size": 414,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_004276b4",
-    "callers_count": 0,
-    "callees_count": 5,
-    "strings": []
-  },
-  {
-    "address": "0x00427852",
-    "size": 405,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00427852",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
   },
   {
     "address": "0x004279f0",
@@ -5701,51 +5081,21 @@
   },
   {
     "address": "0x00429d60",
-    "size": 14,
+    "size": 296,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00429d60",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00429d6f",
-    "size": 281,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00429d6f",
-    "callers_count": 0,
     "callees_count": 5,
     "strings": []
   },
   {
     "address": "0x00429e90",
-    "size": 10,
+    "size": 801,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00429e90",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00429e9b",
-    "size": 420,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00429e9b",
-    "callers_count": 0,
-    "callees_count": 2,
-    "strings": []
-  },
-  {
-    "address": "0x0042a03f",
-    "size": 370,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042a03f",
-    "callers_count": 0,
     "callees_count": 7,
     "strings": []
   },
@@ -5813,21 +5163,11 @@
   },
   {
     "address": "0x0042aa90",
-    "size": 10,
+    "size": 423,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0042aa90",
     "callers_count": 1,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0042aa9b",
-    "size": 412,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042aa9b",
-    "callers_count": 0,
     "callees_count": 4,
     "strings": []
   },
@@ -6703,7 +6043,7 @@
   },
   {
     "address": "0x0042f680",
-    "size": 423,
+    "size": 493,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0042f680",
@@ -6713,16 +6053,6 @@
       "<program name unknown>",
       "Microsoft Visual C++ Runtime Library"
     ]
-  },
-  {
-    "address": "0x0042f827",
-    "size": 70,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0042f827",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
   },
   {
     "address": "0x0042f870",

@@ -93,10 +93,11 @@ def check_unit(
     scratch_dir.mkdir(parents=True, exist_ok=True)
     obj_path = scratch_dir / f"{Path(source).stem}.obj"
 
+    src_abs = str(_REPO_ROOT / source)
     if tool_name in ("wcc386", "wcl386"):
-        cmd_args = [f"-fo={obj_path}", f"-i={inc_dir}", *flags, source]
+        cmd_args = [f"-fo={obj_path}", f"-i={inc_dir}", *flags, src_abs]
     else:
-        cmd_args = ["/c", "/nologo", f"/Fo{obj_path}", f"/I{inc_dir}", *flags, source]
+        cmd_args = ["/c", "/nologo", f"/Fo{obj_path}", f"/I{inc_dir}", *flags, src_abs]
 
     try:
         rc = compiler.run(tool_name, compiler_name, cmd_args)
