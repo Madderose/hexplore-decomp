@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 from pathlib import Path
+import shlex
 import sys
 import tempfile
 from typing import Any
@@ -22,7 +24,7 @@ _DEFAULT_IMAGE_CHECK = _REPO_ROOT / "build" / "image_check.json"
 
 
 def image_ok(pe: Pe, check_path: str | Path | None = None) -> tuple[bool, int, int]:
-    """Validate ``pe`` against byte probes stored in ``image_check.json``."""
+    """Validate ``pe`` against SHA-256 probes stored in ``image_check.json``."""
     path = Path(check_path) if check_path is not None else _DEFAULT_IMAGE_CHECK
     data = json.loads(path.read_text(encoding="utf-8"))
     probes = data.get("probes") or []
@@ -31,13 +33,19 @@ def image_ok(pe: Pe, check_path: str | Path | None = None) -> tuple[bool, int, i
 
     matched = 0
     for probe in probes:
-        addr = address_number(probe["address"])
-        expected = bytes.fromhex(probe["bytes"].replace(" ", ""))
+        if isinstance(probe, dict):
+            addr = address_number(probe["address"])
+            size = int(probe["size"])
+            expected_digest = str(probe["sha256"]).lower()
+        else:
+            addr = address_number(probe[0])
+            size = int(probe[1])
+            expected_digest = str(probe[2]).lower()
         try:
-            actual = pe.read(addr, len(expected))
+            actual = pe.read(addr, size)
         except ValueError:
             continue
-        if actual == expected:
+        if hashlib.sha256(actual).hexdigest().lower() == expected_digest:
             matched += 1
 
     need = min(NEED, len(probes))
@@ -77,16 +85,18 @@ def check_unit(
     functions = unit.get("functions") or []
     compiler_name = unit.get("compiler", "msvc6")
     tool_name = unit.get("tool", "wcl386" if compiler_name == "watcom" else "cl")
-    flags = list(unit.get("flags") or [])
+    raw_flags = unit.get("flags") or []
+    flags = shlex.split(raw_flags) if isinstance(raw_flags, str) else list(raw_flags)
+    inc_dir = _REPO_ROOT / "include"
 
     scratch_dir = Path(scratch)
     scratch_dir.mkdir(parents=True, exist_ok=True)
     obj_path = scratch_dir / f"{Path(source).stem}.obj"
 
     if tool_name in ("wcc386", "wcl386"):
-        cmd_args = [f"-fo={obj_path}", *flags, source]
+        cmd_args = [f"-fo={obj_path}", f"-i={inc_dir}", *flags, source]
     else:
-        cmd_args = ["/c", f"/Fo{obj_path}", *flags, source]
+        cmd_args = ["/c", "/nologo", f"/Fo{obj_path}", f"/I{inc_dir}", *flags, source]
 
     try:
         rc = compiler.run(tool_name, compiler_name, cmd_args)
@@ -116,7 +126,17 @@ def check_unit(
         }
 
     coff = Coff(obj_path)
-    reports = compare(coff, pe, functions, spans=spans, names=names)
+    norm_functions = []
+    for fn in functions:
+        entry = dict(fn)
+        if "symbol" not in entry and "name" in entry:
+            entry["symbol"] = entry["name"]
+        norm_functions.append(entry)
+    manifest = {
+        "symbols": unit.get("symbols") or {},
+        "functions": norm_functions,
+    }
+    reports = compare(coff, pe, manifest, spans=spans, names=names)
     total_bytes = sum(r["size"] for r in reports)
     matched_reports = [r for r in reports if r["verdict"] == "match"]
     matched_bytes = sum(r["size"] for r in matched_reports)

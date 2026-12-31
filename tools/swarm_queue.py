@@ -228,6 +228,7 @@ def update_units_json_atomic(
 
             fn_entry = {
                 "address": addr_norm,
+                "symbol": fn_name,
                 "name": fn_name,
                 "size": int(fn_size),
             }
@@ -541,7 +542,17 @@ def cmd_claim(args: argparse.Namespace, root: Path, db_path: Path) -> int:
 
 def _read_verdict(result: Any) -> dict[str, Any]:
     if isinstance(result, dict):
-        return result
+        out = dict(result)
+        if not out.get("rule_flags"):
+            lint_flags = (out.get("lint") or {}).get("flags") or []
+            extracted = [
+                item["rule"]
+                for item in lint_flags
+                if isinstance(item, dict) and "rule" in item
+            ]
+            if extracted:
+                out["rule_flags"] = extracted
+        return out
     return {
         "verdict": getattr(result, "verdict", None),
         "reason": getattr(result, "reason", None),

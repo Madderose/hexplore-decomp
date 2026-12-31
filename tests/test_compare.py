@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import struct
@@ -502,10 +503,10 @@ def test_image_ok_states(tmp_path: Path) -> None:
     valid.write_text(
         json.dumps(
             {
-                "status": "ready",
+                "status": "verified",
                 "probes": [
-                    {"address": "0x00401000", "bytes": "558bec"},
-                    {"address": "0x00401003", "bytes": "9090c3"},
+                    ["0x00401000", 3, hashlib.sha256(b"\x55\x8b\xec").hexdigest()],
+                    ["0x00401003", 3, hashlib.sha256(b"\x90\x90\xc3").hexdigest()],
                 ],
             }
         ),
@@ -513,14 +514,32 @@ def test_image_ok_states(tmp_path: Path) -> None:
     )
     assert image_ok(pe, valid) == (True, 2, 2)
 
+    valid_dict = tmp_path / "valid_dict.json"
+    valid_dict.write_text(
+        json.dumps(
+            {
+                "status": "verified",
+                "probes": [
+                    {
+                        "address": "0x00401000",
+                        "size": 3,
+                        "sha256": hashlib.sha256(b"\x55\x8b\xec").hexdigest(),
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert image_ok(pe, valid_dict) == (True, 1, 1)
+
     mismatch = tmp_path / "mismatch.json"
     mismatch.write_text(
         json.dumps(
             {
-                "status": "ready",
+                "status": "verified",
                 "probes": [
-                    {"address": "0x00401000", "bytes": "558bec"},
-                    {"address": "0x00401003", "bytes": "cccccc"},
+                    ["0x00401000", 3, hashlib.sha256(b"\x55\x8b\xec").hexdigest()],
+                    ["0x00401003", 3, hashlib.sha256(b"\xcc\xcc\xcc").hexdigest()],
                 ],
             }
         ),

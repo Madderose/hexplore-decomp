@@ -12,8 +12,10 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -434,6 +436,26 @@ def compute_plan(
     }
 
 
+def _compile_unit_obj(
+    compiler_mod: Any,
+    src_path: Path,
+    obj_path: Path,
+    compiler_name: str,
+    flags: list[str] | str,
+    wt_root: Path,
+) -> None:
+    tool = "wcc386" if compiler_name == "watcom" else "cl"
+    flag_list = shlex.split(flags) if isinstance(flags, str) else list(flags or [])
+    inc_dir = wt_root / "include"
+    if tool == "wcc386":
+        args = [*flag_list, f"-i={inc_dir}", f"-fo={obj_path}", str(src_path)]
+    else:
+        args = ["/c", "/nologo", *flag_list, f"/I{inc_dir}", str(src_path), f"/Fo{obj_path}"]
+    rc = compiler_mod.run(tool, compiler_name, args)
+    if rc != 0 or not obj_path.is_file():
+        raise RuntimeError(f"compiler exited with status {rc} for {src_path}")
+
+
 def _compare_unit_at_commits(
     base_wt: Path,
     head_wt: Path,
@@ -446,6 +468,7 @@ def _compare_unit_at_commits(
     compiler_name = unit.get("compiler", "msvc6")
     flags = unit.get("flags", "/O2 /MT")
     functions = unit.get("functions", [])
+    symbols_map = unit.get("symbols") or {}
 
     base_src = base_wt / src
     head_src = head_wt / src
@@ -454,7 +477,7 @@ def _compare_unit_at_commits(
             {
                 "unit": src,
                 "address": fn.get("address"),
-                "name": fn.get("name"),
+                "name": fn.get("symbol") or fn.get("name"),
                 "status": "error",
                 "detail": f"missing head source: {src}",
             }
@@ -467,14 +490,14 @@ def _compare_unit_at_commits(
     head_coff = None
     base_coff = None
     try:
-        compiler_mod.run(head_src, head_obj, compiler=compiler_name, flags=flags, root=head_wt)
+        _compile_unit_obj(compiler_mod, head_src, head_obj, compiler_name, flags, head_wt)
         head_coff = coff_cls(head_obj)
     except Exception as exc:
         return [
             {
                 "unit": src,
                 "address": fn.get("address"),
-                "name": fn.get("name"),
+                "name": fn.get("symbol") or fn.get("name"),
                 "status": "error",
                 "detail": f"head compile/parse failed: {exc}",
             }
@@ -483,16 +506,14 @@ def _compare_unit_at_commits(
 
     if base_src.is_file():
         try:
-            compiler_mod.run(
-                base_src, base_obj, compiler=compiler_name, flags=flags, root=base_wt
-            )
+            _compile_unit_obj(compiler_mod, base_src, base_obj, compiler_name, flags, base_wt)
             base_coff = coff_cls(base_obj)
         except Exception as exc:
             return [
                 {
                     "unit": src,
                     "address": fn.get("address"),
-                    "name": fn.get("name"),
+                    "name": fn.get("symbol") or fn.get("name"),
                     "status": "error",
                     "detail": f"base compile/parse failed: {exc}",
                 }
@@ -501,30 +522,31 @@ def _compare_unit_at_commits(
 
     results: list[dict[str, Any]] = []
     for fn in functions:
-        name = fn.get("name")
+        sym_name = fn.get("symbol") or fn.get("name")
         addr = fn.get("address")
+        fn_size = fn.get("size")
         if base_coff is None:
             results.append(
                 {
                     "unit": src,
                     "address": addr,
-                    "name": name,
+                    "name": sym_name,
                     "status": "match",
                     "detail": "new unit compiled cleanly (no base object)",
                 }
             )
             continue
 
-        base_fn = _extract_coff_function(base_coff, name)
-        head_fn = _extract_coff_function(head_coff, name)
+        base_fn = _extract_coff_function(base_coff, sym_name, size=fn_size, symbols_map=symbols_map)
+        head_fn = _extract_coff_function(head_coff, sym_name, size=fn_size, symbols_map=symbols_map)
         if base_fn is None or head_fn is None:
             results.append(
                 {
                     "unit": src,
                     "address": addr,
-                    "name": name,
+                    "name": sym_name,
                     "status": "error",
-                    "detail": f"symbol not found in COFF: {name}",
+                    "detail": f"symbol not found in COFF: {sym_name}",
                 }
             )
             continue
@@ -534,7 +556,7 @@ def _compare_unit_at_commits(
                 {
                     "unit": src,
                     "address": addr,
-                    "name": name,
+                    "name": sym_name,
                     "status": "match",
                     "detail": "identical bytes and relocations",
                 }
@@ -544,7 +566,7 @@ def _compare_unit_at_commits(
                 {
                     "unit": src,
                     "address": addr,
-                    "name": name,
+                    "name": sym_name,
                     "status": "mismatch",
                     "detail": "normalized bytes or relocation targets differ",
                 }
@@ -552,7 +574,12 @@ def _compare_unit_at_commits(
     return results
 
 
-def _extract_coff_function(coff: Any, symbol_name: str | None) -> Any:
+def _extract_coff_function(
+    coff: Any,
+    symbol_name: str | None,
+    size: int | None = None,
+    symbols_map: dict[str, Any] | None = None,
+) -> Any:
     if symbol_name is None:
         return None
     if hasattr(coff, "normalized_function"):
@@ -561,6 +588,44 @@ def _extract_coff_function(coff: Any, symbol_name: str | None) -> Any:
         return coff.function(symbol_name)
     if hasattr(coff, "functions") and isinstance(coff.functions, dict):
         return coff.functions.get(symbol_name)
+    if hasattr(coff, "named") and hasattr(coff, "sections") and hasattr(coff, "symbols"):
+        sym = None
+        for cand in (symbol_name, f"_{symbol_name}" if not symbol_name.startswith("_") else symbol_name):
+            found = coff.named(cand)
+            if found is not None and found["section"] > 0:
+                sym = found
+                break
+        if sym is None:
+            return None
+        sec = coff.sections[sym["section"]]
+        start = int(sym["value"])
+        if size is not None:
+            extent = min(int(size), len(sec["data"]) - start)
+        else:
+            sym_iter = coff.symbols.values() if isinstance(coff.symbols, dict) else coff.symbols
+            later = [
+                int(s["value"])
+                for s in sym_iter
+                if s is not None and s["section"] == sym["section"] and int(s["value"]) > start
+            ]
+            end = min(later) if later else len(sec["data"])
+            extent = max(0, end - start)
+        code = bytearray(sec["data"][start : start + extent])
+        norm_relocs: list[tuple[int, int, str, int]] = []
+        for off, sym_idx, kind in sec["relocs"]:
+            if start <= off and off + 4 <= start + extent:
+                rel = off - start
+                addend = struct.unpack_from("<I", sec["data"], off)[0]
+                code[rel : rel + 4] = b"\x00\x00\x00\x00"
+                target_sym = coff.symbols[sym_idx]
+                target_name = target_sym["name"] if target_sym is not None else f"<sym:{sym_idx}>"
+                if symbols_map and target_name in symbols_map:
+                    resolved = _norm_addr(symbols_map[target_name])
+                else:
+                    resolved = target_name
+                norm_relocs.append((rel, kind, resolved, addend))
+        norm_relocs.sort()
+        return (bytes(code), tuple(norm_relocs))
     return None
 
 

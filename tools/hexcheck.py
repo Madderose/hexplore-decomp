@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -783,6 +784,8 @@ def check_candidate(
     import compiler as compiler_mod
 
     compiler_name = pack_meta.get("compiler", "msvc6")
+    tool = "wcc386" if compiler_name == "watcom" else "cl"
+    inc_dir = Path(include_dir) if include_dir else (REPO_ROOT / "include")
     base_flags = pack_meta.get("flags") or []
     accept_also = pack_meta.get("accept_also") or []
     flag_sets: list[list[str]] = [list(base_flags) if isinstance(base_flags, list) else str(base_flags).split()]
@@ -797,29 +800,52 @@ def check_candidate(
     last_diff = None
     last_error = None
     for fl in flag_sets:
-        res = compiler_mod.run(compiler_name, str(src_path), fl)
-        if isinstance(res, dict):
-            ok = res.get("ok", True)
-            obj_path = res.get("obj") or res.get("object")
-            err = res.get("stderr") or res.get("error")
-        else:
-            ok = bool(res)
-            obj_path = getattr(res, "obj", None)
-            err = getattr(res, "stderr", None)
-        if not ok or not obj_path:
-            last_error = err or "Compilation failed."
-            continue
-        coff = cmp_mod.Coff(str(obj_path))
-        cmp_res = cmp_mod.compare(coff, pe, target_addr, target_size, symbol_name)
-        matched = cmp_res.get("match") if isinstance(cmp_res, dict) else bool(getattr(cmp_res, "match", False))
-        if matched:
-            return {
-                "verdict": "MATCH",
-                "lint": lint_res,
-                "flags": fl,
-                "compare": cmp_res,
+        with tempfile.TemporaryDirectory(prefix="hexcheck_") as tmpdir:
+            obj_path = Path(tmpdir) / "candidate.obj"
+            if tool == "wcc386":
+                cmd_args = [*fl, f"-i={inc_dir}", f"-fo={obj_path}", str(src_path)]
+            else:
+                cmd_args = ["/c", "/nologo", *fl, f"/I{inc_dir}", str(src_path), f"/Fo{obj_path}"]
+            try:
+                rc = compiler_mod.run(tool, compiler_name, cmd_args)
+            except Exception as exc:
+                last_error = str(exc)
+                continue
+            if rc != 0 or not obj_path.is_file():
+                last_error = f"Compilation failed with exit code {rc}."
+                continue
+
+            coff = cmp_mod.Coff(obj_path)
+            resolved_sym = _resolve_coff_symbol(coff, symbol_name)
+            if resolved_sym is None:
+                last_error = f"Symbol {symbol_name!r} not found in compiled COFF object."
+                continue
+
+            manifest = {
+                "symbols": pack_meta.get("symbols") or {},
+                "functions": [
+                    {
+                        "address": pack_meta["address"],
+                        "symbol": resolved_sym,
+                        "size": target_size,
+                    }
+                ],
             }
-        last_diff = cmp_mod.format_instruction_diff(cmp_res)
+            reports = cmp_mod.compare(coff, pe, manifest)
+            report = reports[0]
+            if report.get("verdict") == "match":
+                return {
+                    "verdict": "MATCH",
+                    "lint": lint_res,
+                    "flags": fl,
+                    "compare": report,
+                }
+            original_bytes = pe.read(target_addr, target_size)
+            sym = coff.named(resolved_sym)
+            sec = coff.sections[sym["section"]]
+            extent = int(report.get("compiled_extent", target_size))
+            compiled_bytes = sec["data"][sym["value"] : sym["value"] + extent]
+            last_diff = cmp_mod.format_instruction_diff(original_bytes, compiled_bytes, target_addr)
 
     if last_diff is not None:
         return {
@@ -832,6 +858,34 @@ def check_candidate(
         "lint": lint_res,
         "error": last_error or "Compilation failed.",
     }
+
+
+def _resolve_coff_symbol(coff: Any, symbol_name: str | None) -> str | None:
+    """Resolve target symbol name (raw or C-decorated) inside a parsed COFF object."""
+    candidates: list[str] = []
+    if symbol_name:
+        candidates.append(symbol_name)
+        if not symbol_name.startswith("_"):
+            candidates.append(f"_{symbol_name}")
+    for cand in candidates:
+        sym = coff.named(cand)
+        if sym is not None and sym["section"] > 0:
+            return cand
+    code_syms = [
+        sym["name"]
+        for sym in coff.by_name.values()
+        if sym["section"] > 0 and (coff.sections[sym["section"]]["flags"] & 0x20000020)
+    ]
+    if len(code_syms) == 1:
+        return code_syms[0]
+    defined_all = [
+        sym["name"]
+        for sym in coff.by_name.values()
+        if sym["section"] > 0
+    ]
+    if len(defined_all) == 1:
+        return defined_all[0]
+    return None
 
 
 def _format_lint_report(res: dict[str, Any]) -> str:

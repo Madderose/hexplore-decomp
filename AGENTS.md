@@ -8,9 +8,9 @@ Execute one function at a time using this exact sequence:
 
 1. **Claim** the next available function from the queue:
    ```bash
-   uv run python tools/swarm_queue.py claim --worker <worker-id>
+   uv run python tools/swarm_queue.py claim --agent <agent-id>
    ```
-   Record the assigned address (`0x00xxxxxx`), target compiler/flags, and output path (normally `src/staging/fun_<addr>.cpp`).
+   Record the assigned claim ID, address (`0x00xxxxxx`), target compiler/flags, and output path (normally `src/staging/fun_<addr>.cpp`).
 
 2. **Pack** the target function into a self-contained local matching pack (under gitignored `local/`):
    ```bash
@@ -37,11 +37,11 @@ Execute one function at a time using this exact sequence:
 6. **Submit or give up**:
    - On a clean byte-exact match:
      ```bash
-     uv run python tools/swarm_queue.py submit --addr 0x00xxxxxx --file src/staging/fun_00xxxxxx.cpp
+     uv run python tools/swarm_queue.py submit --claim <claim-id> --source src/staging/fun_00xxxxxx.cpp --exe local/hexplore.exe --pack local/packs/00xxxxxx
      ```
    - If stalled after focused attempts (compiler quirk, missing type/global, unmapped inline asm, or flag mismatch):
      ```bash
-     uv run python tools/swarm_queue.py giveup --addr 0x00xxxxxx --category <category> --reason "<concise diagnosis>" --best-code <path>
+     uv run python tools/swarm_queue.py giveup --claim <claim-id> --category <category> --reason "<concise diagnosis>" --best-code <path>
      ```
      Include structured notes with `category`, `reason`, and `best_code` so the next worker or human can unblock it immediately.
 
@@ -74,6 +74,7 @@ Execute one function at a time using this exact sequence:
 - **Global verification (after graduating or batching units):**
   ```bash
   uv run python tools/build_and_match.py --image local/hexplore.exe
-  uv run python tools/compare_builds.py report
+  uv run python tools/compare_builds.py plan origin/main HEAD --out local/plan.json
+  uv run python tools/compare_builds.py report --plan local/plan.json
   uv run pytest
   ```
