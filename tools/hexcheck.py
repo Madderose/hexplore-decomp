@@ -765,14 +765,23 @@ def create_pack(
                 auto_symbols[f"g_{ref_int:08x}"] = ref_hex
                 auto_symbols[f"_g_{ref_int:08x}"] = ref_hex
 
-    default_flags = list(flags) if flags is not None else ["/O2"]
+    default_flags = list(flags) if flags is not None else ["/O2", "/G5"]
     pack_meta = {
         "address": addr_hex,
         "size": size,
         "symbol": symbol_name,
         "compiler": compiler,
         "flags": default_flags,
-        "accept_also": [["/O1"], ["/Ox"], ["/O2", "/Oy-"], ["/Od"]],
+        "accept_also": [
+            ["/O2"],
+            ["/O1", "/G5"],
+            ["/O1"],
+            ["/Ox", "/G5"],
+            ["/Ox"],
+            ["/O2", "/G5", "/Oy-"],
+            ["/O2", "/Oy-"],
+            ["/Od"],
+        ],
         "callees": callees,
         "strings": strings,
         "symbols": auto_symbols,
