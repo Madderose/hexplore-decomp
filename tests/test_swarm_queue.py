@@ -604,3 +604,25 @@ def test_report_exit_codes(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert compare_builds.main(["report", "--plan", str(plan_bad)]) == 1
+
+
+def test_units_invariants_trusted_boundary_merge() -> None:
+    base_doc = {
+        "units": [
+            {
+                "source": "src/staging/fun_00416d60.c",
+                "functions": [{"address": "0x00416d60", "size": 6}],
+            }
+        ]
+    }
+    head_doc = {
+        "units": [
+            {
+                "source": "src/staging/fun_00416d50.c",
+                "functions": [{"address": "0x00416d50", "size": 22}],
+            }
+        ]
+    }
+    untrusted_probs = compare_builds._check_units_invariants(base_doc, head_doc, trusted=False)
+    assert any("dropped previously listed function 0x00416d60" in p for p in untrusted_probs)
+    assert compare_builds._check_units_invariants(base_doc, head_doc, trusted=True) == []

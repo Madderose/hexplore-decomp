@@ -342,3 +342,36 @@ def test_pairing_nop_inside_function_does_not_split(tmp_path: Path) -> None:
     assert "0x00401008" not in fn_addrs
     f0 = next(f for f in res["function_index"] if f["address"] == "0x00401000")
     assert f0["size"] == len(func_with_nop)
+
+
+def test_conditional_branch_into_aligned_tail_does_not_split(tmp_path: Path) -> None:
+    exe_path = tmp_path / "branch_tail.exe"
+    _build_synthetic_pe32(exe_path)
+    raw = bytearray(exe_path.read_bytes())
+
+    e_lfanew = struct.unpack_from("<I", raw, 0x3C)[0]
+    sec_off = e_lfanew + 24 + 0xE0
+    _name, _vsize, _rva, _raw_size, raw_ptr = struct.unpack_from("<8sIIII", raw, sec_off)
+
+    # 16B head at 0x00401000 ending with ret at 0x0040100f; jne jumps to aligned tail at 0x00401010.
+    # Total size is 22 bytes; 0x00401010 has zero callers and must stay part of 0x00401000.
+    head = (
+        b"\xa1\x88\xe1\x44\x00"  # mov eax, [0x0044e188] (5)
+        b"\x83\xf8\x01"          # cmp eax, 1 (3)
+        b"\x75\x06"              # jne +6 -> 0x00401010 (2)
+        b"\xa1\x8c\xe1\x44\x00"  # mov eax, [0x0044e18c] (5)
+        b"\xc3"                  # ret (1)
+    )
+    tail = b"\xa1\x74\xe1\x44\x00\xc3"  # mov eax, [0x0044e174]; ret (6)
+    combined = head + tail
+    assert len(head) == 16 and len(combined) == 22
+
+    raw[raw_ptr : raw_ptr + 64] = combined.ljust(64, b"\xcc")
+    exe_path.write_bytes(bytes(raw))
+
+    res = analyze_exe(exe_path)
+    fn_addrs = {f["address"] for f in res["function_index"]}
+    assert "0x00401000" in fn_addrs
+    assert "0x00401010" not in fn_addrs
+    f0 = next(f for f in res["function_index"] if f["address"] == "0x00401000")
+    assert f0["size"] == 22

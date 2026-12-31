@@ -457,13 +457,13 @@
     "section": ".text",
     "kind": "game",
     "name": "FUN_00405dc0",
-    "callers_count": 3,
+    "callers_count": 2,
     "callees_count": 0,
     "strings": []
   },
   {
     "address": "0x00405e20",
-    "size": 496,
+    "size": 644,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00405e20",
@@ -472,16 +472,6 @@
     "strings": [
       "HEXPLORE"
     ]
-  },
-  {
-    "address": "0x00406010",
-    "size": 148,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00406010",
-    "callers_count": 0,
-    "callees_count": 1,
-    "strings": []
   },
   {
     "address": "0x004060b0",
@@ -1207,21 +1197,11 @@
   },
   {
     "address": "0x0040aa20",
-    "size": 128,
+    "size": 230,
     "section": ".text",
     "kind": "game",
     "name": "FUN_0040aa20",
     "callers_count": 4,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x0040aaa0",
-    "size": 102,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_0040aaa0",
-    "callers_count": 0,
     "callees_count": 1,
     "strings": []
   },
@@ -3001,7 +2981,7 @@
   },
   {
     "address": "0x00416d50",
-    "size": 16,
+    "size": 22,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00416d50",
@@ -3010,32 +2990,12 @@
     "strings": []
   },
   {
-    "address": "0x00416d60",
-    "size": 6,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00416d60",
-    "callers_count": 0,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
     "address": "0x00416d70",
-    "size": 16,
+    "size": 22,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00416d70",
     "callers_count": 43,
-    "callees_count": 0,
-    "strings": []
-  },
-  {
-    "address": "0x00416d80",
-    "size": 6,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00416d80",
-    "callers_count": 0,
     "callees_count": 0,
     "strings": []
   },
@@ -4949,22 +4909,12 @@
   },
   {
     "address": "0x00426590",
-    "size": 176,
+    "size": 1233,
     "section": ".text",
     "kind": "game",
     "name": "FUN_00426590",
     "callers_count": 1,
-    "callees_count": 5,
-    "strings": []
-  },
-  {
-    "address": "0x00426640",
-    "size": 1057,
-    "section": ".text",
-    "kind": "game",
-    "name": "FUN_00426640",
-    "callers_count": 0,
-    "callees_count": 27,
+    "callees_count": 32,
     "strings": []
   },
   {

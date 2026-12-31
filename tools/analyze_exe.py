@@ -414,6 +414,7 @@ def _discover_functions(
 
     # Iteratively follow CALL rel32 targets inside executable sections.
     inspected: set[int] = set()
+    called_targets: set[int] = set()
     while True:
         spans = _compute_spans(discovered, exec_sections)
         new_targets: set[int] = set()
@@ -428,13 +429,39 @@ def _discover_functions(
                     op = insn.operands[0]
                     if op.type == X86_OP_IMM:
                         target = int(op.imm) & 0xFFFFFFFF
-                        if _find_section(exec_sections, target) is not None and target not in discovered:
-                            new_targets.add(target)
+                        if _find_section(exec_sections, target) is not None:
+                            called_targets.add(target)
+                            if target not in discovered:
+                                new_targets.add(target)
         if not new_targets:
             break
         discovered |= new_targets
         # Re-inspect callers whose spans may have been split is unnecessary for finding new targets;
         # new targets themselves will be inspected on the next iteration.
+
+    # Prune false aligned tails that are only reached by conditional branches inside another function.
+    while True:
+        spans = _compute_spans(discovered, exec_sections)
+        to_prune: set[int] = set()
+        for addr, size, sec in spans:
+            off = addr - sec["va"]
+            code = sec["data"][off : off + size]
+            for insn in cs.disasm(code, addr):
+                if insn.mnemonic.startswith("j") and insn.mnemonic != "jmp" and insn.operands:
+                    op = insn.operands[0]
+                    if op.type == X86_OP_IMM:
+                        tgt = int(op.imm) & 0xFFFFFFFF
+                        if (
+                            tgt in discovered
+                            and tgt != addr
+                            and tgt != entry_va
+                            and tgt not in export_vas
+                            and tgt not in called_targets
+                        ):
+                            to_prune.add(tgt)
+        if not to_prune:
+            break
+        discovered -= to_prune
 
     final_spans = _compute_spans(discovered, exec_sections)
     func_bytes: dict[int, bytes] = {}

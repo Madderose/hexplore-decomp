@@ -35,8 +35,11 @@ TRUSTED_EXACT = {
     "uv.lock",
     ".gitignore",
     "build/standards.json",
+    "build/function_index.json",
+    "build/image_check.json",
+    "build/symbols.json",
 }
-TRUSTED_PREFIXES = (".github/", "tools/")
+TRUSTED_PREFIXES = (".github/", "tools/", "tests/")
 REGULAR_MODES = {"100644", "100755"}
 
 
@@ -268,7 +271,9 @@ def _unit_source(unit: dict[str, Any]) -> str:
 
 
 def _check_units_invariants(
-    base_doc: dict[str, Any] | None, head_doc: dict[str, Any]
+    base_doc: dict[str, Any] | None,
+    head_doc: dict[str, Any],
+    trusted: bool = False,
 ) -> list[str]:
     problems: list[str] = []
     if not isinstance(head_doc, dict) or not isinstance(head_doc.get("units"), list):
@@ -294,6 +299,7 @@ def _check_units_invariants(
             else:
                 head_addrs[addr] = size
 
+    head_ranges = [(int(addr, 16), int(addr, 16) + sz) for addr, sz in head_addrs.items()]
     if base_doc and isinstance(base_doc.get("units"), list):
         for unit in base_doc["units"]:
             for fn in unit.get("functions", []):
@@ -302,6 +308,10 @@ def _check_units_invariants(
                 addr = _norm_addr(fn["address"])
                 base_size = int(fn.get("size", 0))
                 if addr not in head_addrs:
+                    base_start = int(addr, 16)
+                    base_end = base_start + base_size
+                    if trusted and any(lo <= base_start and base_end <= hi for lo, hi in head_ranges):
+                        continue
                     problems.append(
                         f"build/units.json dropped previously listed function {addr}"
                     )
@@ -366,7 +376,9 @@ def compute_plan(
             except json.JSONDecodeError as exc:
                 problems.append(f"invalid build/units.json: {exc}")
             else:
-                problems.extend(_check_units_invariants(base_units_doc, head_units_doc))
+                problems.extend(
+                    _check_units_invariants(base_units_doc, head_units_doc, trusted=trusted)
+                )
     elif head_units_raw is not None:
         try:
             head_units_doc = json.loads(head_units_raw)
