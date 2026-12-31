@@ -218,3 +218,57 @@ def test_sym_directive_and_units_json_persistence(
     assert unit["symbols"] == {"_g_counter": "0x00440140"}
     assert unit["functions"][0]["symbol"] == "_FUN_00401000"
     assert unit["functions"][0]["name"] == "FUN_00401000"
+
+
+def test_hexcheck_mismatch_keeps_best_flag_set_not_last(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    orig_code = b"\x55\x8b\xec\xb8\x01\x00\x00\x00\x5d\xc3"
+    one_byte_diff = b"\x55\x8b\xec\xb8\x02\x00\x00\x00\x5d\xc3"
+    five_byte_diff = b"\x55\x8b\xec\x90\x90\x90\x90\x90\x5d\xc3"
+
+    pe_path = build_pe(
+        tmp_path / "game.exe",
+        [{"name": ".text", "rva": 0x1000, "raw": orig_code}],
+    )
+    pack_dir = tmp_path / "pack"
+    pack_dir.mkdir()
+    (pack_dir / "pack.json").write_text(
+        json.dumps(
+            {
+                "address": "0x00401000",
+                "size": len(orig_code),
+                "symbol": "FUN_00401000",
+                "compiler": "msvc4",
+                "flags": ["/O2", "/G5"],
+                "accept_also": [["/Od"]],
+            }
+        ),
+        encoding="utf-8",
+    )
+    src_path = tmp_path / "fun_00401000.c"
+    src_path.write_text(
+        "// @hexplore 0x00401000\n// src: EXE 0x00401000\nint FUN_00401000(void) { return 2; }\n",
+        encoding="utf-8",
+    )
+
+    def _fake_run(tool: str, comp: str, args: list[str]) -> int:
+        fo_arg = next(a for a in args if a.startswith("/Fo"))
+        obj_out = Path(fo_arg[3:])
+        payload = five_byte_diff if "/Od" in args else one_byte_diff
+        build_coff(
+            obj_out,
+            [{"name": ".text", "data": payload, "flags": 0x60000020}],
+            [{"name": "_FUN_00401000", "value": 0, "section": 1}],
+        )
+        return 0
+
+    monkeypatch.setattr(compiler, "run", _fake_run)
+    res = hexcheck.check_candidate(src_path, pack_dir, pe_path)
+    assert res["verdict"] == "MISMATCH"
+    assert res["flags"] == ["/O2", "/G5"]
+    assert res["compare"]
+    assert len(res["compare"]["byte_differences"]) == 1
+
+    report = hexcheck._format_lint_report(res)
+    assert "flags: /O2 /G5" in report

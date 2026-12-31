@@ -868,9 +868,9 @@ def check_candidate(
     target_size = int(pack_meta["size"])
     symbol_name = pack_meta.get("symbol")
 
-    last_diff = None
+    best_mismatch: tuple[tuple[int, int], list[str], dict[str, Any], str] | None = None
     last_error = None
-    for fl in flag_sets:
+    for idx, fl in enumerate(flag_sets):
         with tempfile.TemporaryDirectory(prefix="hexcheck_") as tmpdir:
             obj_path = Path(tmpdir) / "candidate.obj"
             if tool == "wcc386":
@@ -927,13 +927,24 @@ def check_candidate(
             sec = coff.sections[sym["section"]]
             extent = int(report.get("compiled_extent", target_size))
             compiled_bytes = sec["data"][sym["value"] : sym["value"] + extent]
-            last_diff = cmp_mod.format_instruction_diff(original_bytes, compiled_bytes, target_addr)
+            diff = cmp_mod.format_instruction_diff(original_bytes, compiled_bytes, target_addr)
+            score = (
+                len(report.get("byte_differences") or [])
+                + abs(len(compiled_bytes) - target_size)
+                + 4 * len(report.get("errors") or []),
+                idx,
+            )
+            if best_mismatch is None or score < best_mismatch[0]:
+                best_mismatch = (score, fl, report, diff)
 
-    if last_diff is not None:
+    if best_mismatch is not None:
+        _, best_flags, best_report, best_diff = best_mismatch
         return {
             "verdict": "MISMATCH",
             "lint": lint_res,
-            "diff": last_diff,
+            "flags": best_flags,
+            "compare": best_report,
+            "diff": best_diff,
         }
     return {
         "verdict": "COMPILE ERROR",
@@ -978,6 +989,11 @@ def _format_lint_report(res: dict[str, Any]) -> str:
         lines.append(f"    fix: {item['fix']}")
     for item in lint.get("flags", []):
         lines.append(f"  FLAG   [{item['rule']}] line {item['line']}: {item['message']}")
+    if res.get("flags"):
+        lines.append(f"  flags: {' '.join(res['flags'])}")
+    if res.get("verdict") == "MISMATCH":
+        for err in (res.get("compare") or {}).get("errors") or []:
+            lines.append(f"  compare: {err}")
     if res.get("diff"):
         lines.append(res["diff"])
     if res.get("error"):
