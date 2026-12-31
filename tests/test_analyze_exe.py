@@ -264,3 +264,57 @@ def test_analyze_exe_cli(tmp_path: Path) -> None:
     assert (build_dir / "function_index.json").is_file()
     assert (build_dir / "symbols.json").is_file()
     assert report_path.is_file()
+
+
+def test_fingerprint_msvc4_variants() -> None:
+    from analyze_exe import _fingerprint_compiler
+
+    assert _fingerprint_compiler(3, 0, b"")["compiler"] == "MSVC 4.0"
+    assert _fingerprint_compiler(3, 10, b"")["compiler"] == "MSVC 4.1"
+    assert _fingerprint_compiler(3, 5, b"")["compiler"] == "MSVC 4.x"
+    assert _fingerprint_compiler(4, 20, b"")["compiler"] == "MSVC 4.2"
+    assert _fingerprint_compiler(4, 0, b"")["compiler"] == "MSVC 4.x"
+
+
+def test_exclude_sections_skips_dead_exec_section(tmp_path: Path) -> None:
+    exe_path = tmp_path / "with_cms.exe"
+    _build_synthetic_pe32(exe_path)
+    raw = bytearray(exe_path.read_bytes())
+
+    # Patch linker version to 3.10 (MSVC 4.1) and add a 3rd executable section .cms_t
+    e_lfanew = struct.unpack_from("<I", raw, 0x3C)[0]
+    struct.pack_into("<H", raw, e_lfanew + 6, 3)       # NumberOfSections = 3
+    raw[e_lfanew + 24 + 2] = 3                         # MajorLinkerVersion
+    raw[e_lfanew + 24 + 3] = 10                        # MinorLinkerVersion
+    struct.pack_into("<I", raw, e_lfanew + 24 + 56, 0x4000)  # SizeOfImage
+
+    sec_off = e_lfanew + 24 + 0xE0 + 2 * 40
+    cms_stub = b"\x55\x8b\xec\x33\xc0\x5d\xc3"
+    cms_raw_off = len(raw)
+    cms_sec = struct.pack(
+        "<8sIIIIIIHHI",
+        b".cms_t".ljust(8, b"\x00"),
+        len(cms_stub),
+        0x3000,
+        0x200,
+        cms_raw_off,
+        0,
+        0,
+        0,
+        0,
+        0x60000020,
+    )
+    raw[sec_off : sec_off + 40] = cms_sec
+    raw.extend(cms_stub.ljust(0x200, b"\x00"))
+    exe_path.write_bytes(bytes(raw))
+
+    res_all = analyze_exe(exe_path)
+    assert res_all["fingerprint"]["compiler"] == "MSVC 4.1"
+    assert any(f["section"] == ".cms_t" for f in res_all["function_index"])
+
+    res_excl = analyze_exe(exe_path, exclude_sections=[".cms_t"])
+    assert res_excl["fingerprint"]["compiler"] == "MSVC 4.1"
+    assert all(f["section"] != ".cms_t" for f in res_excl["function_index"])
+    assert any(f["section"] == ".text" for f in res_excl["function_index"])
+    assert res_excl["image_check"]["excluded_sections"] == [".cms_t"]
+    assert all(p[0] != "0x00403000" for p in res_excl["image_check"]["probes"])

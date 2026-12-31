@@ -10,6 +10,12 @@ import sys
 from typing import Sequence
 
 COMPILERS: dict[str, dict[str, str]] = {
+    "msvc4": {
+        "env": "HEXPLORE_MSVC4_ROOT",
+        "bin": "MSDEV/bin",
+        "default_tool": "cl.exe",
+        "description": "Microsoft Visual C++ 4.x (4.0/4.1/4.2)",
+    },
     "msvc5": {
         "env": "HEXPLORE_MSVC5_ROOT",
         "bin": "VC/bin",
@@ -61,6 +67,7 @@ _PATH_FLAG_PREFIXES = (
 )
 
 _FALLBACK_BIN_DIRS = {
+    "msvc4": ("MSDEV/bin", "VC/bin", "bin"),
     "msvc5": ("VC/bin", "bin"),
     "msvc6": ("VC98/bin", "VC/bin", "bin"),
     "msvc71": ("Vc7/bin", "VC/bin", "bin"),

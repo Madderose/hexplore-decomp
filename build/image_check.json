@@ -1,5 +1,92 @@
 {
-  "release": "Hexplore (1998) PC — pending target hexplore.exe analysis",
-  "status": "pending_binary",
-  "probes": []
+  "release": "hexplore.exe (analyzed)",
+  "status": "verified",
+  "image_base": "0x00400000",
+  "linker_version": "3.10",
+  "detected_compiler": "MSVC 4.1",
+  "probes": [
+    [
+      "0x00401000",
+      554,
+      "d608bfcd799f2b3cd05b82bdc978bd725089aa3bfbce7272f1c7cad35a7c011f"
+    ],
+    [
+      "0x00405da0",
+      21,
+      "629b3922e542a41d729f39de525323e4c1b3c4762a175a409d70f211109bb0e0"
+    ],
+    [
+      "0x004093c0",
+      139,
+      "87d82f993c52482c24eaa0d475c3c313f7fbbb1d4449cf9efbbc038db408b7ce"
+    ],
+    [
+      "0x0040bfd1",
+      205,
+      "a217e19e1babb1380a1ec4d6b4fe09126d8b32f7b96c0273e074b38516b1d097"
+    ],
+    [
+      "0x00410ff0",
+      89,
+      "ced7de451844b7e4252da150a697c6f95060dd39a24b65c4db23380fd03f8142"
+    ],
+    [
+      "0x00413fd0",
+      180,
+      "3780ed8bc466397abd712ae1dc68ed50aa41fdaa3ff734deb6eef361927b5805"
+    ],
+    [
+      "0x00415e70",
+      297,
+      "021746fbb19563d6ed6356a3c8067903fab0be224bdd555b3776dd4df43b332a"
+    ],
+    [
+      "0x00417a10",
+      184,
+      "cebf000776bb9addbae9693dcc531149e04e3fd1ef86d52809f416ad5b04ee14"
+    ],
+    [
+      "0x0041c41a",
+      668,
+      "2ccbc552719e5b7d95656deab12670f04c3903ae66799dd3324b89aa7786108e"
+    ],
+    [
+      "0x0042133a",
+      64,
+      "ab4bd7b1462d3e15fcc6e385f60f26c72b337aa13d698ed68ad9bfc62f774d23"
+    ],
+    [
+      "0x004235e0",
+      66,
+      "df51957a55353cddb5beeab27dd380e06cd01ab5cb0e9bcbb4a74c22367cb5ca"
+    ],
+    [
+      "0x004262a0",
+      110,
+      "8d4a3d185932d7ead556f49200f99726191c66b85e1c23c5b6722461bd5737b5"
+    ],
+    [
+      "0x0042b12a",
+      24,
+      "0c2931268b722e6660dc2dcdbca485e80574318f6360698abe7ac4e9cebbe68d"
+    ],
+    [
+      "0x0042e020",
+      16,
+      "09c621abd2316cb27a3c920d5fdaca5771a0ba6bc3c4e39dc6c0a41e135354aa"
+    ],
+    [
+      "0x0042ff90",
+      24,
+      "08f7711dde557d53c08db9a1aec9815c09502500831f4ab76bccc8c552dde539"
+    ],
+    [
+      "0x004323ea",
+      22,
+      "74245de1bb3f988b4c48cd9d8c6d01e0a38b83bccde96df27ca9bc33f51c6360"
+    ]
+  ],
+  "excluded_sections": [
+    ".cms_t"
+  ]
 }

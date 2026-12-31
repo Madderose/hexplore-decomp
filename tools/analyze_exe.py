@@ -16,7 +16,7 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import pefile
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
@@ -226,6 +226,16 @@ def _fingerprint_compiler(major_linker: int, minor_linker: int, raw_bytes: bytes
                 "compiler": "Borland",
                 "evidence": f"Found signature string {marker.decode('ascii', errors='ignore')!r} (linker {linker_version})",
             }
+    if major_linker == 3 and minor_linker == 0:
+        return {"compiler": "MSVC 4.0", "evidence": f"PE linker version {linker_version}"}
+    if major_linker == 3 and minor_linker == 10:
+        return {"compiler": "MSVC 4.1", "evidence": f"PE linker version {linker_version}"}
+    if major_linker == 3:
+        return {"compiler": "MSVC 4.x", "evidence": f"PE linker version {linker_version}"}
+    if major_linker == 4 and minor_linker == 20:
+        return {"compiler": "MSVC 4.2", "evidence": f"PE linker version {linker_version}"}
+    if major_linker == 4:
+        return {"compiler": "MSVC 4.x", "evidence": f"PE linker version {linker_version}"}
     if major_linker == 5:
         return {"compiler": "MSVC 5.0", "evidence": f"PE linker version {linker_version}"}
     if major_linker == 6 and minor_linker == 0:
@@ -537,6 +547,9 @@ def _render_report(result: dict[str, Any]) -> str:
     lines.append(f"- **Linker Version**: `{pe_info['linker_version']}`")
     lines.append(f"- **Subsystem**: `{pe_info['subsystem_name']}` ({pe_info['subsystem']})")
     lines.append(f"- **Detected Compiler**: **{fp['compiler']}** ({fp['evidence']})")
+    excluded = result["pe"].get("excluded_sections") or []
+    if excluded:
+        lines.append(f"- **Excluded Executable Sections**: {', '.join(f'`{name}`' for name in excluded)}")
     lines.append("")
 
     if rich:
@@ -634,6 +647,7 @@ def analyze_exe(
     build_dir: str | Path = "build",
     report_path: str | Path | None = None,
     max_probes: int = 16,
+    exclude_sections: Sequence[str] = (),
 ) -> dict[str, Any]:
     exe = Path(exe_path)
     raw_bytes = exe.read_bytes()
@@ -651,7 +665,15 @@ def analyze_exe(
     subsystem_name = SUBSYSTEM_NAMES.get(subsystem, f"SUBSYSTEM_{subsystem}")
 
     sections = _build_section_table(pe)
-    exec_sections = [s for s in sections if s["executable"] and s["file_backed_size"] > 0]
+    excluded_lower = {name.lower() for name in exclude_sections}
+    excluded_actual = [
+        s["name"] for s in sections
+        if s["executable"] and s["name"].lower() in excluded_lower
+    ]
+    exec_sections = [
+        s for s in sections
+        if s["executable"] and s["file_backed_size"] > 0 and s["name"].lower() not in excluded_lower
+    ]
     imports, iat_map = _extract_imports(pe)
     iat_addrs = {int(k, 16) for k in iat_map}
     exports = _extract_exports(pe)
@@ -681,6 +703,8 @@ def analyze_exe(
         "detected_compiler": fingerprint["compiler"],
         "probes": probes,
     }
+    if excluded_actual:
+        image_check["excluded_sections"] = excluded_actual
 
     symbols = {
         "functions": {f["address"]: f["name"] for f in functions},
@@ -703,6 +727,7 @@ def analyze_exe(
             "linker_version": linker_version,
             "subsystem": subsystem,
             "subsystem_name": subsystem_name,
+            "excluded_sections": excluded_actual,
         },
         "fingerprint": fingerprint,
         "sections": public_sections,
@@ -736,6 +761,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--build-dir", default="build", help="Directory for build metadata JSON files.")
     parser.add_argument("--report", default="local/analysis_report.md", help="Output path for Markdown report.")
     parser.add_argument("--max-probes", type=int, default=16, help="Maximum number of SHA-256 identity probes.")
+    parser.add_argument(
+        "--exclude-section",
+        action="append",
+        default=[],
+        help="Executable section name to exclude from function discovery (repeatable, case-insensitive).",
+    )
     args = parser.parse_args(argv)
 
     result = analyze_exe(
@@ -744,6 +775,7 @@ def main(argv: list[str] | None = None) -> int:
         build_dir=args.build_dir,
         report_path=args.report,
         max_probes=args.max_probes,
+        exclude_sections=args.exclude_section,
     )
     print(
         f"Analyzed {result['pe']['filename']}: "

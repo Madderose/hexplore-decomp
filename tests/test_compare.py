@@ -578,3 +578,13 @@ def test_recipe_names_uniqueness() -> None:
         "_same": 0x00401020,
         "_only_b": 0x00401040,
     }
+
+
+def test_compiler_msvc4_preset(tmp_path: Path, monkeypatch) -> None:
+    assert "msvc4" in compiler.COMPILERS
+    assert compiler.COMPILERS["msvc4"]["env"] == "HEXPLORE_MSVC4_ROOT"
+    cl = tmp_path / "MSDEV" / "bin" / "cl.exe"
+    cl.parent.mkdir(parents=True)
+    cl.write_bytes(b"")
+    monkeypatch.setenv("HEXPLORE_MSVC4_ROOT", str(tmp_path))
+    assert compiler.compiler_root("msvc4") == tmp_path
