@@ -1,9 +1,9 @@
 {
   "note": "Hexplore matching decompilation build recipe (modeled on fnv_decomp/f4_decomp).",
   "totals": {
-    "units": 499,
-    "functions": 499,
-    "bytes": 83316
+    "units": 501,
+    "functions": 501,
+    "bytes": 86212
   },
   "units": [
     {
@@ -10875,6 +10875,59 @@
         "_FUN_00423910": "0x00423910",
         "_FUN_00423950": "0x00423950",
         "_FUN_00423990": "0x00423990"
+      }
+    },
+    {
+      "source": "src/staging/fun_0041a1b0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0041a1b0",
+          "symbol": "_FUN_0041a1b0",
+          "name": "FUN_0041a1b0",
+          "size": 1029
+        }
+      ],
+      "symbols": {
+        "_DAT_0044f340": "0x0044f340",
+        "_DAT_004e5fe4": "0x004e5fe4",
+        "_FUN_00401930": "0x00401930",
+        "_FUN_004044d0": "0x004044d0",
+        "_FUN_0040dab0": "0x0040dab0",
+        "_FUN_00412b80": "0x00412b80",
+        "_FUN_00415c20": "0x00415c20",
+        "_FUN_00416d70": "0x00416d70",
+        "_FUN_00418490": "0x00418490",
+        "_FUN_00418910": "0x00418910",
+        "_FUN_00419a20": "0x00419a20",
+        "_FUN_0041c360": "0x0041c360"
+      }
+    },
+    {
+      "source": "src/staging/fun_00431110.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2"
+      ],
+      "functions": [
+        {
+          "address": "0x00431110",
+          "symbol": "_FUN_00431110",
+          "name": "FUN_00431110",
+          "size": 1867
+        }
+      ],
+      "symbols": {
+        "_DAT_004e6368": "0x004e6368",
+        "_DAT_004e6574": "0x004e6574",
+        "_DAT_004e6578": "0x004e6578",
+        "_FUN_0042ea40": "0x0042ea40",
+        "_FUN_00431020": "0x00431020",
+        "_FUN_004320f0": "0x004320f0"
       }
     }
   ]
