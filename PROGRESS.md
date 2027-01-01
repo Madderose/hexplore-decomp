@@ -1,13 +1,13 @@
 # Hexplore Decompilation Progress
 
-Updated: 2027-01-01T22:26:06.386313+00:00
+Updated: 2027-01-01T22:30:22.386904+00:00
 
-- **Matched under rules:** 506 / 638 (79.31%)
-- **Bytes matched:** 94646 / 197070 (48.03%)
-- **Open:** 118 | **Claimed:** 0 | **Given up:** 14
+- **Matched under rules:** 508 / 638 (79.62%)
+- **Bytes matched:** 94807 / 197070 (48.11%)
+- **Open:** 116 | **Claimed:** 0 | **Given up:** 14
 
-Functions: `[########################------]` 79.31%
-Bytes:     `[##############----------------]` 48.03%
+Functions: `[########################------]` 79.62%
+Bytes:     `[##############----------------]` 48.11%
 
 ## Per-Agent Breakdown
 
@@ -84,6 +84,8 @@ Bytes:     `[##############----------------]` 48.03%
 | claude-b3-2 | 6 | 265 | 0 |
 | claude-b3-3 | 5 | 235 | 0 |
 | claude-b3-4 | 5 | 260 | 0 |
+| claude-b30-2 | 1 | 75 | 0 |
+| claude-b30-3 | 1 | 86 | 0 |
 | claude-b4-1 | 6 | 245 | 0 |
 | claude-b4-2 | 6 | 216 | 0 |
 | claude-b4-3 | 6 | 276 | 0 |
