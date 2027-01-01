@@ -1,9 +1,9 @@
 {
   "note": "Hexplore matching decompilation build recipe (modeled on fnv_decomp/f4_decomp).",
   "totals": {
-    "units": 451,
-    "functions": 451,
-    "bytes": 54263
+    "units": 460,
+    "functions": 460,
+    "bytes": 59037
   },
   "units": [
     {
@@ -9373,6 +9373,227 @@
         "_FUN_004070d0": "0x004070d0",
         "__imp__lstrcatA@8": "0x005952e0",
         "__imp__lstrcpyA@8": "0x00595308"
+      }
+    },
+    {
+      "source": "src/staging/fun_004151a0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004151a0",
+          "symbol": "_FUN_004151a0",
+          "name": "FUN_004151a0",
+          "size": 460
+        }
+      ],
+      "symbols": {
+        "_DAT_0044cbc8": "0x0044cbc8",
+        "_DAT_0044cbd0": "0x0044cbd0",
+        "_DAT_004e5f58": "0x004e5f58",
+        "_DAT_004e60bc": "0x004e60bc",
+        "_DAT_004e60c0": "0x004e60c0",
+        "_DAT_004e60c4": "0x004e60c4",
+        "_FUN_0040a650": "0x0040a650",
+        "_FUN_00415370": "0x00415370",
+        "_FUN_0041e180": "0x0041e180",
+        "_FUN_0042b9b0": "0x0042b9b0",
+        "_FUN_0042ba60": "0x0042ba60"
+      }
+    },
+    {
+      "source": "src/staging/fun_0041cd70.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0041cd70",
+          "symbol": "_FUN_0041cd70",
+          "name": "FUN_0041cd70",
+          "size": 491
+        }
+      ],
+      "symbols": {
+        "_DAT_0044ba88": "0x0044ba88",
+        "_DAT_0044e400": "0x0044e400",
+        "_DAT_004e5fe0": "0x004e5fe0",
+        "_FUN_00416e00": "0x00416e00",
+        "_FUN_0041f940": "0x0041f940"
+      }
+    },
+    {
+      "source": "src/staging/fun_00417b50.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00417b50",
+          "symbol": "_FUN_00417b50",
+          "name": "FUN_00417b50",
+          "size": 600
+        }
+      ],
+      "symbols": {
+        "_FUN_004239d0": "0x004239d0",
+        "_FUN_00423a50": "0x00423a50"
+      }
+    },
+    {
+      "source": "src/staging/fun_00420170.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00420170",
+          "symbol": "_FUN_00420170",
+          "name": "FUN_00420170",
+          "size": 435
+        }
+      ],
+      "symbols": {
+        "_DAT_00440090": "0x00440090",
+        "_DAT_0044c788": "0x0044c788",
+        "_DAT_00473130": "0x00473130",
+        "_DAT_00483170": "0x00483170",
+        "_DAT_00485c70": "0x00485c70",
+        "_DAT_00485d70": "0x00485d70",
+        "_DAT_004d5d74": "0x004d5d74",
+        "_DAT_004d5d84": "0x004d5d84",
+        "_DAT_004d5d90": "0x004d5d90",
+        "_DAT_004ecaa0": "0x004ecaa0",
+        "_DAT_004ed0a0": "0x004ed0a0",
+        "_DAT_004f00a0": "0x004f00a0",
+        "_FUN_00406e40": "0x00406e40",
+        "_FUN_00406fc0": "0x00406fc0",
+        "_FUN_00407000": "0x00407000",
+        "_FUN_00417090": "0x00417090",
+        "_FUN_0042b370": "0x0042b370"
+      }
+    },
+    {
+      "source": "src/staging/fun_0041d9f0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0041d9f0",
+          "symbol": "_FUN_0041d9f0",
+          "name": "FUN_0041d9f0",
+          "size": 522
+        }
+      ],
+      "symbols": {
+        "_DAT_0044e400": "0x0044e400",
+        "_DAT_004e5fe4": "0x004e5fe4",
+        "_FUN_00418490": "0x00418490",
+        "_FUN_00419900": "0x00419900",
+        "_FUN_00419990": "0x00419990",
+        "_FUN_00422970": "0x00422970"
+      }
+    },
+    {
+      "source": "src/staging/fun_004044d0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004044d0",
+          "symbol": "_FUN_004044d0",
+          "name": "FUN_004044d0",
+          "size": 501
+        }
+      ],
+      "symbols": {
+        "_FUN_0040f610": "0x0040f610",
+        "_FUN_00416d50": "0x00416d50",
+        "_FUN_00416d70": "0x00416d70",
+        "_FUN_00423990": "0x00423990"
+      }
+    },
+    {
+      "source": "src/staging/fun_00416160.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00416160",
+          "symbol": "_FUN_00416160",
+          "name": "FUN_00416160",
+          "size": 682
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_0040b810.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040b810",
+          "symbol": "_FUN_0040b810",
+          "name": "FUN_0040b810",
+          "size": 528
+        }
+      ],
+      "symbols": {
+        "_DAT_00440150": "0x00440150",
+        "_DAT_00440154": "0x00440154",
+        "_DAT_00440158": "0x00440158",
+        "_DAT_0044015c": "0x0044015c",
+        "_DAT_00440160": "0x00440160",
+        "_DAT_00440164": "0x00440164",
+        "_DAT_004dbcf4": "0x004dbcf4",
+        "_FUN_0040ba20": "0x0040ba20"
+      }
+    },
+    {
+      "source": "src/staging/fun_00430ca0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2"
+      ],
+      "functions": [
+        {
+          "address": "0x00430ca0",
+          "symbol": "_FUN_00430ca0",
+          "name": "FUN_00430ca0",
+          "size": 555
+        }
+      ],
+      "symbols": {
+        "_DAT_004e6bb0": "0x004e6bb0",
+        "_DAT_004e6bc4": "0x004e6bc4",
+        "_FUN_0042bae0": "0x0042bae0",
+        "_FUN_0042bb60": "0x0042bb60",
+        "_FUN_00430ed0": "0x00430ed0",
+        "__imp__LCMapStringA@24": "0x00595310",
+        "__imp__LCMapStringW@24": "0x00595288",
+        "__imp__MultiByteToWideChar@24": "0x0059528c",
+        "__imp__WideCharToMultiByte@32": "0x00595320"
       }
     }
   ]
