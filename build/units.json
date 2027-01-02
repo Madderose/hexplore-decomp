@@ -1,9 +1,9 @@
 {
   "note": "Hexplore matching decompilation build recipe (modeled on fnv_decomp/f4_decomp).",
   "totals": {
-    "units": 525,
-    "functions": 525,
-    "bytes": 104574
+    "units": 533,
+    "functions": 533,
+    "bytes": 114644
   },
   "units": [
     {
@@ -11703,6 +11703,222 @@
         "_DAT_004eaed0": "0x004eaed0",
         "_DAT_005730e0": "0x005730e0",
         "_FUN_004219d0": "0x004219d0"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042c690.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2"
+      ],
+      "functions": [
+        {
+          "address": "0x0042c690",
+          "symbol": "_FUN_0042c690",
+          "name": "FUN_0042c690",
+          "size": 3225
+        }
+      ],
+      "symbols": {
+        "_DAT_004e61c0": "0x004e61c0",
+        "_DAT_004e61dc": "0x004e61dc",
+        "_DAT_004e61e4": "0x004e61e4",
+        "_DAT_004e6368": "0x004e6368",
+        "_DAT_004e6574": "0x004e6574",
+        "_DAT_004e6578": "0x004e6578",
+        "_FUN_0042d330": "0x0042d330",
+        "_FUN_0042d370": "0x0042d370",
+        "_FUN_0042d3a0": "0x0042d3a0",
+        "_FUN_0042d3c0": "0x0042d3c0",
+        "_FUN_0042ea40": "0x0042ea40",
+        "_FUN_00430230": "0x00430230",
+        "_FUN_00430340": "0x00430340",
+        "__allmul": "0x004301f0"
+      }
+    },
+    {
+      "source": "src/staging/fun_0040e090.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040e090",
+          "symbol": "_FUN_0040e090",
+          "name": "FUN_0040e090",
+          "size": 2330
+        }
+      ],
+      "symbols": {
+        "_DAT_0043e068": "0x0043e068",
+        "_DAT_0043e070": "0x0043e070",
+        "_DAT_0043e078": "0x0043e078",
+        "_DAT_004401a8": "0x004401a8",
+        "_FUN_00405430": "0x00405430",
+        "_FUN_0040dd10": "0x0040dd10",
+        "_FUN_00415e40": "0x00415e40",
+        "_FUN_00423c70": "0x00423c70",
+        "_FUN_00425660": "0x00425660"
+      }
+    },
+    {
+      "source": "src/staging/fun_0041cf60.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0041cf60",
+          "symbol": "_FUN_0041cf60",
+          "name": "FUN_0041cf60",
+          "size": 2458
+        }
+      ],
+      "symbols": {
+        "_DAT_004401a8": "0x004401a8",
+        "_DAT_0044ba88": "0x0044ba88",
+        "_DAT_0044e130": "0x0044e130",
+        "_DAT_0044e134": "0x0044e134",
+        "_DAT_0044e400": "0x0044e400",
+        "_DAT_0044f340": "0x0044f340",
+        "_DAT_00453bf4": "0x00453bf4",
+        "_DAT_004d70e0": "0x004d70e0",
+        "_DAT_004d70e8": "0x004d70e8",
+        "_DAT_004e5f74": "0x004e5f74",
+        "_DAT_004e5fe4": "0x004e5fe4",
+        "_DAT_005759e0": "0x005759e0",
+        "_DAT_00575a10": "0x00575a10",
+        "_DAT_00575a40": "0x00575a40",
+        "_FUN_004164c0": "0x004164c0",
+        "_FUN_00416d50": "0x00416d50",
+        "_FUN_00416e00": "0x00416e00",
+        "_FUN_00419900": "0x00419900",
+        "_FUN_0041f940": "0x0041f940",
+        "_FUN_0042b370": "0x0042b370"
+      }
+    },
+    {
+      "source": "src/staging/fun_00404140.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00404140",
+          "symbol": "_FUN_00404140",
+          "name": "FUN_00404140",
+          "size": 384
+        }
+      ],
+      "symbols": {
+        "_DAT_004dbd00": "0x004dbd00",
+        "_FUN_0040e9b0": "0x0040e9b0"
+      }
+    },
+    {
+      "source": "src/staging/fun_004104d0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004104d0",
+          "symbol": "_FUN_004104d0",
+          "name": "FUN_004104d0",
+          "size": 404
+        }
+      ],
+      "symbols": {
+        "_DAT_004e9714": "0x004e9714",
+        "_DAT_004e971c": "0x004e971c"
+      }
+    },
+    {
+      "source": "src/staging/fun_004251b0.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004251b0",
+          "symbol": "_FUN_004251b0",
+          "name": "FUN_004251b0",
+          "size": 418
+        }
+      ],
+      "symbols": {
+        "_DAT_0044cd9c": "0x0044cd9c",
+        "_DAT_0044cda4": "0x0044cda4",
+        "_DAT_004d70bc": "0x004d70bc",
+        "_FUN_00406e40": "0x00406e40",
+        "_FUN_00406f60": "0x00406f60",
+        "_FUN_00406fc0": "0x00406fc0",
+        "_FUN_00407000": "0x00407000",
+        "_FUN_00411470": "0x00411470",
+        "_FUN_004157d0": "0x004157d0",
+        "_FUN_00417090": "0x00417090",
+        "_FUN_0042b370": "0x0042b370"
+      }
+    },
+    {
+      "source": "src/staging/fun_00405060.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00405060",
+          "symbol": "_FUN_00405060",
+          "name": "FUN_00405060",
+          "size": 405
+        }
+      ]
+    },
+    {
+      "source": "src/staging/fun_0040bee0.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x0040bee0",
+          "symbol": "_FUN_0040bee0",
+          "name": "FUN_0040bee0",
+          "size": 446
+        }
+      ],
+      "symbols": {
+        "_DAT_00440154": "0x00440154",
+        "_DAT_00440158": "0x00440158",
+        "_DAT_0044015c": "0x0044015c",
+        "_DAT_00440160": "0x00440160",
+        "_DAT_0044e5f4": "0x0044e5f4",
+        "_DAT_004dbcf4": "0x004dbcf4",
+        "_DAT_004e5f58": "0x004e5f58",
+        "_DAT_004e5f70": "0x004e5f70",
+        "_DAT_004e5f74": "0x004e5f74",
+        "_DAT_004e5fbc": "0x004e5fbc",
+        "_DAT_004e5fc0": "0x004e5fc0",
+        "_DAT_004e5fc4": "0x004e5fc4",
+        "_DAT_004e5fe4": "0x004e5fe4",
+        "_FUN_0040a650": "0x0040a650",
+        "_FUN_004149e0": "0x004149e0",
+        "_FUN_00414a70": "0x00414a70",
+        "_FUN_00419900": "0x00419900"
       }
     }
   ]
