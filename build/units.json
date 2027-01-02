@@ -1,9 +1,9 @@
 {
   "note": "Hexplore matching decompilation build recipe (modeled on fnv_decomp/f4_decomp).",
   "totals": {
-    "units": 510,
-    "functions": 510,
-    "bytes": 97452
+    "units": 514,
+    "functions": 514,
+    "bytes": 98135
   },
   "units": [
     {
@@ -11323,6 +11323,97 @@
         "_FUN_00430890": "0x00430890",
         "__aulldiv": "0x00430930",
         "__aullrem": "0x004309a0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00415750.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00415750",
+          "symbol": "_FUN_00415750",
+          "name": "FUN_00415750",
+          "size": 122
+        }
+      ],
+      "symbols": {
+        "_DAT_0044cdac": "0x0044cdac",
+        "_DAT_0044cdb0": "0x0044cdb0",
+        "_DAT_0044cdb4": "0x0044cdb4",
+        "_DAT_0044cdb8": "0x0044cdb8",
+        "_DAT_0044cdbc": "0x0044cdbc",
+        "_DAT_0044cdc0": "0x0044cdc0",
+        "_DAT_0044cdc4": "0x0044cdc4",
+        "_DAT_0044cdc8": "0x0044cdc8",
+        "_FUN_00415900": "0x00415900",
+        "_FUN_004169f0": "0x004169f0",
+        "_FUN_0042bb60": "0x0042bb60"
+      }
+    },
+    {
+      "source": "src/staging/fun_0042e780.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2"
+      ],
+      "functions": [
+        {
+          "address": "0x0042e780",
+          "symbol": "_FUN_0042e780",
+          "name": "FUN_0042e780",
+          "size": 184
+        }
+      ],
+      "symbols": {
+        "_DAT_0058c580": "0x0058c580",
+        "_DAT_0058c680": "0x0058c680",
+        "_FUN_0042bae0": "0x0042bae0"
+      }
+    },
+    {
+      "source": "src/staging/fun_00409050.c",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x00409050",
+          "symbol": "_FUN_00409050",
+          "name": "FUN_00409050",
+          "size": 193
+        }
+      ],
+      "symbols": {
+        "_DAT_00575cc0": "0x00575cc0",
+        "_DAT_005772a0": "0x005772a0",
+        "_FUN_0042b830": "0x0042b830"
+      }
+    },
+    {
+      "source": "src/staging/fun_004220d0.cpp",
+      "compiler": "msvc4",
+      "flags": [
+        "/O2",
+        "/G5"
+      ],
+      "functions": [
+        {
+          "address": "0x004220d0",
+          "symbol": "_FUN_004220d0",
+          "name": "FUN_004220d0",
+          "size": 184
+        }
+      ],
+      "symbols": {
+        "_DAT_004ea614": "0x004ea614",
+        "_DAT_004eaec8": "0x004eaec8",
+        "_FUN_00422190": "0x00422190"
       }
     }
   ]
