@@ -52,7 +52,7 @@ extern void FUN_0042b860(void *destination, void *source, u32 size);
 
 // @hexplore 0x0040f610
 // src: EXE 0x0040f610
-s32 FUN_0040f610(u8 *cells, s32 width, s32 height, u16 *graph, u8 from_x, u8 from_y,
+s32 pathfind_compute_route(u8 *cells, s32 width, s32 height, u16 *graph, u8 from_x, u8 from_y,
                  u8 to_x, u8 to_y, u8 mask, Fun0040f610Point *points, s32 max_points)
 {
     s32 k;

@@ -1,8 +1,8 @@
 #include "hexplore_types.h"
 
 // @hexplore 0x0042eeb0
-// src: EXE 0x0042eeb0
-s32 FUN_0042eeb0(s32 codepage)
+// src: CRT_LIB mbctype.obj::_CPtoLCID
+s32 crt_cp_to_lcid(s32 codepage)
 {
     switch (codepage) {
     case 932:

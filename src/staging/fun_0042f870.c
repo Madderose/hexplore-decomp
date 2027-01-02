@@ -22,8 +22,8 @@ static __inline void write_fpu_cw(u16 cw)
 }
 
 // @hexplore 0x0042f870
-// src: CRT_LIB 0x0042f870
-u32 FUN_0042f870(u32 new_ctrl, u32 mask)
+// src: CRT_LIB ieee87.obj::__control87
+u32 crt_control87(u32 new_ctrl, u32 mask)
 {
     u32 old_abstract;
     u32 new_abstract;

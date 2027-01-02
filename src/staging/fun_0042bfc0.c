@@ -9,8 +9,8 @@
  */
 
 // @hexplore 0x0042bfc0
-// src: EXE 0x0042bfc0
-s32 FUN_0042bfc0(void)
+// src: CRT_LIB testfdiv.obj::__ms_p5_test_fdiv
+s32 crt_ms_p5_test_fdiv(void)
 {
     // RULE-EXCEPTION: Q7, FDIV bug test requires volatile to prevent constant folding
     volatile f64 operands[2];

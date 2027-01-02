@@ -6,8 +6,8 @@ extern HANDLE DAT_0058c574;
 __declspec(dllimport) BOOL __stdcall HeapFree(HANDLE heap, DWORD flags, void* mem);
 
 // @hexplore 0x0042bb60
-// src: EXE 0x0042bb60
-void FUN_0042bb60(void* mem)
+// src: CRT_LIB free.obj::_free
+void crt_free(void* mem)
 {
     if (mem != 0) {
         HeapFree(DAT_0058c574, 0, mem);

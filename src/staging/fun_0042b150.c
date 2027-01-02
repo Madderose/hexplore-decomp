@@ -10,8 +10,8 @@ extern Fun0042b150Fn DAT_00440010;
 extern void FUN_0042b270(Fun0042b150Fn* begin, Fun0042b150Fn* end);
 
 // @hexplore 0x0042b150
-// src: EXE 0x0042b150
-void FUN_0042b150(void)
+// src: CRT_LIB crt0dat.obj::__cinit
+void crt_cinit(void)
 {
     if (DAT_004e6130 != 0) {
         DAT_004e6130();

@@ -23,7 +23,7 @@ extern void FUN_00421380(void *handle, s32 param);
 
 // @hexplore 0x00406b60
 // src: EXE 0x00406b60
-void FUN_00406b60(struct Fun00406b60Object *object)
+void mouse_load_cursor_assets(struct Fun00406b60Object *object)
 {
     char path[256];
 

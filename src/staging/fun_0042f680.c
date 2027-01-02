@@ -28,8 +28,8 @@ extern s32 FUN_00430c00(const char *text, const char *caption, u32 type);
 
 /* Same shape as the C runtime routine that reports a runtime error. */
 // @hexplore 0x0042f680
-// src: CRT_LIB 0x0042f680
-void FUN_0042f680(s32 error_number)
+// src: CRT_LIB crt0msg.obj::__NMSG_WRITE
+void crt_nmsg_write(s32 error_number)
 {
     s32 index;
     DWORD written;

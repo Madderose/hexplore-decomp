@@ -1,8 +1,8 @@
 #include "hexplore_types.h"
 
 // @hexplore 0x0042fcd0
-// src: EXE 0x0042fcd0
-s32 FUN_0042fcd0(const s32* values)
+// src: CRT_LIB intrncvt.obj::__IsZeroMan
+s32 crt_is_zero_man(const s32* values)
 {
     s32 i;
 

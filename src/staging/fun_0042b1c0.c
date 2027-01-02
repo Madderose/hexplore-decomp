@@ -20,8 +20,8 @@ extern void FUN_0042b270(Fun0042b1c0Callback* begin, Fun0042b1c0Callback* end);
 // @sym __imp__ExitProcess@4 0x005952e8
 
 // @hexplore 0x0042b1c0
-// src: EXE 0x0042b1c0
-void FUN_0042b1c0(s32 code, s32 quick, s32 return_to_caller)
+// src: CRT_LIB crt0dat.obj::_doexit
+void crt_doexit(s32 code, s32 quick, s32 return_to_caller)
 {
     if (DAT_004e6194 == 1) {
         TerminateProcess(GetCurrentProcess(), code);

@@ -13,8 +13,8 @@ extern s32 FUN_0042bfc0(void);
 // @sym __imp__GetModuleHandleA@4 0x005952c8
 // @sym __imp__GetProcAddress@8 0x005952b8
 // @hexplore 0x0042c010
-// src: EXE 0x0042c010
-s32 FUN_0042c010(void)
+// src: CRT_LIB testfdiv.obj::__ms_p5_mp_test_fdiv
+s32 crt_ms_p5_mp_test_fdiv(void)
 {
     DWORD system_mask;
     DWORD process_mask;

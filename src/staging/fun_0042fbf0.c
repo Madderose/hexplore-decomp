@@ -4,8 +4,8 @@ extern s32 FUN_0042fb10(u32 *words, s32 bit_position);
 extern s32 FUN_0042fb80(u32 *words, s32 bit_position);
 
 // @hexplore 0x0042fbf0
-// src: EXE 0x0042fbf0
-s32 FUN_0042fbf0(u32 *words, s32 precision)
+// src: CRT_LIB intrncvt.obj::__RoundMan
+s32 crt_round_man(u32 *words, s32 precision)
 {
     s32 index;
     s32 bit;

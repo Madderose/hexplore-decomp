@@ -8,8 +8,8 @@ extern int FUN_0042ebb0(size_t size);
 
 /* MSVC 4.1 CRT calloc implementation. */
 // @hexplore 0x00431c00
-// src: EXE 0x00431c00
-void* FUN_00431c00(size_t num, size_t size)
+// src: CRT_LIB calloc.obj::_calloc
+void* crt_calloc(size_t num, size_t size)
 {
     void* pvReturn;
 

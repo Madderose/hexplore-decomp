@@ -16,8 +16,8 @@ extern void FUN_0042bb60(void* block);
 
 /* Same shape as the C runtime wrapper that maps an ANSI string. */
 // @hexplore 0x00430ca0
-// src: CRT_LIB 0x00430ca0
-s32 FUN_00430ca0(LCID locale, DWORD map_flags, LPCSTR source, s32 source_length, LPSTR dest, s32 dest_length,
+// src: CRT_LIB aw_map.obj::___crtLCMapStringA
+s32 crt_lc_map_string_a(LCID locale, DWORD map_flags, LPCSTR source, s32 source_length, LPSTR dest, s32 dest_length,
                  u32 code_page)
 {
     s32 mapped_length;

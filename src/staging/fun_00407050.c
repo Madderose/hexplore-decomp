@@ -3,7 +3,7 @@
 
 // @hexplore 0x00407050
 // src: EXE 0x00407050
-void FUN_00407050(char* path, const char* extension)
+void path_replace_ext(char* path, const char* extension)
 {
     s32 length = strlen(path);
     char* cursor = path + length - 1;

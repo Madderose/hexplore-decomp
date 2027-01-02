@@ -18,7 +18,7 @@ extern void FUN_004160a0(s32 handle, s32 id, Fun00411f80Info* info);
 
 // @hexplore 0x00411f80
 // src: EXE 0x00411f80
-void FUN_00411f80(void)
+void text_load_string_table(void)
 {
     char path[256];
     Fun00411f80Info info;

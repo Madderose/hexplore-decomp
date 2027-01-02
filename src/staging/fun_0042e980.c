@@ -12,8 +12,8 @@ extern s32 DAT_004e614c;
 extern s32 DAT_004e6150;
 
 // @hexplore 0x0042e980
-// src: EXE 0x0042e980
-s32 FUN_0042e980(s32 fh)
+// src: CRT_LIB osfinfo.obj::__get_osfhandle
+s32 crt_get_osfhandle(s32 fh)
 {
     if ((u32)fh < DAT_0058c680 &&
         (DAT_0058c580[fh >> 5][fh & 0x1f].osfile & 1)) {

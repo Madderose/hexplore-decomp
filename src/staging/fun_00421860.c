@@ -71,7 +71,7 @@ extern s32 FUN_004219d0(Fun00421860Device** device, void* guid);
 
 // @hexplore 0x00421860
 // src: EXE 0x00421860
-s32 FUN_00421860(void* guid, void* config)
+s32 dsound_init(void* guid, void* config)
 {
     Fun00421860BufferDesc desc;
     WAVEFORMATEX format;

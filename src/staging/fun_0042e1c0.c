@@ -34,8 +34,8 @@ static __inline u8 file_flags(s32 file)
 
 /* Same shape as the C runtime routine that changes the size of a file. */
 // @hexplore 0x0042e1c0
-// src: CRT_LIB 0x0042e1c0
-s32 FUN_0042e1c0(s32 file, s32 size)
+// src: CRT_LIB chsize.obj::__chsize
+s32 crt_chsize(s32 file, s32 size)
 {
     s32 end;
     s32 extend;

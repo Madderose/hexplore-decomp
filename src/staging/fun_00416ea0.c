@@ -5,7 +5,7 @@ extern void FUN_00416e30(s32 first, s32 second, const char *label, s32 kind, voi
 
 // @hexplore 0x00416ea0
 // src: EXE 0x00416ea0
-void FUN_00416ea0(u32 code, EXCEPTION_RECORD *record)
+void platform_log_exception(u32 code, EXCEPTION_RECORD *record)
 {
     void *address;
 

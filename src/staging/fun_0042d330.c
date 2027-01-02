@@ -8,8 +8,8 @@
 // Hex digit value plus '0', using the CRT isdigit macro. Matches under /O2
 // (no /G5), one of the accepted flag sets.
 // @hexplore 0x0042d330
-// src: EXE 0x0042d330
-s32 FUN_0042d330(s32 ch)
+// src: CRT_LIB input.obj::__hextodec
+s32 crt_hextodec(s32 ch)
 {
     if (isdigit(ch)) {
         return ch;

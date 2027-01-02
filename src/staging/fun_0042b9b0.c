@@ -11,9 +11,9 @@ extern s32 FUN_0042ea40(s32 ch, s32 mask);
 #define FUN_0042B9B0_SPACE 0x08
 
 // @hexplore 0x0042b9b0
-// src: EXE 0x0042b9b0
+// src: CRT_LIB atox.obj::_atol
 // Behaves as the C runtime atol.
-s32 FUN_0042b9b0(const u8* text)
+s32 crt_atol(const u8* text)
 {
     s32 ch;
     s32 total;

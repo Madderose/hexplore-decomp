@@ -21,8 +21,8 @@ extern void FUN_0042e9d0(u32 os_error);
 #define FUN_0042e100_INFO(file) (&DAT_0058c580[(file) >> 5][(file) & 0x1f])
 
 // @hexplore 0x0042e100
-// src: EXE 0x0042e100
-s32 FUN_0042e100(s32 file, s32 offset, s32 origin)
+// src: CRT_LIB lseek.obj::__lseek
+s32 crt_lseek(s32 file, s32 offset, s32 origin)
 {
     s32 os_handle;
     u32 position;

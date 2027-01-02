@@ -5,8 +5,8 @@
 extern void FUN_0042b860(char* destination, char* source, u32 size);
 
 // @hexplore 0x0042c660
-// src: EXE 0x0042c660
-void FUN_0042c660(char* text, s32 offset)
+// src: CRT_LIB cvt.obj::__shift
+void crt_shift(char* text, s32 offset)
 {
     if (offset != 0) {
         FUN_0042b860(text + offset, text, strlen(text) + 1);

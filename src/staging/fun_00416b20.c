@@ -8,7 +8,7 @@ __declspec(dllimport) DWORD __stdcall GetTickCount(void);
 
 // @hexplore 0x00416b20
 // src: EXE 0x00416b20
-void FUN_00416b20(void)
+void timer_start(void)
 {
     DAT_0044e19c = 1;
     DAT_0044e16c = GetTickCount();

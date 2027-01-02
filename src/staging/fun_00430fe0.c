@@ -7,8 +7,8 @@ struct Fun00430fe0Value {
 };
 
 // @hexplore 0x00430fe0
-// src: EXE 0x00430fe0
-void FUN_00430fe0(struct Fun00430fe0Value* value)
+// src: CRT_LIB mantold.obj::___shr_12
+void crt_shr_12(struct Fun00430fe0Value* value)
 {
     u32 carry_middle = (value->high & 1) ? 0x80000000 : 0;
     u32 carry_low = (value->middle & 1) ? 0x80000000 : 0;

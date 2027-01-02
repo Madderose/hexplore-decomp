@@ -40,7 +40,7 @@ extern void FUN_004069e0(void);
 
 // @hexplore 0x00406a10
 // src: EXE 0x00406a10
-s32 FUN_00406a10(void)
+s32 smack_play_frame(void)
 {
     u8* buffer;
 

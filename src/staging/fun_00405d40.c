@@ -15,7 +15,7 @@ __declspec(dllimport) s32 __stdcall RegSetValueExA(
 
 // @hexplore 0x00405d40
 // src: EXE 0x00405d40
-BOOL FUN_00405d40(HANDLE key, LPCSTR value_name, LPCSTR text)
+BOOL registry_set_string(HANDLE key, LPCSTR value_name, LPCSTR text)
 {
     return RegSetValueExA(key, value_name, 0, 1, (const BYTE*)text, lstrlenA(text)) == 0;
 }

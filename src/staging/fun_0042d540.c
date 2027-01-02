@@ -66,8 +66,8 @@ extern u16 FUN_0042e020(va_list* cursor);
 extern int FUN_00430890(char* dest, u16 wide_char);
 
 // @hexplore 0x0042d540
-// src: CRT_LIB 0x0042d540
-int FUN_0042d540(FILE* stream, const char* format, va_list arguments)
+// src: CRT_LIB output.obj::__output
+int crt_output(FILE* stream, const char* format, va_list arguments)
 {
     int hexadd;
     char ch;

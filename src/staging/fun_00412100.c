@@ -12,7 +12,7 @@ extern s32 FUN_00421cd0(s32 data, s32 size, s32 target);
 
 // @hexplore 0x00412100
 // src: EXE 0x00412100
-void FUN_00412100(void)
+void audio_load_voice_samples(void)
 {
     char path[256];
     s32 size;

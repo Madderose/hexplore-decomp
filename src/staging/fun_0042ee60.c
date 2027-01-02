@@ -10,8 +10,8 @@ extern s32 DAT_004e66a4;
 extern u32 DAT_004e6bb0;
 
 // @hexplore 0x0042ee60
-// src: EXE 0x0042ee60
-u32 FUN_0042ee60(s32 codepage)
+// src: CRT_LIB mbctype.obj::_getSystemCP
+u32 crt_get_system_cp(s32 codepage)
 {
     DAT_004e66a4 = 0;
 

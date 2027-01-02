@@ -13,9 +13,9 @@ extern char** DAT_004e616c;
 extern s32 DAT_004e6168;
 
 // @hexplore 0x0042f220
-// src: EXE 0x0042f220
+// src: CRT_LIB stdargv.obj::__setargv
 // @sym __imp__GetModuleFileNameA@12 0x005952a0
-void FUN_0042f220(void)
+void crt_setargv(void)
 {
     char* p;
     char* cmdstart;

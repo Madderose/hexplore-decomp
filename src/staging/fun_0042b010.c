@@ -8,8 +8,8 @@
 extern int FUN_0042c690(FILE* stream, const char* format, va_list args);
 
 // @hexplore 0x0042b010
-// src: EXE 0x0042b010
-int FUN_0042b010(const char* string, const char* format, ...)
+// src: CRT_LIB sscanf.obj::_sscanf
+int crt_sscanf(const char* string, const char* format, ...)
 {
     va_list args;
     FILE stream;

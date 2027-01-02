@@ -9,8 +9,8 @@
 // @sym __mbsnbcpy 0x0042ebf0
 
 // @hexplore 0x0042bb80
-// src: CRT_LIB
-extern "C" void FUN_0042bb80(const char *path, char *drive, char *dir, char *fname, char *ext)
+// src: CRT_LIB splitpat.obj::__splitpath
+extern "C" void crt_splitpath(const char *path, char *drive, char *dir, char *fname, char *ext)
 {
     char *p;
     char *last_slash = NULL, *dot = NULL;

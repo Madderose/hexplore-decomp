@@ -5,9 +5,9 @@
 void FUN_00430720(FILE* stream);
 
 // @hexplore 0x00430460
-// src: EXE 0x00430460
+// src: CRT_LIB ungetc.obj::_ungetc
 // Behaves as the C runtime ungetc.
-s32 FUN_00430460(s32 ch, FILE* str)
+s32 crt_ungetc(s32 ch, FILE* str)
 {
     FILE* stream;
 

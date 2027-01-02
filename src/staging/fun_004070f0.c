@@ -8,7 +8,7 @@ extern void FUN_00407000(s32 handle);
 
 // @hexplore 0x004070f0
 // src: EXE 0x004070f0
-void* FUN_004070f0(const char* path, s32* out_size, s32 tag)
+void* file_load_alloc(const char* path, s32* out_size, s32 tag)
 {
     s32 handle;
     s32 size;

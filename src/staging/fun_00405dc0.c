@@ -19,7 +19,7 @@ extern Fun00405dc0Object* DAT_0044e0fc;
 
 // @hexplore 0x00405dc0
 // src: EXE 0x00405dc0
-void FUN_00405dc0(void)
+void ddraw_release_surfaces(void)
 {
     if (DAT_0044e0f4 != 0) {
         if (DAT_0044e0f8 != 0) {

@@ -22,8 +22,8 @@ extern Fun0042ef50Action *FUN_0042f0b0(u32 code);
 
 /* Same shape as the CRT startup exception filter. */
 // @hexplore 0x0042ef50
-// src: EXE 0x0042ef50
-s32 FUN_0042ef50(u32 code, struct _EXCEPTION_POINTERS *info)
+// src: CRT_LIB winxfltr.obj::__XcptFilter
+s32 crt_xcpt_filter(u32 code, struct _EXCEPTION_POINTERS *info)
 {
     Fun0042ef50Action *action;
     Fun0042ef50Handler handler;

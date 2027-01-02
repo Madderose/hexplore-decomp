@@ -6,7 +6,7 @@ extern void FUN_00416a20(s32 code, const char *text);
 
 // @hexplore 0x00406e40
 // src: EXE 0x00406e40
-s32 FUN_00406e40(const char *path, s32 mode)
+s32 file_open(const char *path, s32 mode)
 {
     s32 handle;
     s32 oflag;

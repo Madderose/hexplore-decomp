@@ -9,7 +9,7 @@ extern BOOL FUN_00405da0(HANDLE key);
 
 // @hexplore 0x00416e30
 // src: EXE 0x00416e30
-BOOL FUN_00416e30(HANDLE root, LPCSTR subkey, LPCSTR value_name, s32 type, const void* data)
+BOOL registry_write_hexplore_value(HANDLE root, LPCSTR subkey, LPCSTR value_name, s32 type, const void* data)
 {
     HANDLE key;
     BOOL result;

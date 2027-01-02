@@ -6,7 +6,7 @@ extern void FUN_0042b180(s32 code);
 
 // @hexplore 0x004169f0
 // src: EXE 0x004169f0
-void FUN_004169f0(s32 error_code)
+void platform_exit_with_last_error(s32 error_code)
 {
     FUN_00416e30(1, 0, "LastError:", 2, &error_code);
     FUN_004169e0(1);

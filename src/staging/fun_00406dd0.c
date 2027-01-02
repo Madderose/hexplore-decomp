@@ -8,7 +8,7 @@ extern void FUN_00421130(s32 x, s32 y, s32 flags);
 
 // @hexplore 0x00406dd0
 // src: EXE 0x00406dd0
-void FUN_00406dd0(void)
+void mouse_poll_cursor_pos(void)
 {
     POINT cursor;
 

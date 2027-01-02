@@ -9,7 +9,7 @@ extern s32 DAT_004e5fac;
 
 // @hexplore 0x00414c80
 // src: EXE 0x00414c80
-void FUN_00414c80(s32 kind, s32 first_number, s32 second_number)
+void video_set_smk_path(s32 kind, s32 first_number, s32 second_number)
 {
     switch (kind) {
     case 0:

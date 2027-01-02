@@ -18,8 +18,8 @@ static __inline u8* get_osfile(s32 fd)
 }
 
 // @hexplore 0x00430a20
-// src: CRT_LIB 0x00430a20
-s32 FUN_00430a20(s32 fd, s32 mode)
+// src: CRT_LIB setmode.obj::__setmode
+s32 crt_setmode(s32 fd, s32 mode)
 {
     u8* osfile;
     s32 old_mode;

@@ -16,8 +16,8 @@ extern Fun0042e780IoInfo* DAT_0058c580[64];
 extern void* FUN_0042bae0(unsigned int size);
 
 // @hexplore 0x0042e780
-// src: CRT_LIB 0x0042e780
-int FUN_0042e780(void)
+// src: CRT_LIB osfinfo.obj::__alloc_osfhnd
+int crt_alloc_osfhnd(void)
 {
     int fh = -1;
     int i;

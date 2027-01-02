@@ -5,7 +5,7 @@ __declspec(dllimport) BOOL __stdcall OemToCharA(LPCSTR src, LPSTR dst);
 
 // @hexplore 0x00416e10
 // src: EXE 0x00416e10
-BOOL FUN_00416e10(LPCSTR src, LPSTR dst)
+BOOL platform_oem_to_char(LPCSTR src, LPSTR dst)
 {
     return OemToCharA(src, dst);
 }

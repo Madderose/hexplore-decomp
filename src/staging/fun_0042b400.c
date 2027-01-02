@@ -31,8 +31,8 @@ extern s32 FUN_0042e1c0(s32 handle, s32 size);
 #define IO_INFO(handle) (DAT_0058c580[(handle) >> 5] + ((handle) & 0x1f))
 
 // @hexplore 0x0042b400
-// src: EXE 0x0042b400
-s32 FUN_0042b400(const char* path, s32 open_flags, s32 share_flags, ...)
+// src: CRT_LIB open.obj::__sopen
+s32 crt_sopen(const char* path, s32 open_flags, s32 share_flags, ...)
 {
     s32 handle;
     s32 end_position;

@@ -11,8 +11,8 @@ extern s32 FUN_00430ca0(s32 locale, u32 flags, const u8 *source, s32 source_size
 
 /* Behaves like the C runtime in-place string upper-casing routine. */
 // @hexplore 0x004322a0
-// src: CRT_LIB 0x004322a0
-char *FUN_004322a0(char *string)
+// src: CRT_LIB strupr.obj::__strupr
+char *crt_strupr(char *string)
 {
     s32 size;
     char *buffer = 0;

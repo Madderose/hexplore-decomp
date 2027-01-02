@@ -11,8 +11,8 @@ typedef struct Fun00431d30Stream {
 extern s32 FUN_004304f0(s32 file, u8* buffer, s32 count);
 
 // @hexplore 0x00431d30
-// src: EXE 0x00431d30
-s32 FUN_00431d30(Fun00431d30Stream* stream)
+// src: CRT_LIB fflush.obj::__flush
+s32 crt_flush(Fun00431d30Stream* stream)
 {
     Fun00431d30Stream* s;
     s32 status = 0;

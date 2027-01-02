@@ -25,7 +25,7 @@ extern void FUN_004164b0(Fun00411c50Font *font, s32 spacing);
 
 // @hexplore 0x00411c50
 // src: EXE 0x00411c50
-void FUN_00411c50(void)
+void font_load_ui_fonts(void)
 {
     char path[256];
     void *data;

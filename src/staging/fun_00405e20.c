@@ -73,7 +73,7 @@ extern void FUN_00405dc0(void);
 
 // @hexplore 0x00405e20
 // src: EXE 0x00405e20
-s32 FUN_00405e20(HINSTANCE instance, s32 show_command)
+s32 ddraw_init_window_and_display(HINSTANCE instance, s32 show_command)
 {
     Fun00405e20SurfaceDesc back_desc;
     Fun00405e20SurfaceDesc primary_desc;

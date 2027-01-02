@@ -10,7 +10,7 @@ extern void FUN_00421cd0(s32 data, s32 size, s32 target);
 
 // @hexplore 0x0040a570
 // src: EXE 0x0040a570
-void FUN_0040a570(void)
+void audio_load_music_samples(void)
 {
     char path[256];
     s32 size;

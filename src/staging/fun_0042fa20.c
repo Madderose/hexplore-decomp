@@ -9,8 +9,8 @@ extern s32 FUN_00430ca0(s32 locale, u32 flags, const u8 *source, s32 source_size
                         u8 *dest, s32 dest_size, s32 code_page);
 
 // @hexplore 0x0042fa20
-// src: EXE 0x0042fa20
-s32 FUN_0042fa20(s32 ch)
+// src: CRT_LIB tolower.obj::_tolower
+s32 crt_tolower(s32 ch)
 {
     s32 size;
     u8 source[3];

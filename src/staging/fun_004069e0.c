@@ -8,7 +8,7 @@ __declspec(dllimport) void __stdcall SmackClose(void* smack);
 
 // @hexplore 0x004069e0
 // src: EXE 0x004069e0
-u32 FUN_004069e0(void)
+u32 smack_close_video(void)
 {
     u32 result = DAT_0044007c;
 

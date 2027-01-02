@@ -4,8 +4,8 @@ extern void* FUN_0042bb40(u32 bytes);
 extern s32 FUN_0042ebb0(u32 bytes);
 
 // @hexplore 0x0042bb00
-// src: EXE 0x0042bb00
-void* FUN_0042bb00(u32 bytes, s32 retry_on_failure)
+// src: CRT_LIB malloc.obj::__nh_malloc
+void* crt_nh_malloc(u32 bytes, s32 retry_on_failure)
 {
     void* block;
 

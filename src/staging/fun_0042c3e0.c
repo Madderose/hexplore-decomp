@@ -18,9 +18,9 @@ extern void FUN_00430030(char *buf, s32 digits, Fun0042c3e0Float *number);
 extern void FUN_0042c660(char *text, s32 distance);
 
 // @hexplore 0x0042c3e0
-// src: EXE 0x0042c3e0
+// src: CRT_LIB cvt.obj::__cftof
 // Fixed notation float to text, same shape as the C runtime formatter.
-char *FUN_0042c3e0(f64 *value, char *buf, s32 precision)
+char *crt_cftof(f64 *value, char *buf, s32 precision)
 {
     Fun0042c3e0Float *number;
     char *p;

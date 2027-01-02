@@ -6,8 +6,8 @@ extern HANDLE DAT_0058c574;
 __declspec(dllimport) void* __stdcall HeapAlloc(HANDLE heap, DWORD flags, u32 bytes);
 
 // @hexplore 0x0042bb40
-// src: EXE 0x0042bb40
-void* FUN_0042bb40(u32 bytes)
+// src: CRT_LIB malloc.obj::__heap_alloc
+void* crt_heap_alloc(u32 bytes)
 {
     return HeapAlloc(DAT_0058c574, 0, bytes);
 }

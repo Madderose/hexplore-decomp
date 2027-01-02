@@ -7,8 +7,8 @@ extern s32 DAT_004e6b80;
 extern s32 FUN_0042bae0(u32 value);
 
 // @hexplore 0x00430720
-// src: EXE 0x00430720
-void FUN_00430720(FILE* str)
+// src: CRT_LIB _getbuf.obj::__getbuf
+void crt_getbuf(FILE* str)
 {
     FILE* stream;
 

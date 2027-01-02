@@ -32,7 +32,7 @@ extern void FUN_0041cb50(Fun00417ee0Hero *hero);
 
 // @hexplore 0x00417ee0
 // src: EXE 0x00417ee0
-void FUN_00417ee0(void *unused, s32 hero_id, s32 slot_index)
+void hero_load_assets(void *unused, s32 hero_id, s32 slot_index)
 {
     char path[256];
     s32 file_handle;

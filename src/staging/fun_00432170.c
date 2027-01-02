@@ -13,8 +13,8 @@ extern s32 FUN_0042e030(s32 file);
 extern void FUN_0042bb60(void* mem);
 
 // @hexplore 0x00432170
-// src: EXE 0x00432170
-s32 FUN_00432170(FILE* str)
+// src: CRT_LIB fclose.obj::_fclose
+s32 crt_fclose(FILE* str)
 {
     FILE* stream;
     s32 result = -1;

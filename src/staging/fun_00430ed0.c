@@ -1,8 +1,8 @@
 #include "hexplore_types.h"
 
 // @hexplore 0x00430ed0
-// src: EXE 0x00430ed0
-s32 FUN_00430ed0(const char* text, s32 max_length)
+// src: CRT_LIB aw_map.obj::_strncnt
+s32 crt_strncnt(const char* text, s32 max_length)
 {
     s32 remaining = max_length;
     const char* cursor = text;

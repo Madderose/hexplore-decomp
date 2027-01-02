@@ -30,8 +30,8 @@ extern void FUN_0042b1a0(s32 code);
 // @sym __imp__GetStartupInfoA@4 0x005952c4
 // @sym __imp__GetModuleHandleA@4 0x005952c8
 // @hexplore 0x0042bde0
-// src: CRT_LIB 0x0042bde0
-void FUN_0042bde0(void)
+// src: CRT_LIB wincrt0.obj::_WinMainCRTStartup
+void crt_winmain_startup(void)
 {
     s32 mainret;
     u8* lpszCommandLine;

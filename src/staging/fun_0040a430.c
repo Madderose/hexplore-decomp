@@ -10,7 +10,7 @@ extern s32 DAT_004400e4;
 
 // @hexplore 0x0040a430
 // src: EXE 0x0040a430
-void FUN_0040a430(void)
+void audio_load_sound_banks(void)
 {
     char path[256];
 

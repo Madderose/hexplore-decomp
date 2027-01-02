@@ -4,8 +4,8 @@ extern s32 FUN_00430f00(u32 a, u32 b, u32* out_sum);
 
 /* Adds one unit at bit position `precision` of a big-endian-word mantissa. */
 // @hexplore 0x0042fb80
-// src: EXE 0x0042fb80
-s32 FUN_0042fb80(u32* man, s32 precision)
+// src: CRT_LIB intrncvt.obj::__IncMan
+s32 crt_inc_man(u32* man, s32 precision)
 {
     s32 index;
     u32 mask;

@@ -13,8 +13,8 @@ extern s32 DAT_004e614c;
 
 /* Behaves like the C runtime OS error to errno mapper. */
 // @hexplore 0x0042e9d0
-// src: CRT_LIB 0x0042e9d0
-void __cdecl FUN_0042e9d0(u32 os_error)
+// src: CRT_LIB dosmap.obj::__dosmaperr
+void __cdecl crt_dosmaperr(u32 os_error)
 {
     s32 i;
 

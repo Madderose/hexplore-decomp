@@ -13,8 +13,8 @@ struct Fun00430030StrFlt {
 
 /* Compiled as C++ (c1xx.dll) under /O2 to match original register allocation. */
 // @hexplore 0x00430030
-// src: CRT_LIB 0x00430030
-void FUN_00430030(char* buf, s32 digits, struct Fun00430030StrFlt* pflt)
+// src: CRT_LIB _fptostr.obj::__fptostr
+void crt_fptostr(char* buf, s32 digits, struct Fun00430030StrFlt* pflt)
 {
     char* dst = buf;
     char* mantissa = pflt->mantissa;

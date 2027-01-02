@@ -21,8 +21,8 @@ extern Fun0042afd0Callback DAT_004e61c8;
 extern Fun0042afd0Callback DAT_004e61cc;
 
 // @hexplore 0x0042afd0
-// src: EXE 0x0042afd0
-void FUN_0042afd0(void)
+// src: CRT_LIB fpinit.obj::__cfltcvt_init
+void crt_cfltcvt_init(void)
 {
     DAT_004e61bc = FUN_0042c1d0;
     DAT_004e61c0 = FUN_0042c250;

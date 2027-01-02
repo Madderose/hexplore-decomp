@@ -42,8 +42,8 @@ enum {
 
 /* Parses a decimal string into a 12-byte long double (same shape as CRT __strgtold12). */
 // @hexplore 0x00431110
-// src: EXE 0x00431110
-u32 FUN_00431110(Fun00431110Ld12 *result, const char **end_ptr, const char *str, s32 keep_guard,
+// src: CRT_LIB strgtold.obj::___strgtold12
+u32 crt_strgtold12(Fun00431110Ld12 *result, const char **end_ptr, const char *str, s32 keep_guard,
                  s32 scale, s32 implied_point, s32 implicit_exponent)
 {
     char digits[MAX_DIGITS + 1];

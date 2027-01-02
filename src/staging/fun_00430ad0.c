@@ -12,9 +12,9 @@ extern void *FUN_00431c00(u32 count, u32 size);
 extern void FUN_0042bb60(void *block);
 
 // @hexplore 0x00430ad0
-// src: EXE 0x00430ad0
+// src: CRT_LIB aw_str.obj::___crtGetStringTypeA
 // ANSI character type query with a wide fallback, same shape as the C runtime wrapper.
-s32 FUN_00430ad0(u32 info_type, LPCSTR text, s32 length, u16 *char_types, s32 code_page, u32 locale)
+s32 crt_get_string_type_a(u32 info_type, LPCSTR text, s32 length, u16 *char_types, s32 code_page, u32 locale)
 {
     u16 probe;
 

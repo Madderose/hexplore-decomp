@@ -7,8 +7,8 @@ extern int FUN_0042d540(FILE* stream, const char* format, va_list arglist);
 extern int FUN_0042d3f0(int value, FILE* stream);
 
 // @hexplore 0x0042b370
-// src: EXE 0x0042b370
-int FUN_0042b370(char* buffer, const char* format, ...)
+// src: CRT_LIB sprintf.obj::_sprintf
+int crt_sprintf(char* buffer, const char* format, ...)
 {
     FILE stream;
     FILE* out = &stream;

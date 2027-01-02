@@ -10,8 +10,8 @@ extern char* DAT_004e61a0;
 extern char** DAT_004e6174;
 
 // @hexplore 0x0042f140
-// src: EXE 0x0042f140
-void FUN_0042f140(void)
+// src: CRT_LIB stdenvp.obj::__setenvp
+void crt_setenvp(void)
 {
     char* p;
     char** env;

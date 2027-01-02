@@ -17,8 +17,8 @@ extern s32 FUN_0042e330(s32 file, void *buffer, u32 count);
     (((file) != -1) ? DAT_0058c580[(file) >> 5] + ((file) & 0x1f) : &DAT_004e61f0)
 
 // @hexplore 0x00430370
-// src: EXE 0x00430370
-s32 FUN_00430370(FILE *source)
+// src: CRT_LIB _filbuf.obj::__filbuf
+s32 crt_filbuf(FILE *source)
 {
     FILE *stream;
 

@@ -189,8 +189,8 @@
       "functions": [
         {
           "address": "0x0042b820",
-          "symbol": "_FUN_0042b820",
-          "name": "FUN_0042b820",
+          "symbol": "_crt_srand",
+          "name": "crt_srand",
           "size": 10
         }
       ],
@@ -403,8 +403,8 @@
       "functions": [
         {
           "address": "0x0042dff0",
-          "symbol": "_FUN_0042dff0",
-          "name": "FUN_0042dff0",
+          "symbol": "_crt_get_int_arg",
+          "name": "crt_get_int_arg",
           "size": 15
         }
       ]
@@ -418,8 +418,8 @@
       "functions": [
         {
           "address": "0x0042fcc0",
-          "symbol": "_FUN_0042fcc0",
-          "name": "FUN_0042fcc0",
+          "symbol": "_crt_fill_zero_man",
+          "name": "crt_fill_zero_man",
           "size": 15
         }
       ]
@@ -468,8 +468,8 @@
       "functions": [
         {
           "address": "0x004169e0",
-          "symbol": "_FUN_004169e0",
-          "name": "FUN_004169e0",
+          "symbol": "_platform_show_cursor",
+          "name": "platform_show_cursor",
           "size": 14
         }
       ],
@@ -507,8 +507,8 @@
       "functions": [
         {
           "address": "0x00416b20",
-          "symbol": "_FUN_00416b20",
-          "name": "FUN_00416b20",
+          "symbol": "_timer_start",
+          "name": "timer_start",
           "size": 22
         }
       ],
@@ -527,8 +527,8 @@
       "functions": [
         {
           "address": "0x0042bb60",
-          "symbol": "_FUN_0042bb60",
-          "name": "FUN_0042bb60",
+          "symbol": "_crt_free",
+          "name": "crt_free",
           "size": 24
         }
       ],
@@ -583,8 +583,8 @@
       "functions": [
         {
           "address": "0x00416e10",
-          "symbol": "_FUN_00416e10",
-          "name": "FUN_00416e10",
+          "symbol": "_platform_oem_to_char",
+          "name": "platform_oem_to_char",
           "size": 19
         }
       ],
@@ -602,8 +602,8 @@
       "functions": [
         {
           "address": "0x00405da0",
-          "symbol": "_FUN_00405da0",
-          "name": "FUN_00405da0",
+          "symbol": "_registry_close_key",
+          "name": "registry_close_key",
           "size": 21
         }
       ],
@@ -620,8 +620,8 @@
       "functions": [
         {
           "address": "0x0042bb40",
-          "symbol": "_FUN_0042bb40",
-          "name": "FUN_0042bb40",
+          "symbol": "_crt_heap_alloc",
+          "name": "crt_heap_alloc",
           "size": 21
         }
       ],
@@ -639,8 +639,8 @@
       "functions": [
         {
           "address": "0x0042e000",
-          "symbol": "_FUN_0042e000",
-          "name": "FUN_0042e000",
+          "symbol": "_crt_get_int64_arg",
+          "name": "crt_get_int64_arg",
           "size": 21
         }
       ]
@@ -655,8 +655,8 @@
       "functions": [
         {
           "address": "0x0042ebd0",
-          "symbol": "_FUN_0042ebd0",
-          "name": "FUN_0042ebd0",
+          "symbol": "_crt_heap_init",
+          "name": "crt_heap_init",
           "size": 21
         }
       ],
@@ -729,8 +729,8 @@
       "functions": [
         {
           "address": "0x0042e020",
-          "symbol": "_FUN_0042e020",
-          "name": "FUN_0042e020",
+          "symbol": "_crt_get_short_arg",
+          "name": "crt_get_short_arg",
           "size": 16
         }
       ]
@@ -802,8 +802,8 @@
       "functions": [
         {
           "address": "0x0042fca0",
-          "symbol": "_FUN_0042fca0",
-          "name": "FUN_0042fca0",
+          "symbol": "_crt_copy_man",
+          "name": "crt_copy_man",
           "size": 29
         }
       ]
@@ -817,8 +817,8 @@
       "functions": [
         {
           "address": "0x0042fcd0",
-          "symbol": "_FUN_0042fcd0",
-          "name": "FUN_0042fcd0",
+          "symbol": "_crt_is_zero_man",
+          "name": "crt_is_zero_man",
           "size": 29
         }
       ]
@@ -833,8 +833,8 @@
       "functions": [
         {
           "address": "0x004168b0",
-          "symbol": "_FUN_004168b0",
-          "name": "FUN_004168b0",
+          "symbol": "_ddraw_unlock_back_surface",
+          "name": "ddraw_unlock_back_surface",
           "size": 32
         }
       ],
@@ -853,8 +853,8 @@
       "functions": [
         {
           "address": "0x0042ebb0",
-          "symbol": "_FUN_0042ebb0",
-          "name": "FUN_0042ebb0",
+          "symbol": "_crt_callnewh",
+          "name": "crt_callnewh",
           "size": 32
         }
       ],
@@ -904,8 +904,8 @@
       "functions": [
         {
           "address": "0x00405d70",
-          "symbol": "_FUN_00405d70",
-          "name": "FUN_00405d70",
+          "symbol": "_registry_set_dword",
+          "name": "registry_set_dword",
           "size": 35
         }
       ],
@@ -923,8 +923,8 @@
       "functions": [
         {
           "address": "0x00430f00",
-          "symbol": "_FUN_00430f00",
-          "name": "FUN_00430f00",
+          "symbol": "_crt_addl",
+          "name": "crt_addl",
           "size": 35
         }
       ]
@@ -1083,8 +1083,8 @@
       "functions": [
         {
           "address": "0x004069e0",
-          "symbol": "_FUN_004069e0",
-          "name": "FUN_004069e0",
+          "symbol": "_smack_close_video",
+          "name": "smack_close_video",
           "size": 39
         }
       ],
@@ -1123,8 +1123,8 @@
       "functions": [
         {
           "address": "0x0042b830",
-          "symbol": "_FUN_0042b830",
-          "name": "FUN_0042b830",
+          "symbol": "_crt_rand",
+          "name": "crt_rand",
           "size": 42
         }
       ],
@@ -1142,8 +1142,8 @@
       "functions": [
         {
           "address": "0x0042ef10",
-          "symbol": "_FUN_0042ef10",
-          "name": "FUN_0042ef10",
+          "symbol": "_crt_set_sbcs",
+          "name": "crt_set_sbcs",
           "size": 44
         }
       ],
@@ -1163,8 +1163,8 @@
       "functions": [
         {
           "address": "0x00430ed0",
-          "symbol": "_FUN_00430ed0",
-          "name": "FUN_00430ed0",
+          "symbol": "_crt_strncnt",
+          "name": "crt_strncnt",
           "size": 44
         }
       ]
@@ -1179,8 +1179,8 @@
       "functions": [
         {
           "address": "0x00405d40",
-          "symbol": "_FUN_00405d40",
-          "name": "FUN_00405d40",
+          "symbol": "_registry_set_string",
+          "name": "registry_set_string",
           "size": 45
         }
       ],
@@ -1276,8 +1276,8 @@
       "functions": [
         {
           "address": "0x0042f0b0",
-          "symbol": "_FUN_0042f0b0",
-          "name": "FUN_0042f0b0",
+          "symbol": "_crt_xcptlookup",
+          "name": "crt_xcptlookup",
           "size": 47
         }
       ],
@@ -1419,8 +1419,8 @@
       "functions": [
         {
           "address": "0x00430fe0",
-          "symbol": "_FUN_00430fe0",
-          "name": "FUN_00430fe0",
+          "symbol": "_crt_shr_12",
+          "name": "crt_shr_12",
           "size": 54
         }
       ]
@@ -1435,8 +1435,8 @@
       "functions": [
         {
           "address": "0x0042afd0",
-          "symbol": "_FUN_0042afd0",
-          "name": "FUN_0042afd0",
+          "symbol": "_crt_cfltcvt_init",
+          "name": "crt_cfltcvt_init",
           "size": 56
         }
       ],
@@ -1463,8 +1463,8 @@
       "functions": [
         {
           "address": "0x0042f100",
-          "symbol": "_FUN_0042f100",
-          "name": "FUN_0042f100",
+          "symbol": "_crt_x_ismbbtype",
+          "name": "crt_x_ismbbtype",
           "size": 58
         }
       ],
@@ -1483,8 +1483,8 @@
       "functions": [
         {
           "address": "0x0042ef40",
-          "symbol": "_FUN_0042ef40",
-          "name": "FUN_0042ef40",
+          "symbol": "_crt_initmbctable",
+          "name": "crt_initmbctable",
           "size": 11
         }
       ],
@@ -1502,8 +1502,8 @@
       "functions": [
         {
           "address": "0x00431da0",
-          "symbol": "_FUN_00431da0",
-          "name": "FUN_00431da0",
+          "symbol": "_crt_flushall",
+          "name": "crt_flushall",
           "size": 11
         }
       ],
@@ -1571,8 +1571,8 @@
       "functions": [
         {
           "address": "0x00430fa0",
-          "symbol": "_FUN_00430fa0",
-          "name": "FUN_00430fa0",
+          "symbol": "_crt_shl_12",
+          "name": "crt_shl_12",
           "size": 62
         }
       ]
@@ -1817,8 +1817,8 @@
       "functions": [
         {
           "address": "0x0042e980",
-          "symbol": "_FUN_0042e980",
-          "name": "FUN_0042e980",
+          "symbol": "_crt_get_osfhandle",
+          "name": "crt_get_osfhandle",
           "size": 67
         }
       ],
@@ -1839,8 +1839,8 @@
       "functions": [
         {
           "address": "0x0042f0e0",
-          "symbol": "_FUN_0042f0e0",
-          "name": "FUN_0042f0e0",
+          "symbol": "_crt_ismbblead",
+          "name": "crt_ismbblead",
           "size": 18
         }
       ],
@@ -1858,8 +1858,8 @@
       "functions": [
         {
           "address": "0x0042bfa0",
-          "symbol": "_FUN_0042bfa0",
-          "name": "FUN_0042bfa0",
+          "symbol": "_crt_setdefaultprecision",
+          "name": "crt_setdefaultprecision",
           "size": 19
         }
       ],
@@ -1916,8 +1916,8 @@
       "functions": [
         {
           "address": "0x0042bae0",
-          "symbol": "_FUN_0042bae0",
-          "name": "FUN_0042bae0",
+          "symbol": "_crt_malloc",
+          "name": "crt_malloc",
           "size": 20
         }
       ],
@@ -1990,8 +1990,8 @@
       "functions": [
         {
           "address": "0x0042b3e0",
-          "symbol": "_FUN_0042b3e0",
-          "name": "FUN_0042b3e0",
+          "symbol": "_crt_open",
+          "name": "crt_open",
           "size": 26
         }
       ],
@@ -2009,8 +2009,8 @@
       "functions": [
         {
           "address": "0x0042ee60",
-          "symbol": "_FUN_0042ee60",
-          "name": "FUN_0042ee60",
+          "symbol": "_crt_get_system_cp",
+          "name": "crt_get_system_cp",
           "size": 77
         }
       ],
@@ -2137,8 +2137,8 @@
       "functions": [
         {
           "address": "0x0042b180",
-          "symbol": "_FUN_0042b180",
-          "name": "FUN_0042b180",
+          "symbol": "_crt_exit",
+          "name": "crt_exit",
           "size": 18
         }
       ],
@@ -2156,8 +2156,8 @@
       "functions": [
         {
           "address": "0x0042b1a0",
-          "symbol": "_FUN_0042b1a0",
-          "name": "FUN_0042b1a0",
+          "symbol": "_crt_quick_exit",
+          "name": "crt_quick_exit",
           "size": 18
         }
       ],
@@ -2235,8 +2235,8 @@
       "functions": [
         {
           "address": "0x0042bfc0",
-          "symbol": "_FUN_0042bfc0",
-          "name": "FUN_0042bfc0",
+          "symbol": "_crt_ms_p5_test_fdiv",
+          "name": "crt_ms_p5_test_fdiv",
           "size": 79
         }
       ]
@@ -2306,8 +2306,8 @@
       "functions": [
         {
           "address": "0x00406f60",
-          "symbol": "_FUN_00406f60",
-          "name": "FUN_00406f60",
+          "symbol": "_file_size",
+          "name": "file_size",
           "size": 21
         }
       ],
@@ -2364,8 +2364,8 @@
       "functions": [
         {
           "address": "0x00406990",
-          "symbol": "_FUN_00406990",
-          "name": "FUN_00406990",
+          "symbol": "_smack_open_video",
+          "name": "smack_open_video",
           "size": 71
         }
       ],
@@ -2419,8 +2419,8 @@
       "functions": [
         {
           "address": "0x00407000",
-          "symbol": "_FUN_00407000",
-          "name": "FUN_00407000",
+          "symbol": "_file_close",
+          "name": "file_close",
           "size": 24
         }
       ],
@@ -2438,8 +2438,8 @@
       "functions": [
         {
           "address": "0x004070d0",
-          "symbol": "_FUN_004070d0",
-          "name": "FUN_004070d0",
+          "symbol": "_file_seek",
+          "name": "file_seek",
           "size": 24
         }
       ],
@@ -2477,8 +2477,8 @@
       "functions": [
         {
           "address": "0x0042d3a0",
-          "symbol": "_FUN_0042d3a0",
-          "name": "FUN_0042d3a0",
+          "symbol": "_crt_un_inc",
+          "name": "crt_un_inc",
           "size": 24
         }
       ],
@@ -2496,8 +2496,8 @@
       "functions": [
         {
           "address": "0x0042f8b0",
-          "symbol": "_FUN_0042f8b0",
-          "name": "FUN_0042f8b0",
+          "symbol": "_crt_controlfp",
+          "name": "crt_controlfp",
           "size": 24
         }
       ],
@@ -2628,8 +2628,8 @@
       "functions": [
         {
           "address": "0x0042ff70",
-          "symbol": "_FUN_0042ff70",
-          "name": "FUN_0042ff70",
+          "symbol": "_crt_ld12tod",
+          "name": "crt_ld12tod",
           "size": 24
         }
       ],
@@ -2648,8 +2648,8 @@
       "functions": [
         {
           "address": "0x0042ff90",
-          "symbol": "_FUN_0042ff90",
-          "name": "FUN_0042ff90",
+          "symbol": "_crt_ld12tof",
+          "name": "crt_ld12tof",
           "size": 24
         }
       ],
@@ -2743,8 +2743,8 @@
       "functions": [
         {
           "address": "0x00405dc0",
-          "symbol": "_FUN_00405dc0",
-          "name": "FUN_00405dc0",
+          "symbol": "_ddraw_release_surfaces",
+          "name": "ddraw_release_surfaces",
           "size": 83
         }
       ],
@@ -2843,8 +2843,8 @@
       "functions": [
         {
           "address": "0x0042d370",
-          "symbol": "_FUN_0042d370",
-          "name": "FUN_0042d370",
+          "symbol": "_crt_inc",
+          "name": "crt_inc",
           "size": 35
         }
       ],
@@ -2861,8 +2861,8 @@
       "functions": [
         {
           "address": "0x00430340",
-          "symbol": "_FUN_00430340",
-          "name": "FUN_00430340",
+          "symbol": "_crt_isspace",
+          "name": "crt_isspace",
           "size": 45
         }
       ],
@@ -2945,8 +2945,8 @@
       "functions": [
         {
           "address": "0x0042b150",
-          "symbol": "_FUN_0042b150",
-          "name": "FUN_0042b150",
+          "symbol": "_crt_cinit",
+          "name": "crt_cinit",
           "size": 48
         }
       ],
@@ -2969,8 +2969,8 @@
       "functions": [
         {
           "address": "0x0042eeb0",
-          "symbol": "_FUN_0042eeb0",
-          "name": "FUN_0042eeb0",
+          "symbol": "_crt_cp_to_lcid",
+          "name": "crt_cp_to_lcid",
           "size": 95
         }
       ]
@@ -3042,8 +3042,8 @@
       "functions": [
         {
           "address": "0x00416850",
-          "symbol": "_FUN_00416850",
-          "name": "FUN_00416850",
+          "symbol": "_ddraw_lock_back_surface",
+          "name": "ddraw_lock_back_surface",
           "size": 86
         }
       ],
@@ -3221,8 +3221,8 @@
       "functions": [
         {
           "address": "0x0042c590",
-          "symbol": "_FUN_0042c590",
-          "name": "FUN_0042c590",
+          "symbol": "_crt_cftoe_g",
+          "name": "crt_cftoe_g",
           "size": 43
         }
       ],
@@ -3241,8 +3241,8 @@
       "functions": [
         {
           "address": "0x0042c660",
-          "symbol": "_FUN_0042c660",
-          "name": "FUN_0042c660",
+          "symbol": "_crt_shift",
+          "name": "crt_shift",
           "size": 43
         }
       ],
@@ -3339,8 +3339,8 @@
       "functions": [
         {
           "address": "0x0042df70",
-          "symbol": "_FUN_0042df70",
-          "name": "FUN_0042df70",
+          "symbol": "_crt_write_multi_char",
+          "name": "crt_write_multi_char",
           "size": 49
         }
       ],
@@ -3377,8 +3377,8 @@
       "functions": [
         {
           "address": "0x0042fb10",
-          "symbol": "_FUN_0042fb10",
-          "name": "FUN_0042fb10",
+          "symbol": "_crt_zero_tail",
+          "name": "crt_zero_tail",
           "size": 100
         }
       ]
@@ -3430,8 +3430,8 @@
       "functions": [
         {
           "address": "0x0042dfb0",
-          "symbol": "_FUN_0042dfb0",
-          "name": "FUN_0042dfb0",
+          "symbol": "_crt_write_string",
+          "name": "crt_write_string",
           "size": 55
         }
       ],
@@ -3508,8 +3508,8 @@
       "functions": [
         {
           "address": "0x00432250",
-          "symbol": "_FUN_00432250",
-          "name": "FUN_00432250",
+          "symbol": "_crt_freebuf",
+          "name": "crt_freebuf",
           "size": 57
         }
       ],
@@ -3605,8 +3605,8 @@
       "functions": [
         {
           "address": "0x0042f640",
-          "symbol": "_FUN_0042f640",
-          "name": "FUN_0042f640",
+          "symbol": "_crt_ff_msgbanner",
+          "name": "crt_ff_msgbanner",
           "size": 61
         }
       ],
@@ -3645,8 +3645,8 @@
       "functions": [
         {
           "address": "0x0042d330",
-          "symbol": "_FUN_0042d330",
-          "name": "FUN_0042d330",
+          "symbol": "_crt_hextodec",
+          "name": "crt_hextodec",
           "size": 62
         }
       ],
@@ -3706,8 +3706,8 @@
       "functions": [
         {
           "address": "0x00416ea0",
-          "symbol": "_FUN_00416ea0",
-          "name": "FUN_00416ea0",
+          "symbol": "_platform_log_exception",
+          "name": "platform_log_exception",
           "size": 63
         }
       ],
@@ -3766,8 +3766,8 @@
       "functions": [
         {
           "address": "0x00430a20",
-          "symbol": "_FUN_00430a20",
-          "name": "FUN_00430a20",
+          "symbol": "_crt_setmode",
+          "name": "crt_setmode",
           "size": 128
         }
       ],
@@ -3809,8 +3809,8 @@
       "functions": [
         {
           "address": "0x00430030",
-          "symbol": "_FUN_00430030",
-          "name": "FUN_00430030",
+          "symbol": "_crt_fptostr",
+          "name": "crt_fptostr",
           "size": 129
         }
       ]
@@ -3865,8 +3865,8 @@
       "functions": [
         {
           "address": "0x00431c00",
-          "symbol": "_FUN_00431c00",
-          "name": "FUN_00431c00",
+          "symbol": "_crt_calloc",
+          "name": "crt_calloc",
           "size": 82
         }
       ],
@@ -3925,8 +3925,8 @@
       "functions": [
         {
           "address": "0x0042df20",
-          "symbol": "_FUN_0042df20",
-          "name": "FUN_0042df20",
+          "symbol": "_crt_write_char",
+          "name": "crt_write_char",
           "size": 65
         }
       ],
@@ -4011,8 +4011,8 @@
       "functions": [
         {
           "address": "0x00407050",
-          "symbol": "_FUN_00407050",
-          "name": "FUN_00407050",
+          "symbol": "_path_replace_ext",
+          "name": "path_replace_ext",
           "size": 117
         }
       ]
@@ -4088,8 +4088,8 @@
       "functions": [
         {
           "address": "0x00407020",
-          "symbol": "_FUN_00407020",
-          "name": "FUN_00407020",
+          "symbol": "_file_exists",
+          "name": "file_exists",
           "size": 41
         }
       ],
@@ -4107,8 +4107,8 @@
       "functions": [
         {
           "address": "0x0042bf70",
-          "symbol": "_FUN_0042bf70",
-          "name": "FUN_0042bf70",
+          "symbol": "_crt_amsg_exit",
+          "name": "crt_amsg_exit",
           "size": 42
         }
       ],
@@ -4207,8 +4207,8 @@
       "functions": [
         {
           "address": "0x0042b010",
-          "symbol": "_FUN_0042b010",
-          "name": "FUN_0042b010",
+          "symbol": "_crt_sscanf",
+          "name": "crt_sscanf",
           "size": 68
         }
       ],
@@ -4317,8 +4317,8 @@
       "functions": [
         {
           "address": "0x0042e9d0",
-          "symbol": "_FUN_0042e9d0",
-          "name": "FUN_0042e9d0",
+          "symbol": "_crt_dosmaperr",
+          "name": "crt_dosmaperr",
           "size": 104
         }
       ],
@@ -4358,8 +4358,8 @@
       "functions": [
         {
           "address": "0x00406dd0",
-          "symbol": "_FUN_00406dd0",
-          "name": "FUN_00406dd0",
+          "symbol": "_mouse_poll_cursor_pos",
+          "name": "mouse_poll_cursor_pos",
           "size": 59
         }
       ],
@@ -4425,8 +4425,8 @@
       "functions": [
         {
           "address": "0x00406f80",
-          "symbol": "_FUN_00406f80",
-          "name": "FUN_00406f80",
+          "symbol": "_file_write",
+          "name": "file_write",
           "size": 49
         }
       ],
@@ -4445,8 +4445,8 @@
       "functions": [
         {
           "address": "0x00430f30",
-          "symbol": "_FUN_00430f30",
-          "name": "FUN_00430f30",
+          "symbol": "_crt_add_12",
+          "name": "crt_add_12",
           "size": 102
         }
       ],
@@ -4499,8 +4499,8 @@
       "functions": [
         {
           "address": "0x0042fb80",
-          "symbol": "_FUN_0042fb80",
-          "name": "FUN_0042fb80",
+          "symbol": "_crt_inc_man",
+          "name": "crt_inc_man",
           "size": 99
         }
       ],
@@ -4518,8 +4518,8 @@
       "functions": [
         {
           "address": "0x0042ffb0",
-          "symbol": "_FUN_0042ffb0",
-          "name": "FUN_0042ffb0",
+          "symbol": "_crt_atodbl",
+          "name": "crt_atodbl",
           "size": 53
         }
       ],
@@ -4537,8 +4537,8 @@
       "functions": [
         {
           "address": "0x0042e8f0",
-          "symbol": "_FUN_0042e8f0",
-          "name": "FUN_0042e8f0",
+          "symbol": "_crt_free_osfhnd",
+          "name": "crt_free_osfhnd",
           "size": 144
         }
       ],
@@ -4647,8 +4647,8 @@
       "functions": [
         {
           "address": "0x00430890",
-          "symbol": "_FUN_00430890",
-          "name": "FUN_00430890",
+          "symbol": "_crt_wctomb",
+          "name": "crt_wctomb",
           "size": 146
         }
       ],
@@ -4670,8 +4670,8 @@
       "functions": [
         {
           "address": "0x00406fc0",
-          "symbol": "_FUN_00406fc0",
-          "name": "FUN_00406fc0",
+          "symbol": "_file_read",
+          "name": "file_read",
           "size": 49
         }
       ],
@@ -4772,8 +4772,8 @@
       "functions": [
         {
           "address": "0x0042d3c0",
-          "symbol": "_FUN_0042d3c0",
-          "name": "FUN_0042d3c0",
+          "symbol": "_crt_whiteout",
+          "name": "crt_whiteout",
           "size": 43
         }
       ],
@@ -4811,8 +4811,8 @@
       "functions": [
         {
           "address": "0x00431d30",
-          "symbol": "_FUN_00431d30",
-          "name": "FUN_00431d30",
+          "symbol": "_crt_flush",
+          "name": "crt_flush",
           "size": 100
         }
       ],
@@ -4830,8 +4830,8 @@
       "functions": [
         {
           "address": "0x0042fff0",
-          "symbol": "_FUN_0042fff0",
-          "name": "FUN_0042fff0",
+          "symbol": "_crt_atoflt",
+          "name": "crt_atoflt",
           "size": 53
         }
       ],
@@ -4871,8 +4871,8 @@
       "functions": [
         {
           "address": "0x0042f8d0",
-          "symbol": "_FUN_0042f8d0",
-          "name": "FUN_0042f8d0",
+          "symbol": "_crt_abstract_cw",
+          "name": "crt_abstract_cw",
           "size": 161
         }
       ]
@@ -4962,8 +4962,8 @@
       "functions": [
         {
           "address": "0x0042bb00",
-          "symbol": "_FUN_0042bb00",
-          "name": "FUN_0042bb00",
+          "symbol": "_crt_nh_malloc",
+          "name": "crt_nh_malloc",
           "size": 64
         }
       ],
@@ -5024,8 +5024,8 @@
       "functions": [
         {
           "address": "0x0042f870",
-          "symbol": "_FUN_0042f870",
-          "name": "FUN_0042f870",
+          "symbol": "_crt_control87",
+          "name": "crt_control87",
           "size": 63
         }
       ],
@@ -5143,8 +5143,8 @@
       "functions": [
         {
           "address": "0x004320f0",
-          "symbol": "_FUN_004320f0",
-          "name": "FUN_004320f0",
+          "symbol": "_crt_multtenpow12",
+          "name": "crt_multtenpow12",
           "size": 123
         }
       ],
@@ -5183,8 +5183,8 @@
       "functions": [
         {
           "address": "0x00430c00",
-          "symbol": "_FUN_00430c00",
-          "name": "FUN_00430c00",
+          "symbol": "_crt_message_box_a",
+          "name": "crt_message_box_a",
           "size": 146
         }
       ],
@@ -5227,8 +5227,8 @@
       "functions": [
         {
           "address": "0x0042e840",
-          "symbol": "_FUN_0042e840",
-          "name": "FUN_0042e840",
+          "symbol": "_crt_set_osfhnd",
+          "name": "crt_set_osfhnd",
           "size": 163
         }
       ],
@@ -5398,8 +5398,8 @@
       "functions": [
         {
           "address": "0x00432360",
-          "symbol": "_FUN_00432360",
-          "name": "FUN_00432360",
+          "symbol": "_crt_filelength",
+          "name": "crt_filelength",
           "size": 138
         }
       ],
@@ -5420,8 +5420,8 @@
       "functions": [
         {
           "address": "0x00430130",
-          "symbol": "_FUN_00430130",
-          "name": "FUN_00430130",
+          "symbol": "_crt_dtold",
+          "name": "crt_dtold",
           "size": 188
         }
       ]
@@ -5545,8 +5545,8 @@
       "functions": [
         {
           "address": "0x0042ebf0",
-          "symbol": "_FUN_0042ebf0",
-          "name": "FUN_0042ebf0",
+          "symbol": "_crt_mbsnbcpy",
+          "name": "crt_mbsnbcpy",
           "size": 134
         }
       ],
@@ -5601,8 +5601,8 @@
       "functions": [
         {
           "address": "0x00431db0",
-          "symbol": "_FUN_00431db0",
-          "name": "FUN_00431db0",
+          "symbol": "_crt_flsall",
+          "name": "crt_flsall",
           "size": 137
         }
       ],
@@ -5646,8 +5646,8 @@
       "functions": [
         {
           "address": "0x004169f0",
-          "symbol": "_FUN_004169f0",
-          "name": "FUN_004169f0",
+          "symbol": "_platform_exit_with_last_error",
+          "name": "platform_exit_with_last_error",
           "size": 45
         }
       ],
@@ -5733,8 +5733,8 @@
       "functions": [
         {
           "address": "0x00430460",
-          "symbol": "_FUN_00430460",
-          "name": "FUN_00430460",
+          "symbol": "_crt_ungetc",
+          "name": "crt_ungetc",
           "size": 136
         }
       ],
@@ -5752,8 +5752,8 @@
       "functions": [
         {
           "address": "0x004300c0",
-          "symbol": "_FUN_004300c0",
-          "name": "FUN_004300c0",
+          "symbol": "_crt_fltout",
+          "name": "crt_fltout",
           "size": 103
         }
       ],
@@ -5793,8 +5793,8 @@
       "functions": [
         {
           "address": "0x0042b9b0",
-          "symbol": "_FUN_0042b9b0",
-          "name": "FUN_0042b9b0",
+          "symbol": "_crt_atol",
+          "name": "crt_atol",
           "size": 164
         }
       ],
@@ -5814,8 +5814,8 @@
       "functions": [
         {
           "address": "0x00406770",
-          "symbol": "_FUN_00406770",
-          "name": "FUN_00406770",
+          "symbol": "_parse_level_command_arg",
+          "name": "parse_level_command_arg",
           "size": 93
         }
       ],
@@ -5853,8 +5853,8 @@
       "functions": [
         {
           "address": "0x004168d0",
-          "symbol": "_FUN_004168d0",
-          "name": "FUN_004168d0",
+          "symbol": "_ddraw_set_palette",
+          "name": "ddraw_set_palette",
           "size": 202
         }
       ],
@@ -5903,8 +5903,8 @@
       "functions": [
         {
           "address": "0x0042b370",
-          "symbol": "_FUN_0042b370",
-          "name": "FUN_0042b370",
+          "symbol": "_crt_sprintf",
+          "name": "crt_sprintf",
           "size": 103
         }
       ],
@@ -5945,8 +5945,8 @@
       "functions": [
         {
           "address": "0x0042b1c0",
-          "symbol": "_FUN_0042b1c0",
-          "name": "FUN_0042b1c0",
+          "symbol": "_crt_doexit",
+          "name": "crt_doexit",
           "size": 163
         }
       ],
@@ -6081,8 +6081,8 @@
       "functions": [
         {
           "address": "0x00431ce0",
-          "symbol": "_FUN_00431ce0",
-          "name": "FUN_00431ce0",
+          "symbol": "_crt_fflush",
+          "name": "crt_fflush",
           "size": 76
         }
       ],
@@ -6313,8 +6313,8 @@
       "functions": [
         {
           "address": "0x00410e10",
-          "symbol": "_FUN_00410e10",
-          "name": "FUN_00410e10",
+          "symbol": "_ui_load_icon_anims",
+          "name": "ui_load_icon_anims",
           "size": 77
         }
       ],
@@ -6459,8 +6459,8 @@
       "functions": [
         {
           "address": "0x00430230",
-          "symbol": "_FUN_00430230",
-          "name": "FUN_00430230",
+          "symbol": "_crt_mbtowc",
+          "name": "crt_mbtowc",
           "size": 259
         }
       ],
@@ -6605,8 +6605,8 @@
       "functions": [
         {
           "address": "0x0040a4e0",
-          "symbol": "_FUN_0040a4e0",
-          "name": "FUN_0040a4e0",
+          "symbol": "_audio_load_system_samples",
+          "name": "audio_load_system_samples",
           "size": 100
         }
       ],
@@ -6629,8 +6629,8 @@
       "functions": [
         {
           "address": "0x0040a570",
-          "symbol": "_FUN_0040a570",
-          "name": "FUN_0040a570",
+          "symbol": "_audio_load_music_samples",
+          "name": "audio_load_music_samples",
           "size": 100
         }
       ],
@@ -6653,8 +6653,8 @@
       "functions": [
         {
           "address": "0x00416e30",
-          "symbol": "_FUN_00416e30",
-          "name": "FUN_00416e30",
+          "symbol": "_registry_write_hexplore_value",
+          "name": "registry_write_hexplore_value",
           "size": 110
         }
       ],
@@ -6800,8 +6800,8 @@
       "functions": [
         {
           "address": "0x00414c80",
-          "symbol": "_FUN_00414c80",
-          "name": "FUN_00414c80",
+          "symbol": "_video_set_smk_path",
+          "name": "video_set_smk_path",
           "size": 170
         }
       ],
@@ -6862,8 +6862,8 @@
       "functions": [
         {
           "address": "0x0042e100",
-          "symbol": "_FUN_0042e100",
-          "name": "FUN_0042e100",
+          "symbol": "_crt_lseek",
+          "name": "crt_lseek",
           "size": 188
         }
       ],
@@ -6912,8 +6912,8 @@
       "functions": [
         {
           "address": "0x0040a430",
-          "symbol": "_FUN_0040a430",
-          "name": "FUN_0040a430",
+          "symbol": "_audio_load_sound_banks",
+          "name": "audio_load_sound_banks",
           "size": 141
         }
       ],
@@ -6959,8 +6959,8 @@
       "functions": [
         {
           "address": "0x004070f0",
-          "symbol": "_FUN_004070f0",
-          "name": "FUN_004070f0",
+          "symbol": "_file_load_alloc",
+          "name": "file_load_alloc",
           "size": 79
         }
       ],
@@ -7005,8 +7005,8 @@
       "functions": [
         {
           "address": "0x00412100",
-          "symbol": "_FUN_00412100",
-          "name": "FUN_00412100",
+          "symbol": "_audio_load_voice_samples",
+          "name": "audio_load_voice_samples",
           "size": 113
         }
       ],
@@ -7143,8 +7143,8 @@
       "functions": [
         {
           "address": "0x00432170",
-          "symbol": "_FUN_00432170",
-          "name": "FUN_00432170",
+          "symbol": "_crt_fclose",
+          "name": "crt_fclose",
           "size": 112
         }
       ],
@@ -7164,8 +7164,8 @@
       "functions": [
         {
           "address": "0x0042f220",
-          "symbol": "_FUN_0042f220",
-          "name": "FUN_0042f220",
+          "symbol": "_crt_setargv",
+          "name": "crt_setargv",
           "size": 155
         }
       ],
@@ -7257,8 +7257,8 @@
       "functions": [
         {
           "address": "0x0042fa20",
-          "symbol": "_FUN_0042fa20",
-          "name": "FUN_0042fa20",
+          "symbol": "_crt_tolower",
+          "name": "crt_tolower",
           "size": 229
         }
       ],
@@ -7356,8 +7356,8 @@
       "functions": [
         {
           "address": "0x00405bf0",
-          "symbol": "_FUN_00405bf0",
-          "name": "FUN_00405bf0",
+          "symbol": "_registry_create_key",
+          "name": "registry_create_key",
           "size": 325
         }
       ],
@@ -7526,8 +7526,8 @@
       "functions": [
         {
           "address": "0x0042f140",
-          "symbol": "_FUN_0042f140",
-          "name": "FUN_0042f140",
+          "symbol": "_crt_setenvp",
+          "name": "crt_setenvp",
           "size": 219
         }
       ],
@@ -7548,8 +7548,8 @@
       "functions": [
         {
           "address": "0x0042fbf0",
-          "symbol": "_FUN_0042fbf0",
-          "name": "FUN_0042fbf0",
+          "symbol": "_crt_round_man",
+          "name": "crt_round_man",
           "size": 172
         }
       ],
@@ -7567,8 +7567,8 @@
       "functions": [
         {
           "address": "0x00430370",
-          "symbol": "_FUN_00430370",
-          "name": "FUN_00430370",
+          "symbol": "_crt_filbuf",
+          "name": "crt_filbuf",
           "size": 240
         }
       ],
@@ -7588,8 +7588,8 @@
       "functions": [
         {
           "address": "0x0042e030",
-          "symbol": "_FUN_0042e030",
-          "name": "FUN_0042e030",
+          "symbol": "_crt_close",
+          "name": "crt_close",
           "size": 199
         }
       ],
@@ -7642,8 +7642,8 @@
       "functions": [
         {
           "address": "0x004322a0",
-          "symbol": "_FUN_004322a0",
-          "name": "FUN_004322a0",
+          "symbol": "_crt_strupr",
+          "name": "crt_strupr",
           "size": 187
         }
       ],
@@ -7733,8 +7733,8 @@
       "functions": [
         {
           "address": "0x0042c4e0",
-          "symbol": "_FUN_0042c4e0",
-          "name": "FUN_0042c4e0",
+          "symbol": "_crt_cftog",
+          "name": "crt_cftog",
           "size": 176
         }
       ],
@@ -7782,8 +7782,8 @@
       "functions": [
         {
           "address": "0x00406a10",
-          "symbol": "_FUN_00406a10",
-          "name": "FUN_00406a10",
+          "symbol": "_smack_play_frame",
+          "name": "smack_play_frame",
           "size": 234
         }
       ],
@@ -7911,8 +7911,8 @@
       "functions": [
         {
           "address": "0x0042c3e0",
-          "symbol": "_FUN_0042c3e0",
-          "name": "FUN_0042c3e0",
+          "symbol": "_crt_cftof",
+          "name": "crt_cftof",
           "size": 251
         }
       ],
@@ -7935,8 +7935,8 @@
       "functions": [
         {
           "address": "0x00430ad0",
-          "symbol": "_FUN_00430ad0",
-          "name": "FUN_00430ad0",
+          "symbol": "_crt_get_string_type_a",
+          "name": "crt_get_string_type_a",
           "size": 291
         }
       ],
@@ -7997,8 +7997,8 @@
       "functions": [
         {
           "address": "0x00416aa0",
-          "symbol": "_FUN_00416aa0",
-          "name": "FUN_00416aa0",
+          "symbol": "_platform_fatal_cd_error_box",
+          "name": "platform_fatal_cd_error_box",
           "size": 104
         }
       ],
@@ -8023,8 +8023,8 @@
       "functions": [
         {
           "address": "0x00416a20",
-          "symbol": "_FUN_00416a20",
-          "name": "FUN_00416a20",
+          "symbol": "_platform_fatal_error_box",
+          "name": "platform_fatal_error_box",
           "size": 116
         }
       ],
@@ -8143,8 +8143,8 @@
       "functions": [
         {
           "address": "0x0042ef50",
-          "symbol": "_FUN_0042ef50",
-          "name": "FUN_0042ef50",
+          "symbol": "_crt_xcpt_filter",
+          "name": "crt_xcpt_filter",
           "size": 351
         }
       ],
@@ -8168,8 +8168,8 @@
       "functions": [
         {
           "address": "0x00406e40",
-          "symbol": "_FUN_00406e40",
-          "name": "FUN_00406e40",
+          "symbol": "_file_open",
+          "name": "file_open",
           "size": 276
         }
       ],
@@ -8262,8 +8262,8 @@
       "functions": [
         {
           "address": "0x0042c2a0",
-          "symbol": "_FUN_0042c2a0",
-          "name": "FUN_0042c2a0",
+          "symbol": "_crt_cftoe",
+          "name": "crt_cftoe",
           "size": 310
         }
       ],
@@ -8338,8 +8338,8 @@
       "functions": [
         {
           "address": "0x0042c010",
-          "symbol": "_FUN_0042c010",
-          "name": "FUN_0042c010",
+          "symbol": "_crt_ms_p5_mp_test_fdiv",
+          "name": "crt_ms_p5_mp_test_fdiv",
           "size": 327
         }
       ],
@@ -8385,8 +8385,8 @@
       "functions": [
         {
           "address": "0x0042f2c0",
-          "symbol": "_FUN_0042f2c0",
-          "name": "FUN_0042f2c0",
+          "symbol": "_crt_parse_cmdline",
+          "name": "crt_parse_cmdline",
           "size": 466
         }
       ],
@@ -8452,8 +8452,8 @@
       "functions": [
         {
           "address": "0x0042f4a0",
-          "symbol": "_FUN_0042f4a0",
-          "name": "FUN_0042f4a0",
+          "symbol": "_crt_get_environment_strings_a",
+          "name": "crt_get_environment_strings_a",
           "size": 401
         }
       ],
@@ -8478,8 +8478,8 @@
       "functions": [
         {
           "address": "0x00406b60",
-          "symbol": "_FUN_00406b60",
-          "name": "FUN_00406b60",
+          "symbol": "_mouse_load_cursor_assets",
+          "name": "mouse_load_cursor_assets",
           "size": 182
         }
       ],
@@ -8594,8 +8594,8 @@
       "functions": [
         {
           "address": "0x0042d3f0",
-          "symbol": "_FUN_0042d3f0",
-          "name": "FUN_0042d3f0",
+          "symbol": "_crt_flsbuf",
+          "name": "crt_flsbuf",
           "size": 328
         }
       ],
@@ -8906,8 +8906,8 @@
       "functions": [
         {
           "address": "0x0042e1c0",
-          "symbol": "_FUN_0042e1c0",
-          "name": "FUN_0042e1c0",
+          "symbol": "_crt_chsize",
+          "name": "crt_chsize",
           "size": 359
         }
       ],
@@ -8934,8 +8934,8 @@
       "functions": [
         {
           "address": "0x0042f680",
-          "symbol": "_FUN_0042f680",
-          "name": "FUN_0042f680",
+          "symbol": "_crt_nmsg_write",
+          "name": "crt_nmsg_write",
           "size": 493
         }
       ],
@@ -9040,8 +9040,8 @@
       "functions": [
         {
           "address": "0x00411f80",
-          "symbol": "_FUN_00411f80",
-          "name": "FUN_00411f80",
+          "symbol": "_text_load_string_table",
+          "name": "text_load_string_table",
           "size": 384
         }
       ],
@@ -9295,8 +9295,8 @@
       "functions": [
         {
           "address": "0x0042ec80",
-          "symbol": "_FUN_0042ec80",
-          "name": "FUN_0042ec80",
+          "symbol": "_crt_setmbcp",
+          "name": "crt_setmbcp",
           "size": 475
         }
       ],
@@ -9579,8 +9579,8 @@
       "functions": [
         {
           "address": "0x00430ca0",
-          "symbol": "_FUN_00430ca0",
-          "name": "FUN_00430ca0",
+          "symbol": "_crt_lc_map_string_a",
+          "name": "crt_lc_map_string_a",
           "size": 555
         }
       ],
@@ -9629,8 +9629,8 @@
       "functions": [
         {
           "address": "0x00405e20",
-          "symbol": "_FUN_00405e20",
-          "name": "FUN_00405e20",
+          "symbol": "_ddraw_init_window_and_display",
+          "name": "ddraw_init_window_and_display",
           "size": 644
         }
       ],
@@ -9776,8 +9776,8 @@
       "functions": [
         {
           "address": "0x00401230",
-          "symbol": "_FUN_00401230",
-          "name": "FUN_00401230",
+          "symbol": "_pcx_save_image",
+          "name": "pcx_save_image",
           "size": 542
         }
       ],
@@ -9798,8 +9798,8 @@
       "functions": [
         {
           "address": "0x004304f0",
-          "symbol": "_FUN_004304f0",
-          "name": "FUN_004304f0",
+          "symbol": "_crt_write",
+          "name": "crt_write",
           "size": 555
         }
       ],
@@ -9881,8 +9881,8 @@
       "functions": [
         {
           "address": "0x00417ee0",
-          "symbol": "_FUN_00417ee0",
-          "name": "FUN_00417ee0",
+          "symbol": "_hero_load_assets",
+          "name": "hero_load_assets",
           "size": 360
         }
       ],
@@ -10089,8 +10089,8 @@
       "functions": [
         {
           "address": "0x00431e40",
-          "symbol": "_FUN_00431e40",
-          "name": "FUN_00431e40",
+          "symbol": "_crt_ld12mul",
+          "name": "crt_ld12mul",
           "size": 678
         }
       ],
@@ -10147,8 +10147,8 @@
       "functions": [
         {
           "address": "0x00411c50",
-          "symbol": "_FUN_00411c50",
-          "name": "FUN_00411c50",
+          "symbol": "_font_load_ui_fonts",
+          "name": "font_load_ui_fonts",
           "size": 735
         }
       ],
@@ -10238,8 +10238,8 @@
       "functions": [
         {
           "address": "0x0042bde0",
-          "symbol": "_FUN_0042bde0",
-          "name": "FUN_0042bde0",
+          "symbol": "_crt_winmain_startup",
+          "name": "crt_winmain_startup",
           "size": 390
         }
       ],
@@ -10521,8 +10521,8 @@
       "functions": [
         {
           "address": "0x0042b400",
-          "symbol": "_FUN_0042b400",
-          "name": "FUN_0042b400",
+          "symbol": "_crt_sopen",
+          "name": "crt_sopen",
           "size": 1053
         }
       ],
@@ -10684,8 +10684,8 @@
       "functions": [
         {
           "address": "0x00424270",
-          "symbol": "_FUN_00424270",
-          "name": "FUN_00424270",
+          "symbol": "_level_load_episode_data",
+          "name": "level_load_episode_data",
           "size": 1153
         }
       ],
@@ -10916,8 +10916,8 @@
       "functions": [
         {
           "address": "0x00431110",
-          "symbol": "_FUN_00431110",
-          "name": "FUN_00431110",
+          "symbol": "_crt_strgtold12",
+          "name": "crt_strgtold12",
           "size": 1867
         }
       ],
@@ -11263,8 +11263,8 @@
       "functions": [
         {
           "address": "0x00430720",
-          "symbol": "_FUN_00430720",
-          "name": "FUN_00430720",
+          "symbol": "_crt_getbuf",
+          "name": "crt_getbuf",
           "size": 75
         }
       ],
@@ -11301,8 +11301,8 @@
       "functions": [
         {
           "address": "0x0042d540",
-          "symbol": "_FUN_0042d540",
-          "name": "FUN_0042d540",
+          "symbol": "_crt_output",
+          "name": "crt_output",
           "size": 2522
         }
       ],
@@ -11363,8 +11363,8 @@
       "functions": [
         {
           "address": "0x0042e780",
-          "symbol": "_FUN_0042e780",
-          "name": "FUN_0042e780",
+          "symbol": "_crt_alloc_osfhnd",
+          "name": "crt_alloc_osfhnd",
           "size": 184
         }
       ],
@@ -11467,8 +11467,8 @@
       "functions": [
         {
           "address": "0x0040f610",
-          "symbol": "_FUN_0040f610",
-          "name": "FUN_0040f610",
+          "symbol": "_pathfind_compute_route",
+          "name": "pathfind_compute_route",
           "size": 3278
         }
       ],
@@ -11643,8 +11643,8 @@
       "functions": [
         {
           "address": "0x0042bb80",
-          "symbol": "_FUN_0042bb80",
-          "name": "FUN_0042bb80",
+          "symbol": "_crt_splitpath",
+          "name": "crt_splitpath",
           "size": 350
         }
       ],
@@ -11687,8 +11687,8 @@
       "functions": [
         {
           "address": "0x00421860",
-          "symbol": "_FUN_00421860",
-          "name": "FUN_00421860",
+          "symbol": "_dsound_init",
+          "name": "dsound_init",
           "size": 361
         }
       ],

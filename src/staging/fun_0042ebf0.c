@@ -5,8 +5,8 @@ extern u8 DAT_004e6589[];
 extern u8* FUN_0042bce0(u8* dest, const u8* source, u32 count);
 
 // @hexplore 0x0042ebf0
-// src: EXE 0x0042ebf0
-u8* FUN_0042ebf0(u8* dest, const u8* source, u32 count)
+// src: CRT_LIB mbsnbcpy.obj::__mbsnbcpy
+u8* crt_mbsnbcpy(u8* dest, const u8* source, u32 count)
 {
     u8* start = dest;
 

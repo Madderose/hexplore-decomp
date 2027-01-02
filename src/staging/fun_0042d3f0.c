@@ -23,8 +23,8 @@ extern s32 FUN_0042e100(s32 file, s32 offset, s32 origin);
 
 /* Same shape as the C runtime routine that flushes a write buffer. */
 // @hexplore 0x0042d3f0
-// src: CRT_LIB 0x0042d3f0
-s32 FUN_0042d3f0(s32 character, FILE *source)
+// src: CRT_LIB _flsbuf.obj::__flsbuf
+s32 crt_flsbuf(s32 character, FILE *source)
 {
     FILE *stream;
     s32 file;

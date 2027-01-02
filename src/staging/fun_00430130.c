@@ -7,8 +7,8 @@ struct Fun00430130Ext {
 };
 
 // @hexplore 0x00430130
-// src: EXE 0x00430130
-void FUN_00430130(struct Fun00430130Ext* result, const f64* source)
+// src: CRT_LIB cfout.obj::___dtold
+void crt_dtold(struct Fun00430130Ext* result, const f64* source)
 {
     u16 sign;
     u16 exponent;

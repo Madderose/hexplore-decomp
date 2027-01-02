@@ -26,8 +26,8 @@ s32 FUN_00431860(struct Fun004300c0Extended extended, s32 digit_count, s32 mode,
                  struct Fun004300c0Digits* digits);
 
 // @hexplore 0x004300c0
-// src: EXE 0x004300c0
-struct Fun004300c0Result* FUN_004300c0(double value)
+// src: CRT_LIB cfout.obj::__fltout
+struct Fun004300c0Result* crt_fltout(double value)
 {
     struct Fun004300c0Extended extended;
 

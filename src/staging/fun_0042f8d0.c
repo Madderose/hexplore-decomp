@@ -1,8 +1,8 @@
 #include "hexplore_types.h"
 
 // @hexplore 0x0042f8d0
-// src: EXE 0x0042f8d0
-u32 FUN_0042f8d0(u16 flags)
+// src: CRT_LIB ieee87.obj::__abstract_cw
+u32 crt_abstract_cw(u16 flags)
 {
     u32 result = 0;
 

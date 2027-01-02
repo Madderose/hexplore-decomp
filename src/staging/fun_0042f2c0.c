@@ -7,8 +7,8 @@ extern u8 DAT_004e6589[];
 
 /* Splits a command line into program name and arguments (CRT argv parser). */
 // @hexplore 0x0042f2c0
-// src: CRT_LIB 0x0042f2c0
-void FUN_0042f2c0(char* cmdstart, char** argv, char* args, s32* numargs, s32* numchars)
+// src: CRT_LIB stdargv.obj::_parse_cmdline
+void crt_parse_cmdline(char* cmdstart, char** argv, char* args, s32* numargs, s32* numchars)
 {
     char* p;
     u8 c;

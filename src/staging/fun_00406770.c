@@ -9,7 +9,7 @@ extern int FUN_0042b010(const char* string, const char* format, ...);
 
 // @hexplore 0x00406770
 // src: EXE 0x00406770
-s32 FUN_00406770(char* text)
+s32 parse_level_command_arg(char* text)
 {
     s32 first_value;
     s32 second_value;

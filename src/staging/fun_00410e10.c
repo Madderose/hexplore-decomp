@@ -9,7 +9,7 @@ extern s32 DAT_0044b118;
 
 // @hexplore 0x00410e10
 // src: EXE 0x00410e10
-void FUN_00410e10(void)
+void ui_load_icon_anims(void)
 {
     char path[256];
 

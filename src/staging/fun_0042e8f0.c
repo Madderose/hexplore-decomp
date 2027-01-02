@@ -18,8 +18,8 @@ extern s32 DAT_004e6150;
 
 /* Behaves like the C runtime routine that frees an OS file handle slot. */
 // @hexplore 0x0042e8f0
-// src: CRT_LIB 0x0042e8f0
-s32 __cdecl FUN_0042e8f0(s32 fh)
+// src: CRT_LIB osfinfo.obj::__free_osfhnd
+s32 __cdecl crt_free_osfhnd(s32 fh)
 {
     if ((u32)fh < DAT_0058c680 &&
         (DAT_0058c580[fh >> 5][fh & 0x1f].osfile & 1) &&

@@ -29,8 +29,8 @@ extern void FUN_00430fa0(u32 *words);
 extern void FUN_00430fe0(u32 *words);
 
 // @hexplore 0x00431e40
-// src: EXE 0x00431e40
-void FUN_00431e40(Fun00431e40Ld12 *px, Fun00431e40Ld12 *py)
+// src: CRT_LIB tenpow.obj::___ld12mul
+void crt_ld12mul(Fun00431e40Ld12 *px, Fun00431e40Ld12 *py)
 {
     Fun00431e40Ld12 product;
     u16 sign;

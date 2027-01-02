@@ -19,8 +19,8 @@ extern Fun00430c00Proc DAT_004e6bbc;
 
 /* Behaves like the C runtime late-bound MessageBoxA helper. */
 // @hexplore 0x00430c00
-// src: CRT_LIB 0x00430c00
-int __cdecl FUN_00430c00(LPCSTR text, LPCSTR caption, u32 type)
+// src: CRT_LIB crtmbox.obj::___crtMessageBoxA
+int __cdecl crt_message_box_a(LPCSTR text, LPCSTR caption, u32 type)
 {
     void* parent = 0;
 

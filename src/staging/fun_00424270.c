@@ -161,7 +161,7 @@ static __inline void start_level(Fun00424270Location *location)
 
 // @hexplore 0x00424270
 // src: EXE 0x00424270
-void FUN_00424270(Fun00424270Location *location, s32 episode, s32 level, s32 mode)
+void level_load_episode_data(Fun00424270Location *location, s32 episode, s32 level, s32 mode)
 {
     char path[256];
     s32 file_handle;

@@ -30,7 +30,7 @@ __declspec(dllimport) s32 __stdcall SendMessageA(HWND window, u32 message,
 
 // @hexplore 0x00416850
 // src: EXE 0x00416850
-void* FUN_00416850(void)
+void* ddraw_lock_back_surface(void)
 {
     struct Fun00416850Desc desc;
 

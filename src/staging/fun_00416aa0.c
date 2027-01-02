@@ -14,7 +14,7 @@ extern __declspec(dllimport) s32 __stdcall MessageBoxA(HWND hWnd, LPCSTR lpText,
 
 // @hexplore 0x00416aa0
 // src: EXE 0x00416aa0
-void FUN_00416aa0(void)
+void platform_fatal_cd_error_box(void)
 {
     char text[256];
     void *surface;

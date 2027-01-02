@@ -1,8 +1,8 @@
 #include "hexplore_types.h"
 
 // @hexplore 0x00430fa0
-// src: EXE 0x00430fa0
-void FUN_00430fa0(u32* words)
+// src: CRT_LIB mantold.obj::___shl_12
+void crt_shl_12(u32* words)
 {
     u32 carry0 = (words[0] & 0x80000000u) != 0;
     u32 carry1 = (words[1] & 0x80000000u) != 0;

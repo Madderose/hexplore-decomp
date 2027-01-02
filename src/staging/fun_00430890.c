@@ -8,8 +8,8 @@ extern u32 DAT_004e6bb0;
 // @sym __imp__WideCharToMultiByte@32 0x00595320
 
 // @hexplore 0x00430890
-// src: EXE 0x00430890
-s32 FUN_00430890(char* dest, u16 wide_char)
+// src: CRT_LIB wctomb.obj::_wctomb
+s32 crt_wctomb(char* dest, u16 wide_char)
 {
     BOOL used_default;
     s32 size;

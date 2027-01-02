@@ -11,7 +11,7 @@ __declspec(dllimport) void* __stdcall SmackOpen(const char* name, u32 flags, s32
 
 // @hexplore 0x00406990
 // src: EXE 0x00406990
-u32 FUN_00406990(const char* name)
+u32 smack_open_video(const char* name)
 {
     SmackSoundUseDirectSound(DAT_004d5e10);
     DAT_00440078 = SmackOpen(name, 0xfe000, -1);

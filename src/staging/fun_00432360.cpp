@@ -15,8 +15,8 @@ extern "C" s32 FUN_0042e100(s32 file, s32 offset, s32 origin);
 
 // Compiled as C++ (extern "C") so MSVC 4.1 emits the original bounds compare order.
 // @hexplore 0x00432360
-// src: EXE 0x00432360
-extern "C" s32 FUN_00432360(s32 file)
+// src: CRT_LIB flength.obj::__filelength
+extern "C" s32 crt_filelength(s32 file)
 {
     s32 length;
     s32 here;

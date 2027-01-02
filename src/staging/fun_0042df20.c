@@ -9,8 +9,8 @@ extern int FUN_0042d3f0(int ch, FILE* stream);
                            : FUN_0042d3f0((ch), (stream)))
 
 // @hexplore 0x0042df20
-// src: EXE 0x0042df20
-void FUN_0042df20(int ch, FILE* stream, int* written_count)
+// src: CRT_LIB output.obj::_write_char
+void crt_write_char(int ch, FILE* stream, int* written_count)
 {
     if (PUT_CHAR(ch, stream) == EOF) {
         *written_count = -1;

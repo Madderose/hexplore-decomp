@@ -15,7 +15,7 @@ extern void* DAT_0044e15c;
 
 // @hexplore 0x004168b0
 // src: EXE 0x004168b0
-void FUN_004168b0(void)
+void ddraw_unlock_back_surface(void)
 {
     DAT_0044e0fc->lpVtbl->method_0x80(DAT_0044e0fc, DAT_0044e15c);
     DAT_0044e15c = 0;

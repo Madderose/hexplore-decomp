@@ -7,8 +7,8 @@ extern FILE** DAT_0058b56c;
 extern s32 FUN_00431ce0(FILE* stream);
 
 // @hexplore 0x00431db0
-// src: EXE 0x00431db0
-s32 FUN_00431db0(s32 flag)
+// src: CRT_LIB fflush.obj::_flsall
+s32 crt_flsall(s32 flag)
 {
     s32 i;
     s32 count = 0;

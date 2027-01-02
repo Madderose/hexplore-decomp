@@ -10,8 +10,8 @@ extern void FUN_00431110(Fun0042fff0Buffer* out_buf, s32* out_value, void* src, 
 extern void FUN_0042ff90(Fun0042fff0Buffer* buf, void* dst);
 
 // @hexplore 0x0042fff0
-// src: EXE 0x0042fff0
-void FUN_0042fff0(void* dst, void* src)
+// src: CRT_LIB intrncvt.obj::__atoflt
+void crt_atoflt(void* dst, void* src)
 {
     Fun0042fff0Buffer buf;
     s32 value;

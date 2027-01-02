@@ -12,7 +12,7 @@ __declspec(dllimport) s32 __stdcall RegSetValueExA(
 
 // @hexplore 0x00405d70
 // src: EXE 0x00405d70
-BOOL FUN_00405d70(HANDLE key, LPCSTR value_name, DWORD value)
+BOOL registry_set_dword(HANDLE key, LPCSTR value_name, DWORD value)
 {
     return RegSetValueExA(key, value_name, 0, 4, (const BYTE*)&value, 4) == 0;
 }

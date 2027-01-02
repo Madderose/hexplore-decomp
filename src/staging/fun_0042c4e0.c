@@ -22,8 +22,8 @@ extern void FUN_0042c5c0(Fun0042c4e0Value* value, char* buf, s32 ndec);
 extern void FUN_0042c590(Fun0042c4e0Value* value, char* buf, s32 ndec, s32 caps);
 
 // @hexplore 0x0042c4e0
-// src: EXE 0x0042c4e0
-void FUN_0042c4e0(Fun0042c4e0Value* value, char* buf, s32 ndec, s32 caps)
+// src: CRT_LIB cvt.obj::__cftog
+void crt_cftog(Fun0042c4e0Value* value, char* buf, s32 ndec, s32 caps)
 {
     char* digits;
     Fun0042c4e0StrFlt* strflt;

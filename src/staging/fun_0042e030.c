@@ -24,8 +24,8 @@ extern void FUN_0042e9d0(u32 os_error);
 #define FUN_0042e030_INFO(file) (DAT_0058c580[(file) >> 5] + ((file) & 0x1f))
 
 // @hexplore 0x0042e030
-// src: EXE 0x0042e030
-s32 FUN_0042e030(s32 file)
+// src: CRT_LIB close.obj::__close
+s32 crt_close(s32 file)
 {
     u32 os_error;
 

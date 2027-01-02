@@ -18,8 +18,8 @@ extern void FUN_0042bb60(void* block);
 
 /* C runtime helper: returns the process environment block as ANSI strings. */
 // @hexplore 0x0042f4a0
-// src: EXE 0x0042f4a0
-void* FUN_0042f4a0(void)
+// src: CRT_LIB aw_env.obj::___crtGetEnvironmentStringsA
+void* crt_get_environment_strings_a(void)
 {
     WCHAR* wide_env;
     char* ansi_env;

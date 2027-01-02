@@ -29,8 +29,8 @@ extern void FUN_0042ef10(void);
 
 /* Same shape as the C runtime routine that selects the multibyte code page. */
 // @hexplore 0x0042ec80
-// src: CRT_LIB 0x0042ec80
-int FUN_0042ec80(int code_page)
+// src: CRT_LIB mbctype.obj::__setmbcp
+int crt_setmbcp(int code_page)
 {
     unsigned int page;
     unsigned int type;

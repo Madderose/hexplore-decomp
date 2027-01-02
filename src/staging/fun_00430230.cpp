@@ -13,13 +13,13 @@ extern s32 DAT_004e614c;
 // @sym __imp__MultiByteToWideChar@24 0x0059528c
 __declspec(dllimport) s32 __stdcall MultiByteToWideChar(u32 code_page, u32 flags,
     const char* text, s32 text_length, u16* wide_text, s32 wide_length);
-s32 FUN_00430230(u16* wide_out, const char* text, u32 count);
+s32 crt_mbtowc(u16* wide_out, const char* text, u32 count);
 }
 
 // @hexplore 0x00430230
-// src: EXE 0x00430230
+// src: CRT_LIB mbtowc.obj::_mbtowc
 // Behaves as the C runtime mbtowc.
-s32 FUN_00430230(u16* wide_out, const char* text, u32 count)
+s32 crt_mbtowc(u16* wide_out, const char* text, u32 count)
 {
     if (text == 0 || count == 0) {
         return 0;

@@ -49,7 +49,7 @@ extern Fun004168d0Surface* DAT_0044e0f8;
 
 // @hexplore 0x004168d0
 // src: EXE 0x004168d0
-void FUN_004168d0(const u8* rgb)
+void ddraw_set_palette(const u8* rgb)
 {
     if (DAT_0044e104 == 0) {
         HDC dc = GetDC(DAT_005730e0);

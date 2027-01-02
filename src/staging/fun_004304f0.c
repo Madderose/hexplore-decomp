@@ -28,8 +28,8 @@ extern void FUN_0042e9d0(unsigned long os_error);
 /* Same shape as the C runtime low-level write routine. The header set and
    the declaration order below both influence register allocation. */
 // @hexplore 0x004304f0
-// src: CRT_LIB 0x004304f0
-int FUN_004304f0(int fh, const void *buf, unsigned cnt)
+// src: CRT_LIB write.obj::__write
+int crt_write(int fh, const void *buf, unsigned cnt)
 {
     int lfcount;
     int charcount;

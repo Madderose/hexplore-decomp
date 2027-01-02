@@ -1,8 +1,8 @@
 #include "hexplore_types.h"
 
 // @hexplore 0x0042fb10
-// src: EXE 0x0042fb10
-s32 FUN_0042fb10(const u32 *words, s32 bit_pos)
+// src: CRT_LIB intrncvt.obj::__ZeroTail
+s32 crt_zero_tail(const u32 *words, s32 bit_pos)
 {
     s32 word_idx = bit_pos / 32;
     u32 mask = ~((u32)-1 << (31 - (bit_pos % 32)));

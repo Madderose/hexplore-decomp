@@ -32,7 +32,7 @@ extern void FUN_00407000(s32 handle);
 // @hexplore 0x00401230
 // src: EXE 0x00401230
 /* Run-length encodes an 8-bit image and writes it out as a PCX file. */
-s32 FUN_00401230(const char *path, u8 *pixels, u8 *palette, s32 width, s32 height)
+s32 pcx_save_image(const char *path, u8 *pixels, u8 *palette, s32 width, s32 height)
 {
     Fun00401230PcxHeader header;
     s32 remaining;

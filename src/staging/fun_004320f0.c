@@ -16,8 +16,8 @@ extern void FUN_00431e40(Fun004320f0Ld12 *value, Fun004320f0Ld12 *factor);
 
 /* Scales a 12-byte value by a power of ten (same shape as CRT __multtenpow12). */
 // @hexplore 0x004320f0
-// src: EXE 0x004320f0
-void FUN_004320f0(Fun004320f0Ld12 *value, s32 power, s32 keep_guard)
+// src: CRT_LIB tenpow.obj::___multtenpow12
+void crt_multtenpow12(Fun004320f0Ld12 *value, s32 power, s32 keep_guard)
 {
     s32 digit;
     Fun004320f0Ld12 *factor;

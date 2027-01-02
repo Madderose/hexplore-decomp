@@ -10,8 +10,8 @@ extern s32 FUN_0042ff70(struct Fun0042ffb0Ld12* ld12, void* out_value);
 
 /* Shaped like the C runtime string to double conversion. */
 // @hexplore 0x0042ffb0
-// src: EXE 0x0042ffb0
-s32 FUN_0042ffb0(void* out_value, const char* str)
+// src: CRT_LIB intrncvt.obj::__atodbl
+s32 crt_atodbl(void* out_value, const char* str)
 {
     const char* end_ptr;
     struct Fun0042ffb0Ld12 ld12;

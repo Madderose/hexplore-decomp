@@ -17,8 +17,8 @@ extern void FUN_00430030(char *digits, s32 ndec, Fun0042c2a0StrFlt *strflt);
 extern void FUN_0042c660(char *text, s32 offset);
 
 // @hexplore 0x0042c2a0
-// src: EXE 0x0042c2a0
-char *FUN_0042c2a0(double *value, char *buf, s32 ndec, s32 caps)
+// src: CRT_LIB cvt.obj::__cftoe
+char *crt_cftoe(double *value, char *buf, s32 ndec, s32 caps)
 {
     Fun0042c2a0StrFlt *strflt;
     char *p;

@@ -21,8 +21,8 @@ extern unsigned long DAT_004e6150;
 
 /* Behaves like the C runtime routine that assigns an OS file handle slot. */
 // @hexplore 0x0042e840
-// src: CRT_LIB 0x0042e840
-int __cdecl FUN_0042e840(int fh, long value)
+// src: CRT_LIB osfinfo.obj::__set_osfhnd
+int __cdecl crt_set_osfhnd(int fh, long value)
 {
     if ((unsigned)fh < (unsigned)DAT_0058c680 &&
         (DAT_0058c580[fh >> 5] + (fh & 0x1f))->osfhnd == (long)INVALID_HANDLE_VALUE) {

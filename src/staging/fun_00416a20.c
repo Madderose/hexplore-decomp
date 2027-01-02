@@ -15,7 +15,7 @@ extern __declspec(dllimport) s32 __stdcall MessageBoxA(HWND hWnd, LPCSTR lpText,
 
 // @hexplore 0x00416a20
 // src: EXE 0x00416a20
-void FUN_00416a20(s32 error_code, const char *text)
+void platform_fatal_error_box(s32 error_code, const char *text)
 {
     char caption[256];
     void *surface;
